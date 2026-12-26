@@ -2,7 +2,8 @@ import { domainLabel } from '@/lib/types.ts'
 
 describe('domainLabel', () => {
   it('uses the domain label', () => {
-    expect(domainLabel({ domain: 'medias', female: true })).toBe('Médias')
+    expect(domainLabel({ domain: 'medias', female: true })).toBe('Télé')
+    expect(domainLabel({ domain: 'showbiz', female: false })).toBe('Artiste')
   })
 
   it('agrees "célèbre malgré lui" with the gender', () => {

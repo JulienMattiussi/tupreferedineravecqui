@@ -32,8 +32,8 @@ tu confirmes, et la paire suivante entre en scène.
 |                      |                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | 🏛️ **Politique**     | Ministres, élus, anciens présidents                                                     |
-| ⭐ **Showbiz**       | Cinéma, chanson, scène                                                                  |
-| 🎙️ **Médias**        | Animateurs, présentateurs, visages de la télé                                           |
+| ⭐ **Artistes**      | Cinéma, chanson, scène                                                                  |
+| 📺 **Télé**          | Animateurs, présentateurs, visages de la télé                                           |
 | 💎 **Milliardaires** | Les plus grandes fortunes françaises                                                    |
 | ⛓️ **Malgré eux**    | Célèbres pour une affaire judiciaire, jugée il y a plus de deux ans. Humour noir assumé |
 

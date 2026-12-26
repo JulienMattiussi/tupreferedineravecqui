@@ -28,7 +28,7 @@ s'enchaînent au hasard. Interface en **français**. Partage la stack et les con
 ```
 src/
 ├── lib/                 # Logique pure, zéro React (entièrement testée)
-│   ├── types.ts         # Person, PersonDetails, domaines et leurs libellés
+│   ├── types.ts         # Person, PersonDetails, domaines et leurs libellés (showbiz « Artistes », medias « Télé »)
 │   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus et les paires jouées, peut imposer une personne) + ageOf
 │   ├── categories.ts    # Catégorie favorite et moins appréciée (part de duels gagnés)
 │   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, retour des favoris

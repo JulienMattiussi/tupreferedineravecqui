@@ -125,9 +125,9 @@ describe('App', () => {
     render(<App />)
     await screen.findAllByRole('article')
 
-    await user.click(screen.getByRole('button', { name: 'Médias' }))
+    await user.click(screen.getByRole('button', { name: 'Télé' }))
 
-    expect(screen.getByRole('button', { name: 'Médias' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Télé' })).toHaveAttribute('aria-pressed', 'true')
     for (const name of shownNames()) expect(name).toMatch(/Medias$/)
   })
 
@@ -195,7 +195,7 @@ describe('Stats', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    await user.click(await screen.findByRole('button', { name: 'Médias' }))
+    await user.click(await screen.findByRole('button', { name: 'Télé' }))
 
     expect(screen.getByText('5')).toBeInTheDocument()
     const chosen = screen.getByRole('heading', { name: 'Les plus invités' }).parentElement!
@@ -219,7 +219,7 @@ describe('Stats', () => {
     expect(best).toHaveTextContent('Politique')
     expect(best).toHaveTextContent('100 % de duels gagnés')
     const worst = screen.getByText('La moins appréciée').parentElement!
-    expect(worst).toHaveTextContent('Médias')
+    expect(worst).toHaveTextContent('Télé')
     expect(worst).toHaveTextContent('17 % de duels gagnés')
   })
 

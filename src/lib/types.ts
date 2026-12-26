@@ -8,8 +8,8 @@ export type DomainFilter = Domain | 'all'
 
 export const DOMAIN_LABELS: Record<Domain, string> = {
   politique: 'Politique',
-  showbiz: 'Showbiz',
-  medias: 'Médias',
+  showbiz: 'Artistes',
+  medias: 'Télé',
   malgrelui: 'Malgré eux',
   milliardaires: 'Milliardaires',
 }
@@ -19,6 +19,8 @@ export function domainLabel(person: Pick<Person, 'domain' | 'female'>): string {
   switch (person.domain) {
     case 'malgrelui':
       return person.female ? 'Célèbre malgré elle' : 'Célèbre malgré lui'
+    case 'showbiz':
+      return 'Artiste'
     case 'milliardaires':
       return 'Milliardaire'
     default:

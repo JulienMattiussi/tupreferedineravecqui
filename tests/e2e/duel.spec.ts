@@ -103,8 +103,8 @@ test('clicking the chosen card again keeps it in the middle', async ({ page }) =
 test('the domain filter only shows up with ?withfilter=true', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Domaine' })).toHaveCount(0)
   await page.goto('/?withfilter=true')
-  await page.getByRole('button', { name: 'Médias', exact: true }).click()
-  await expect(cards(page).getByText('Médias', { exact: true })).toHaveCount(2)
+  await page.getByRole('button', { name: 'Télé', exact: true }).click()
+  await expect(cards(page).getByText('Télé', { exact: true })).toHaveCount(2)
 })
 
 test('both cards fit side by side on a phone', async ({ page }) => {
@@ -125,7 +125,7 @@ test('the stats count the dinners played in this browser', async ({ page }) => {
   await page.getByRole('button', { name: 'Confirmer' }).click()
   await expect(page.getByText(/1 dîner réservé/)).toBeVisible()
 
-  await page.getByRole('link', { name: 'Mes stats' }).click()
+  await page.getByRole('link', { name: 'Les stats' }).click()
   await expect(page.getByRole('heading', { name: 'Tes stats' })).toBeVisible()
   await expect(page.getByText('dîner réservé', { exact: true })).toBeVisible()
   await expect(page.getByText(/Encore 4 dîners/)).toBeVisible()

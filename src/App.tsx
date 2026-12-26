@@ -56,7 +56,7 @@ export function App() {
       {view === 'duel' && (
         <nav className="mb-2 self-end sm:absolute sm:top-3 sm:right-4 sm:mb-0">
           <a href="#stats" className={NAV_LINK}>
-            Mes stats
+            Les stats
           </a>
         </nav>
       )}
