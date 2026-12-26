@@ -1,4 +1,4 @@
-import type { History } from '@/lib/history.ts'
+import type { Tally } from '@/lib/rankings.ts'
 import type { Domain, Person } from '@/lib/types.ts'
 
 /** Below this many duels, a category's share of wins says nothing yet */
@@ -12,12 +12,13 @@ export interface CategoryScore {
 }
 
 /**
- * The category the player picks most often and the one they turn down most,
- * by share of duels won: raw counts would favour the biggest categories.
+ * The category picked most often and the one turned down most (by the player,
+ * or by everyone), by share of duels won: raw counts would favour the biggest
+ * categories.
  * Null until two categories can be compared and differ.
  */
 export function categoryExtremes(
-  history: History,
+  counts: Tally,
   pool: Person[],
 ): { best: CategoryScore; worst: CategoryScore } | null {
   const domainOf = new Map(pool.map((p) => [p.id, p.domain]))
@@ -32,8 +33,8 @@ export function categoryExtremes(
       tally.set(domain, entry)
     }
   }
-  add(history.chosen, true)
-  add(history.refused, false)
+  add(counts.chosen, true)
+  add(counts.refused, false)
 
   const rates = [...tally]
     .filter(([, { duels }]) => duels >= MIN_DUELS)

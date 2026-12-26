@@ -21,7 +21,7 @@ export default defineConfig([
     extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
   },
   {
-    files: ['scripts/**/*.ts', '*.config.ts'],
+    files: ['scripts/**/*.ts', 'api/**/*.ts', 'server/**/*.ts', '*.config.ts'],
     languageOptions: { globals: globals.node },
   },
 ])

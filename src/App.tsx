@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Duel } from '@/Duel.tsx'
 import { StatsView } from '@/StatsView.tsx'
 import { emptyHistory, loadHistory, recordChoice, saveHistory } from '@/lib/history.ts'
+import { BATCH_SIZE, beacon, flushOutbox, queueVote } from '@/lib/outbox.ts'
 import type { Person } from '@/lib/types.ts'
 
 type View = 'duel' | 'stats'
@@ -32,8 +33,22 @@ export function App() {
 
   useEffect(() => saveHistory(history), [history])
 
+  // Choices left over from a previous visit go first, the rest when the page is left
+  useEffect(() => {
+    const flush = () => flushOutbox(beacon)
+    const onHide = () => document.visibilityState === 'hidden' && flush()
+    flush()
+    document.addEventListener('visibilitychange', onHide)
+    window.addEventListener('pagehide', flush)
+    return () => {
+      document.removeEventListener('visibilitychange', onHide)
+      window.removeEventListener('pagehide', flush)
+    }
+  }, [])
+
   function recordDinner(winner: Person, loser: Person) {
     setHistory((h) => recordChoice(h, winner.id, loser.id))
+    if (queueVote([winner.id, loser.id]) >= BATCH_SIZE) flushOutbox(beacon)
   }
 
   return (
@@ -73,7 +88,7 @@ export function App() {
           Wikipédia
         </a>
         , photos : Wikimedia Commons (auteurs et licences sous chaque photo). Tes stats restent dans
-        ce navigateur.
+        ce navigateur : seuls tes choix, anonymes, comptent dans les stats du site.
         <p className="mt-1">
           <a
             href="https://github.com/JulienMattiussi"

@@ -14,6 +14,7 @@ s'enchaînent au hasard. Interface en **français**. Partage la stack et les con
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | React 19 + TypeScript strict     | UI                                                                                                            |
 | Vite                             | Build / dev server (port **4903**)                                                                            |
+| Vercel Functions + Redis         | API des stats du site (`api/`), Redis Cloud partagé via `ioredis`, région `fra1`                              |
 | Tailwind CSS v4                  | Styles (via `@tailwindcss/vite`, thème dans `src/index.css`, pas de config JS)                                |
 | Vitest (jsdom) + Testing Library | Tests unitaires et de composants                                                                              |
 | Playwright (Chromium, un worker) | Tests de bout en bout, Wikimedia simulé                                                                       |
@@ -30,14 +31,20 @@ src/
 │   ├── types.ts         # Person, PersonDetails, domaines et leurs libellés
 │   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus et les paires jouées, peut imposer une personne) + ageOf
 │   ├── categories.ts    # Catégorie favorite et moins appréciée (part de duels gagnés)
-│   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, classements, retour des favoris
+│   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, retour des favoris
+│   ├── rankings.ts      # Tally (choix et refus par id), classements, rangs partagés, vainqueur et podium
+│   ├── votes.ts         # Choix anonymes envoyés au site : format, validation, totaux (partagé avec l'API)
+│   ├── outbox.ts        # File des choix à envoyer (localStorage), envoi par lots avec sendBeacon
+│   ├── globalStats.ts   # Lecture des stats du site (GET /api/stats)
 │   ├── remarks.ts       # Remarques au joueur après chaque dîner (jamais sur l'invité)
 │   └── wiki.ts          # Résumé Wikipédia, crédits photo Commons (avec cache), URL de miniature
 ├── App.tsx              # Charge le pool et l'historique, aiguille entre duel et stats (#stats)
 ├── Duel.tsx             # Écran de jeu : paire, choix à confirmer, animations, filtre
 ├── PersonCard.tsx       # Carte d'une personne (photo, infos, crédits)
 ├── Silhouette.tsx       # Silhouette en contre-jour à la place d'une photo manquante
-├── StatsView.tsx        # Mes stats : dîners, classements filtrables par domaine, effacement
+├── StatsView.tsx        # Page des stats : onglets « Mes stats » et « Tout le monde », effacement
+├── StatsBoard.tsx       # Compteur, catégories et deux top 10 filtrables (pour les deux onglets)
+├── GlobalStats.tsx      # Onglet « Tout le monde » : charge les stats du site
 ├── RankingList.tsx      # Un top 10 (plus invités ou plus recalés), photo ronde, lien Wikipédia
 ├── RankingAvatar.tsx    # Photo ronde d'un classement, crédits au survol
 ├── CategoryTile.tsx     # Tuile catégorie favorite ou moins appréciée
@@ -45,6 +52,13 @@ src/
 ├── DomainIcon.tsx       # Icône de chaque domaine (filtre, carte, stats)
 ├── main.tsx             # Point d'entrée
 └── index.css            # Import Tailwind + thème plateau télé (couleurs, polices, animations)
+api/                     # Fonctions Vercel (gestionnaires Web Request/Response)
+├── votes.ts             # POST : ajoute un lot de choix aux compteurs
+└── stats.ts             # GET : les compteurs, en cache CDN 5 minutes
+server/
+├── store.ts             # Compteurs dans Redis (clés tpdaq:*) ou en mémoire sans REDIS_URL
+├── limiter.ts           # Limite de requêtes par adresse, en mémoire seulement
+└── devApi.ts            # Plugin Vite : sert api/*.ts sous /api avec make start
 scripts/
 ├── build-pool.ts        # Génère public/people.json depuis Wikidata
 ├── render-og.ts         # Rend design/og.html en public/og.png (Playwright)
@@ -60,7 +74,7 @@ public/
 tests/
 ├── fixtures.ts          # Fabrique de Person pour les tests
 ├── setup.ts             # jest-dom
-├── unit/                # Un fichier par module de src/lib et scripts/lib
+├── unit/                # Un fichier par module de src/lib et scripts/lib, plus l'API (api.test.ts)
 ├── component/           # App, duel et stats (Testing Library)
 └── e2e/                 # Playwright, Wikimedia simulé par page.route
 ```
@@ -132,15 +146,35 @@ cache.
 
 - **Personnelles (phase 2, en place)** : uniquement dans le `localStorage` du navigateur
   (`src/lib/history.ts`, clé `tpdaq:history`, format versionné). Paires déjà jouées (jamais
-  reproposées), nombre de dîners, nombre de choix et de refus par personne. Rien n'est
-  envoyé nulle part.
+  reproposées), nombre de dîners, nombre de choix et de refus par personne. Cet
+  historique n'est jamais envoyé.
 - **Retour des favoris** : une fois les deux top 10 pleins, au plus 14 dîners d'affilée
   sans personne de ces classements ; le 15e en ramène une (`favouritesDue`), dans le
   domaine filtré s'il y en a.
-- **Communes (phase 3, plus tard)** : agrégats anonymes du site, sans aucune trace de qui a
-  choisi quoi, ni identifiant, ni lien avec les stats personnelles. Aucune donnée
-  personnelle, pour ne pas relever du RGPD. Les stats personnelles restent locales et ne
-  s'y mêlent jamais.
+- **Du site (phase 3, en place)** : agrégats anonymes, onglet « Tout le monde ». Sans
+  aucune trace de qui a choisi quoi, ni identifiant, ni lien avec les stats personnelles :
+  rien qui relève du RGPD.
+  - Chaque dîner confirmé ajoute la paire `[choisi, recalé]` (deux ids, rien d'autre) à une
+    file locale (`tpdaq:outbox`). Envoi par `sendBeacon` sur `POST /api/votes` par lots de
+    10, quand la page est quittée, et au chargement suivant pour ce qui est resté en
+    attente. Un lot quitte la file dès que le navigateur l'accepte : en perdre un fausse
+    moins les stats que le compter deux fois. Seuls les dîners joués depuis la mise en
+    ligne comptent, l'historique local n'est pas renvoyé.
+  - L'API rejette les ids hors du pool (un envoi forgé ne crée jamais de clé), plafonne les
+    lots à 50 choix et les adresses à 20 requêtes par minute, en mémoire seulement (jamais
+    d'adresse stockée).
+  - Redis : la base Redis Cloud gratuite (30 Mo) de `legoroscope`, partagée aussi avec
+    `veilleur`, connectée au projet sur Vercel (Storage, environnement Production seulement,
+    variable `REDIS_URL`). Clés `tpdaq:dinners` (entier), `tpdaq:chosen` et `tpdaq:refused`
+    (hashes id vers nombre), le préfixe `tpdaq:` évite toute collision. Le ping quotidien
+    de `legoroscope` garde la base en vie (supprimée après 14 jours sans commande).
+  - `GET /api/stats` est mis en cache par le CDN de Vercel 5 minutes
+    (`Vercel-CDN-Cache-Control`) : une lecture Redis par région toutes les 5 minutes au
+    plus, quel que soit le trafic. Fonctions épinglées à `fra1`, près de la base
+    (Francfort).
+  - Sans `REDIS_URL` (`make start`, previews), les compteurs vivent en mémoire et se
+    perdent au redémarrage : on ne touche jamais la base partagée en local. `vite preview`
+    et les e2e n'ont pas d'API : l'onglet affiche « indisponibles ».
 
 ---
 
@@ -152,7 +186,9 @@ cache.
   `build-pool.ts` ne font que du câblage.
 - Alias `@/` vers `src/` pour les imports de `src/` et des tests. Les scripts Node
   (exécutés sans bundler, suppression des types native) importent en relatif avec
-  l'extension `.ts` et n'utilisent que de la syntaxe effaçable.
+  l'extension `.ts` et n'utilisent que de la syntaxe effaçable. `api/` et `server/`
+  (compilés par Vercel) importent en relatif avec l'extension `.js` ; ce qu'ils
+  partagent avec l'app (`src/lib/votes.ts`) n'importe rien.
 - Fichiers de moins de ~300 lignes ; au-delà, découper.
 - Jamais `alert()` / `confirm()` / `prompt()`.
 

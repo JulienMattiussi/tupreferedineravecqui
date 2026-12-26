@@ -14,12 +14,20 @@ const POOL: Person[] = [
   person('S3', 'medias', { name: 'Emma Medias' }),
 ]
 
+const SITE_STATS = {
+  dinners: 1234,
+  chosen: { S2: 40, P1: 12, gone: 99 },
+  refused: { P2: 30, S1: 9 },
+}
+
 function respond(url: string) {
   const body = url.endsWith('people.json')
     ? POOL
-    : url.includes('wikipedia')
-      ? { extract: 'Un résumé.' }
-      : {}
+    : url === '/api/stats'
+      ? SITE_STATS
+      : url.includes('wikipedia')
+        ? { extract: 'Un résumé.' }
+        : {}
   return Promise.resolve(new Response(JSON.stringify(body)))
 }
 
@@ -237,5 +245,58 @@ describe('Stats', () => {
     await user.click(screen.getByRole('button', { name: 'Oui, effacer' }))
     expect(screen.getByText('0')).toBeInTheDocument()
     expect(JSON.parse(localStorage.getItem('tpdaq:history') ?? '{}').dinners).toBe(0)
+  })
+
+  it('queues the choice for the site stats and sends it when the page is left', async () => {
+    const sendBeacon = vi.fn(() => true)
+    vi.stubGlobal('navigator', { ...navigator, sendBeacon })
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findAllByRole('article')
+    const [first, second] = shownNames()
+    const ids = [first, second].map((name) => POOL.find((p) => p.name === name)!.id)
+
+    await user.click(screen.getByRole('button', { name: `Dîner avec ${first}` }))
+    await user.click(screen.getByRole('button', { name: 'Confirmer' }))
+    expect(JSON.parse(localStorage.getItem('tpdaq:outbox') ?? '[]')).toEqual([ids])
+
+    window.dispatchEvent(new Event('pagehide'))
+    expect(sendBeacon).toHaveBeenCalledWith('/api/votes', JSON.stringify([ids]))
+    expect(localStorage.getItem('tpdaq:outbox')).toBe('[]')
+  })
+
+  it("shows everyone's stats in a tab of their own", async () => {
+    window.history.replaceState(null, '', '/#stats')
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(await screen.findByRole('tab', { name: 'Tout le monde' }))
+
+    expect(await screen.findByRole('heading', { name: 'Stats du site' })).toBeInTheDocument()
+    expect(screen.getByText('1234')).toBeInTheDocument()
+    expect(screen.getByText('sur le site')).toBeInTheDocument()
+    const chosen = screen.getByRole('heading', { name: 'Les plus invités' }).parentElement!
+    expect(
+      within(chosen)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual([expect.stringContaining('David Medias'), expect.stringContaining('Alice Politique')])
+    expect(screen.queryByRole('button', { name: 'Effacer mes stats' })).not.toBeInTheDocument()
+  })
+
+  it('says so when the site stats cannot be loaded', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        url === '/api/stats' ? Promise.resolve(new Response(null, { status: 503 })) : respond(url),
+      ),
+    )
+    window.history.replaceState(null, '', '/#stats')
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(await screen.findByRole('tab', { name: 'Tout le monde' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('indisponibles')
   })
 })

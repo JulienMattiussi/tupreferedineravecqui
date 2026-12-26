@@ -41,14 +41,17 @@ tu confirmes, et la paire suivante entre en scène.
 - **Jamais deux fois le même duel**, et une fois tes classements remplis, au moins un dîner sur 15 ramène l'un de tes favoris ou de tes recalés.
 - **Un filtre par catégorie**, caché par défaut : ajoute `?withfilter=true` à l'adresse.
 
-## 📊 Tes stats
+## 📊 Les stats
 
 « Mes stats » fait le bilan de tes soirées : nombre de dîners réservés, les 10 personnes
 les plus invitées et les 10 plus recalées (avec podium et ex aequo), ta catégorie favorite
 et la moins appréciée. Le tout filtrable par catégorie.
 
-> 🔒 **Rien ne quitte ton navigateur.** Tes stats vivent dans le `localStorage`, sans
-> compte, sans cookie, sans traceur.
+L'onglet « Tout le monde » montre la même chose pour l'ensemble des joueurs du site.
+
+> 🔒 **Ton historique ne quitte pas ton navigateur.** Pour les stats du site, seule la paire
+> de chaque dîner (qui a été choisi, qui a été recalé) est envoyée : pas de compte, pas de
+> cookie, pas d'identifiant, aucune trace de qui a choisi quoi.
 
 ## 📚 Les données
 
@@ -78,7 +81,7 @@ make start       # http://localhost:4903
 | `make check`    | Build, lint, typecheck, knip, formatage, tests                      |
 | `make test-e2e` | Tests de bout en bout (Chromium, Wikimedia simulé)                  |
 
-Déployé sur [Vercel](https://vercel.com). La documentation technique (architecture, règles
+Déployé sur [Vercel](https://vercel.com), stats du site dans Redis. La documentation technique (architecture, règles
 du pool, conventions) est dans [AGENTS.md](AGENTS.md).
 
 ## 📄 Licence

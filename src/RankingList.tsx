@@ -1,6 +1,6 @@
 import { DomainIcon } from '@/DomainIcon.tsx'
 import { RankingAvatar } from '@/RankingAvatar.tsx'
-import { rankTiers, sharedRanks, type Tier } from '@/lib/history.ts'
+import { rankTiers, sharedRanks, type Tier } from '@/lib/rankings.ts'
 import { domainLabel, type Person } from '@/lib/types.ts'
 
 /** A full list spreads over the height of its neighbour; a short one stays packed at the top */

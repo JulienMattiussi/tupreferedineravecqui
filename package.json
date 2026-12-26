@@ -18,14 +18,15 @@
     "lint": "eslint .",
     "knip": "knip",
     "typecheck": "tsc -b --noEmit",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.ts\" \"tests/**/*.{ts,tsx}\" \"*.{json,ts,js}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.ts\" \"tests/**/*.{ts,tsx}\" \"*.{json,ts,js}\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.ts\" \"api/**/*.ts\" \"server/**/*.ts\" \"tests/**/*.{ts,tsx}\" \"*.{json,ts,js}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"scripts/**/*.ts\" \"api/**/*.ts\" \"server/**/*.ts\" \"tests/**/*.{ts,tsx}\" \"*.{json,ts,js}\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "ioredis": "^6.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
