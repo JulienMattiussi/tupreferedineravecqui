@@ -13,6 +13,12 @@ export interface History extends Tally {
   version: typeof VERSION
   dinners: number
   seenPairs: string[]
+  /**
+   * Dinners in a row without anyone from the top lists as they stood then. Kept
+   * as it goes: judged against today's top lists, every newcomer to them was
+   * seen recently, which resets the count. Missing from older histories.
+   */
+  sinceFavourite?: number
 }
 
 export function emptyHistory(): History {
@@ -25,8 +31,11 @@ export function pairKey(a: string, b: string): string {
 }
 
 export function recordChoice(history: History, winnerId: string, loserId: string): History {
+  const top = topPeople(history)
+  const withFavourite = !top || top.has(winnerId) || top.has(loserId)
   return {
     ...history,
+    sinceFavourite: withFavourite ? 0 : (history.sinceFavourite ?? 0) + 1,
     dinners: history.dinners + 1,
     seenPairs: [...history.seenPairs, pairKey(winnerId, loserId)],
     chosen: { ...history.chosen, [winnerId]: (history.chosen[winnerId] ?? 0) + 1 },
@@ -38,20 +47,24 @@ export function recordChoice(history: History, winnerId: string, loserId: string
 export const FAVOURITE_EVERY = 15
 const TOP_SIZE = 10
 
-/**
- * The people to bring back in the next round (the top 10 chosen and refused), or
- * null when one of them showed up recently enough, or while either top 10 is not full. `pending` is a pair already
- * drawn but not played yet: it comes before the round being drawn.
- */
-export function favouritesDue(history: History, pending: string[] = []): Set<string> | null {
+/** The top 10 chosen and refused, or null while either list is not full */
+function topPeople(history: History): Set<string> | null {
   const chosen = ranking(history, 'chosen', TOP_SIZE)
   const refused = ranking(history, 'refused', TOP_SIZE)
   if (chosen.length < TOP_SIZE || refused.length < TOP_SIZE) return null
-  const top = new Set([...chosen, ...refused].map(({ id }) => id))
-  const rounds = history.seenPairs.map((key) => key.split('|'))
-  if (pending.length > 0) rounds.push(pending)
-  let without = 0
-  for (let i = rounds.length - 1; i >= 0 && !rounds[i]?.some((id) => top.has(id)); i--) without++
+  return new Set([...chosen, ...refused].map(({ id }) => id))
+}
+
+/**
+ * The people to bring back in the next round (the top 10 chosen and refused), or
+ * null when one of them showed up recently enough, or while either top 10 is not
+ * full. `pending` is a pair already drawn but not played yet: it comes before the
+ * round being drawn.
+ */
+export function favouritesDue(history: History, pending: string[] = []): Set<string> | null {
+  const top = topPeople(history)
+  if (!top || pending.some((id) => top.has(id))) return null
+  const without = (history.sinceFavourite ?? 0) + (pending.length > 0 ? 1 : 0)
   return without >= FAVOURITE_EVERY - 1 ? top : null
 }
 

@@ -37,6 +37,7 @@ describe('recordChoice', () => {
       seenPairs: ['A|B'],
       chosen: { A: 1 },
       refused: { B: 1 },
+      sinceFavourite: 0,
     })
   })
 
@@ -81,6 +82,16 @@ describe('favouritesDue', () => {
     for (let k = 0; k < 8; k++) history = recordChoice(history, `F${k}`, `G${k}`)
     for (let i = 0; i < 30; i++) history = recordChoice(history, 'W', `L${i}`)
     expect(favouritesDue(history)).toBeNull()
+  })
+
+  it('judges each dinner against the top lists of its time', () => {
+    // Ten winners and ten losers fill both lists, each chosen or refused once.
+    let history = emptyHistory()
+    for (let k = 0; k < 10; k++) history = recordChoice(history, `F${k}`, `G${k}`)
+    // Newcomers with the same counts climb into the lists on the id tie-break,
+    // but they were no favourites when they played.
+    for (let i = 0; i < FAVOURITE_EVERY - 1; i++) history = recordChoice(history, `A${i}`, `B${i}`)
+    expect(favouritesDue(history)).not.toBeNull()
   })
 
   it('starts counting again once a favourite is back', () => {
