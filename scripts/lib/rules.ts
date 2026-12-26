@@ -275,6 +275,8 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q465971', // Laura Smet
   'Q168012', // Alizée
   'Q58168', // Nolwenn Leroy
+  'Q3046479', // Earvin N'Gapeth, volleyball player listed as a singer
+  'Q369421', // Frédérick Bousquet, former swimmer with a current local mandate
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */

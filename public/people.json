@@ -173,7 +173,7 @@
     "name": "Édouard Philippe",
     "birthDate": "1970-11-28",
     "domain": "politique",
-    "role": "maire du Havre",
+    "role": "membre du conseil d'administration",
     "description": "homme d'État français",
     "articleTitle": "Édouard Philippe",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/%C3%89douard_Philippe",
@@ -1239,7 +1239,7 @@
     "name": "David Lisnard",
     "birthDate": "1969-02-02",
     "domain": "politique",
-    "role": "maire de Cannes",
+    "role": "conseiller départemental des Alpes-Maritimes",
     "description": "homme politique français",
     "articleTitle": "David Lisnard",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/David_Lisnard",
@@ -1337,19 +1337,6 @@
     "sitelinks": 22,
     "imageFile": "Hearing of Sylvie Goulard (France) , candidate commissioner for internal market (48832160786) (cropped).jpg",
     "female": true
-  },
-  {
-    "id": "Q369421",
-    "name": "Frédérick Bousquet",
-    "birthDate": "1981-04-08",
-    "domain": "politique",
-    "role": "conseiller de la Métropole d'Aix-Marseille-Provence",
-    "description": "ancien nageur français",
-    "articleTitle": "Frédérick Bousquet",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9rick_Bousquet",
-    "sitelinks": 22,
-    "imageFile": "Fred Bousquet-2.jpg",
-    "female": false
   },
   {
     "id": "Q1353268",
@@ -1486,7 +1473,7 @@
     "name": "Richard Ferrand",
     "birthDate": "1962-07-01",
     "domain": "politique",
-    "role": "Président du Conseil constitutionnel",
+    "role": "conseiller régional de Bretagne",
     "description": "homme politique français",
     "articleTitle": "Richard Ferrand",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Richard_Ferrand",
@@ -6786,19 +6773,6 @@
     "female": true
   },
   {
-    "id": "Q3046479",
-    "name": "Earvin N'Gapeth",
-    "birthDate": "1991-02-12",
-    "domain": "showbiz",
-    "role": "joueur de volley-ball français",
-    "description": "joueur de volley-ball français",
-    "articleTitle": "Earvin Ngapeth",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Earvin_Ngapeth",
-    "sitelinks": 33,
-    "imageFile": "Earvin Ngapeth (Legavolley 2018).jpg",
-    "female": false
-  },
-  {
     "id": "Q1716",
     "name": "Renaud",
     "birthDate": "1952-05-11",
@@ -7654,6 +7628,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/G%C3%A9rard_Lanvin",
     "sitelinks": 27,
     "imageFile": "Gérard Lanvin Cannes.jpg",
+    "female": false
+  },
+  {
+    "id": "Q928366",
+    "name": "Charles Berling",
+    "birthDate": "1958-04-30",
+    "domain": "showbiz",
+    "role": "acteur et metteur en scène français",
+    "description": "acteur et metteur en scène français",
+    "articleTitle": "Charles Berling",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Charles_Berling",
+    "sitelinks": 27,
+    "imageFile": "Charles Berling Cannes 2016.jpg",
     "female": false
   },
   {
