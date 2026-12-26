@@ -47,11 +47,15 @@ src/
 └── index.css            # Import Tailwind + thème plateau télé (couleurs, polices, animations)
 scripts/
 ├── build-pool.ts        # Génère public/people.json depuis Wikidata
+├── render-og.ts         # Rend design/og.html en public/og.png (Playwright)
 └── lib/
     ├── rules.ts         # Règles pures : métiers, nationalité, domaines, fonctions
     └── wikidata.ts      # Requêtes SPARQL avec relances et cache disque
+design/
+└── og.html              # Source de l'image de partage (polices Google, rendue par make og)
 public/
 ├── people.json          # Le pool généré (versionné)
+├── og.png               # Image de partage (Open Graph, 1200x630), générée par make og
 └── favicon.svg
 tests/
 ├── fixtures.ts          # Fabrique de Person pour les tests
@@ -72,7 +76,8 @@ Deux étapes, pour rester sous les limites de débit de Wikimedia :
    serveur) et écrit `public/people.json`. Critères : nationalité française (P27) confirmée
    par la description Wikidata, vivant, né en 1925 ou après, avec photo (sauf en médias) et article sur
    fr.wikipedia. Classement au nombre de wikis qui ont une page sur la personne
-   (notoriété), 250 personnes par domaine au plus.
+   (notoriété), 250 personnes par domaine au plus (200 en showbiz).
+   Une personne sous le plafond peut être repêchée en ajout manuel.
 2. **Détails, dans le navigateur** : `src/lib/wiki.ts` charge le résumé Wikipédia (API REST
    `page/summary`) et les crédits photo (API Commons) pour la paire affichée et la suivante.
    Les récupérer pour tout le pool au moment de la génération déclenche des erreurs 429. En
@@ -196,12 +201,14 @@ cache.
 | `make start`    | Serveur de dev (http://localhost:4903)                 |
 | `make build`    | Build de production (`dist/`)                          |
 | `make pool`     | Régénère `public/people.json` depuis Wikidata          |
+| `make og`       | Régénère `public/og.png` depuis `design/og.html`       |
 | `make test`     | Tests unitaires et de composants                       |
 | `make test-e2e` | Tests de bout en bout (Chromium, un worker, port 4636) |
 | `make check`    | build + lint + typecheck + knip + formatage + tests    |
 | `make fix`      | Formate puis lint                                      |
 
-Déploiement prévu sur Vercel (`vercel.json`, sortie `dist/`).
+Déployé sur Vercel (`vercel.json`, sortie `dist/`) : https://tupreferedineravecqui.yavadeus.dev/ (domaine repris
+dans les balises Open Graph de `index.html` et dans `design/og.html`).
 
 ---
 

@@ -58,7 +58,7 @@ export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
 export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
   medias: 250,
-  showbiz: 250,
+  showbiz: 200,
 }
 
 /** Wikidata often lacks end dates for old mandates: only recent ones are trusted. */
@@ -194,6 +194,11 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q3559703: 'medias', // Vincent Lagaf', no photo
   Q8298: 'showbiz', // David Guetta, DJ: no occupation the queries look for
   Q1190688: 'showbiz', // Raël, "gourou": no occupation the queries look for
+  Q673103: 'showbiz', // Olivier Dahan, kept below the showbiz cap
+  Q242005: 'showbiz', // Diam's, kept below the showbiz cap
+  Q459676: 'showbiz', // Marie-Anne Chazel, kept below the showbiz cap
+  Q3219319: 'showbiz', // Laurent Lafitte, kept below the showbiz cap
+  Q1429449: 'showbiz', // Florent Pagny, kept below the showbiz cap
   // Billionaires
   Q32055: 'milliardaires', // Bernard Arnault
   Q1371822: 'milliardaires', // François-Henri Pinault
@@ -257,6 +262,7 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q21405456', // Jain
   'Q1888059', // Woodkid
   'Q465971', // Laura Smet
+  'Q168012', // Alizée
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */

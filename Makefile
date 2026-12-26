@@ -1,4 +1,4 @@
-.PHONY: help install start build preview pool lint knip format format-check typecheck test test-watch test-coverage test-e2e fix check clean
+.PHONY: help install start build preview pool og lint knip format format-check typecheck test test-watch test-coverage test-e2e fix check clean
 
 default: help
 
@@ -21,6 +21,9 @@ preview: build ## Preview the production build (http://localhost:4903)
 
 pool: ## Regenerate public/people.json from Wikidata (~10 min, resumes from scripts/.cache)
 	npm run pool
+
+og: ## Render public/og.png (social sharing image) from design/og.html
+	npm run og
 
 # Code quality
 

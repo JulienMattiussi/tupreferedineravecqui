@@ -1,52 +1,91 @@
 <div align="center">
 
-# Tu préfères dîner avec qui ?
+<a href="https://tupreferedineravecqui.yavadeus.dev/">
+  <img src="public/og.png" alt="Tu préfères dîner avec qui ? Deux silhouettes en contre-jour face à face" width="100%" />
+</a>
+
+<br />
 
 ### Deux personnalités françaises, une seule place à table.
 
-![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white)
-![Playwright](https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-16A34A)
+<a href="https://tupreferedineravecqui.yavadeus.dev/"><img src="https://img.shields.io/badge/%F0%9F%8D%BD%EF%B8%8F_JOUER-tupreferedineravecqui.yavadeus.dev-ffe14d?style=for-the-badge&labelColor=0b1030" alt="Jouer" /></a>
+
+<br /><br />
+
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white&labelColor=141a45)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white&labelColor=141a45)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&labelColor=141a45)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38BDF8?logo=tailwindcss&logoColor=white&labelColor=141a45)
+![Playwright](https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white&labelColor=141a45)
+![License](https://img.shields.io/badge/license-MIT-ff2e88?labelColor=141a45)
 
 </div>
 
 ---
 
-## Le jeu
+## 🍽️ Le jeu
 
-Deux personnalités apparaissent côte à côte : politique, showbiz, médias, milliardaires ou « célèbre malgré lui ». Photo,
-âge, fonction et un court résumé tiré de Wikipédia. Tu choisis avec qui tu préfères dîner,
-et une nouvelle paire arrive.
+Ce soir, une seule personne a droit à ta table. Deux personnalités françaises apparaissent
+côte à côte, avec photo, âge, fonction et un court résumé tiré de Wikipédia. Tu choisis,
+tu confirmes, et la paire suivante entre en scène.
 
-- Clic sur une carte pour choisir, puis « Confirmer » (ou « Annuler »).
-- Un filtre pour rester dans un seul domaine, caché par défaut : ajouter `?withfilter=true` à l'adresse.
-- Le même duel ne revient jamais, et une fois tes classements remplis, au moins un dîner sur 15 ramène quelqu'un qui y figure.
-- « Mes stats » : nombre de dîners, les 10 personnes les plus invitées et les 10 plus
-  recalées, filtrables par domaine, et ta catégorie favorite et la moins appréciée. Tout reste dans ton navigateur.
+|                      |                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| 🏛️ **Politique**     | Ministres, élus, anciens présidents                                                     |
+| ⭐ **Showbiz**       | Cinéma, chanson, scène                                                                  |
+| 🎙️ **Médias**        | Animateurs, présentateurs, visages de la télé                                           |
+| 💎 **Milliardaires** | Les plus grandes fortunes françaises                                                    |
+| ⛓️ **Malgré eux**    | Célèbres pour une affaire judiciaire, jugée il y a plus de deux ans. Humour noir assumé |
 
-## Les données
+- **Choisir** : clic sur une carte, puis « Confirmer » (ou « Annuler »). Au clavier : Tab puis Entrée.
+- **Jamais deux fois le même duel**, et une fois tes classements remplis, au moins un dîner sur 15 ramène l'un de tes favoris ou de tes recalés.
+- **Un filtre par catégorie**, caché par défaut : ajoute `?withfilter=true` à l'adresse.
 
-714 personnalités françaises vivantes, les plus connues de chaque domaine selon
-[Wikidata](https://www.wikidata.org) (nombre de Wikipédias qui leur consacrent un
-article), plus une sélection à la main de milliardaires et de personnes célèbres pour une affaire
-judiciaire jugée il y a plus de deux ans. Les résumés viennent de [Wikipédia](https://fr.wikipedia.org), les photos de
-[Wikimedia Commons](https://commons.wikimedia.org), avec leur auteur et leur licence
-affichés sous chaque photo.
+## 📊 Tes stats
 
-## Développement
+« Mes stats » fait le bilan de tes soirées : nombre de dîners réservés, les 10 personnes
+les plus invitées et les 10 plus recalées (avec podium et ex aequo), ta catégorie favorite
+et la moins appréciée. Le tout filtrable par catégorie.
+
+> 🔒 **Rien ne quitte ton navigateur.** Tes stats vivent dans le `localStorage`, sans
+> compte, sans cookie, sans traceur.
+
+## 📚 Les données
+
+**669 personnalités françaises vivantes**, les plus connues de chaque domaine selon
+[Wikidata](https://www.wikidata.org) (au nombre de Wikipédias qui leur consacrent un
+article), complétées à la main pour les milliardaires et les « malgré eux ».
+
+- Les résumés viennent de [Wikipédia](https://fr.wikipedia.org), chargés à la volée.
+- Les photos viennent de [Wikimedia Commons](https://commons.wikimedia.org), sous licence
+  libre, avec leur auteur et leur licence affichés sous chaque photo. Sans photo libre,
+  la carte montre une silhouette en contre-jour.
+- Les textes sont factuels : l'humour naît de la confrontation, jamais d'un commentaire
+  sur les personnes.
+
+## 🛠️ Développement
 
 ```bash
 nvm use          # Node 26
 make install
 make start       # http://localhost:4903
-make pool        # régénère public/people.json depuis Wikidata (~10 min)
-make check       # build, lint, typecheck, knip, formatage, tests
-make test-e2e    # tests de bout en bout (Chromium)
 ```
 
-## Licence
+| Commande        | Effet                                                               |
+| --------------- | ------------------------------------------------------------------- |
+| `make pool`     | Régénère `public/people.json` depuis Wikidata (~10 min, avec cache) |
+| `make og`       | Régénère l'image de partage `public/og.png` depuis `design/og.html` |
+| `make check`    | Build, lint, typecheck, knip, formatage, tests                      |
+| `make test-e2e` | Tests de bout en bout (Chromium, Wikimedia simulé)                  |
+
+Déployé sur [Vercel](https://vercel.com). La documentation technique (architecture, règles
+du pool, conventions) est dans [AGENTS.md](AGENTS.md).
+
+## 📄 Licence
 
 [MIT](LICENSE). Les photos restent sous la licence de leurs auteurs.
+
+<div align="center">
+<br />
+<sub>Made with ❤️ by <a href="https://github.com/JulienMattiussi">YavaDeus</a></sub>
+</div>
