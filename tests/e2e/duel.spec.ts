@@ -81,6 +81,25 @@ test('choosing someone books the dinner and brings a new pair', async ({ page })
   await expect(page.getByText(/2 dîners réservés/)).toBeVisible()
 })
 
+test('clicking the chosen card again keeps it in the middle', async ({ page }) => {
+  await settled(page)
+  const [first] = await names(page)
+  const card = page.getByRole('button', { name: `Dîner avec ${first}` })
+  const middle = async () => {
+    const box = await card.boundingBox()
+    return box ? Math.round(box.x + box.width / 2) : 0
+  }
+  await card.click()
+  await settled(page)
+  const centred = await middle()
+  await card.click()
+  await settled(page)
+
+  expect(await middle()).toBe(centred)
+  expect(centred).toBe(Math.round((page.viewportSize()?.width ?? 0) / 2))
+  await expect(page.getByRole('button', { name: 'Confirmer' })).toBeVisible()
+})
+
 test('the domain filter only shows up with ?withfilter=true', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Domaine' })).toHaveCount(0)
   await page.goto('/?withfilter=true')

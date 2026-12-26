@@ -51,6 +51,9 @@ export const MIN_SITELINKS: Record<QueriedDomain, number> = {
   showbiz: 15,
 }
 
+/** Domains where a person without a photo still gets in (the card shows a silhouette): many TV faces have none on Wikidata */
+export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
+
 /** Most people kept per domain */
 export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
@@ -163,7 +166,8 @@ export function toCandidates(domain: QueriedDomain, rows: Bindings): Candidate[]
   const occRanks = new Map<string, number>()
   for (const row of rows) {
     const candidate = toCandidate(row)
-    if (!candidate?.imageFile || !row.occ || !candidate.occupation) continue
+    if (!candidate || !row.occ || !candidate.occupation) continue
+    if (!candidate.imageFile && !PHOTO_OPTIONAL.has(domain)) continue
     if (!isMainlyFrench(candidate.description)) continue
     const occId = entityId(row.occ.value)
     const condition = CONDITIONAL_OCCUPATIONS[domain]?.[occId]
@@ -179,7 +183,7 @@ export function toCandidates(domain: QueriedDomain, rows: Bindings): Candidate[]
 /**
  * People the rules miss but who belong in the game: Wikidata lists no
  * matching occupation, or a dual nationality in the description. They may have
- * no photo: the card then shows their initials.
+ * no photo: the card then shows a silhouette.
  */
 export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q21511883: 'politique', // Brigitte Macron, "enseignante"
@@ -251,6 +255,8 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q436682', // Valérie Kaprisky
   'Q457268', // Alexandra Lamy
   'Q21405456', // Jain
+  'Q1888059', // Woodkid
+  'Q465971', // Laura Smet
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */

@@ -1,6 +1,10 @@
+import { DomainIcon } from '@/DomainIcon.tsx'
 import { RankingAvatar } from '@/RankingAvatar.tsx'
 import { rankTiers, sharedRanks, type Tier } from '@/lib/history.ts'
 import { domainLabel, type Person } from '@/lib/types.ts'
+
+/** A full list spreads over the height of its neighbour; a short one stays packed at the top */
+const FULL = 10
 
 export type Accent = 'glow' | 'neon'
 
@@ -67,12 +71,14 @@ export function RankingList({
   const tiers = rankTiers(counts)
 
   return (
-    <section className={`rounded-2xl border-3 bg-stage p-4 sm:p-5 ${colors.frame}`}>
+    <section className={`flex flex-col rounded-2xl border-3 bg-stage p-4 sm:p-5 ${colors.frame}`}>
       <h2 className={`font-display text-3xl tracking-wide ${colors.title}`}>{title}</h2>
       {items.length === 0 ? (
         <p className="mt-3 text-sm text-dim">Personne pour l'instant.</p>
       ) : (
-        <ol className="mt-3 flex flex-col gap-3">
+        <ol
+          className={`mt-3 flex flex-1 flex-col gap-3 ${items.length >= FULL ? 'justify-between' : ''}`}
+        >
           {items.map(({ person, count }, index) => {
             const rank = ranks[index] ?? index + 1
             const tier = tiers[index] ?? 'rest'
@@ -106,7 +112,10 @@ export function RankingList({
                     >
                       {person.name}
                     </a>
-                    <span className="shrink-0 text-xs text-dim">{domainLabel(person)}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs text-dim">
+                      <DomainIcon domain={person.domain} className="size-3" />
+                      {domainLabel(person)}
+                    </span>
                   </p>
                   <div aria-hidden="true" className="mt-1.5 h-1.5 rounded-full bg-spot">
                     <div

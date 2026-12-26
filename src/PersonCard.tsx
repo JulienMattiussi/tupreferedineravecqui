@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { DomainIcon } from '@/DomainIcon.tsx'
 import { Silhouette, type Spotlight } from '@/Silhouette.tsx'
 import { ageOf } from '@/lib/pairs.ts'
 import { domainLabel, type Person, type PersonDetails } from '@/lib/types.ts'
@@ -67,6 +68,8 @@ export function PersonCard({
   const card = useRef<HTMLElement>(null)
 
   function choose() {
+    // Once moved, the card's own position is the middle: measuring again would send it back.
+    if (state !== 'idle') return
     const stage = card.current?.parentElement?.getBoundingClientRect()
     const own = card.current?.getBoundingClientRect()
     if (stage && own) setShiftToCenter(stage.left + stage.width / 2 - (own.left + own.width / 2))
@@ -96,7 +99,7 @@ export function PersonCard({
         type="button"
         onClick={choose}
         aria-label={`Dîner avec ${person.name}`}
-        className="flex flex-1 cursor-pointer flex-col rounded-2xl text-left focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white"
+        className="flex flex-1 cursor-pointer flex-col rounded-2xl text-left select-none focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         <div className="relative aspect-[2/3] w-full shrink-0 overflow-hidden rounded-t-[13px] bg-spot sm:aspect-[8/7]">
           {details && !details.photo && (
@@ -131,8 +134,9 @@ export function PersonCard({
           className={`flex flex-col items-start gap-1 border-t-4 bg-night px-3 py-2 sm:px-5 sm:py-3 ${colors.photo}`}
         >
           <span
-            className={`rounded px-2 font-display text-sm tracking-[0.12em] whitespace-nowrap text-night sm:text-lg sm:tracking-[0.2em] ${colors.badge}`}
+            className={`inline-flex items-center gap-1.5 rounded px-2 font-display text-sm tracking-[0.12em] whitespace-nowrap text-night sm:text-lg sm:tracking-[0.2em] ${colors.badge}`}
           >
+            <DomainIcon domain={person.domain} className="size-[1em]" />
             {domainLabel(person)}
           </span>
           <h2 className="font-display text-2xl leading-none tracking-wide sm:text-5xl">

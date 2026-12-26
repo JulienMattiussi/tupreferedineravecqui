@@ -202,6 +202,19 @@ describe('Stats', () => {
     expect(within(refused).getByText("Personne pour l'instant.")).toBeInTheDocument()
   })
 
+  it('shows the favourite and the least liked category', async () => {
+    playedFiveTimes()
+    window.history.replaceState(null, '', '/#stats')
+    render(<App />)
+
+    const best = (await screen.findByText('Catégorie favorite')).parentElement!
+    expect(best).toHaveTextContent('Politique')
+    expect(best).toHaveTextContent('100 % de duels gagnés')
+    const worst = screen.getByText('La moins appréciée').parentElement!
+    expect(worst).toHaveTextContent('Médias')
+    expect(worst).toHaveTextContent('17 % de duels gagnés')
+  })
+
   it('waits for a few dinners before ranking', async () => {
     window.history.replaceState(null, '', '/#stats')
     render(<App />)

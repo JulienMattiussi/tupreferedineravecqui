@@ -1,3 +1,4 @@
+import { DomainIcon } from '@/DomainIcon.tsx'
 import { DOMAIN_LABELS, type DomainFilter as Filter } from '@/lib/types.ts'
 
 const OPTIONS: [Filter, string][] = [
@@ -20,8 +21,9 @@ export function DomainFilter({
           type="button"
           aria-pressed={option === value}
           onClick={() => onChange(option)}
-          className="cursor-pointer rounded border-2 border-spot bg-stage px-4 py-1 font-display text-lg tracking-widest text-haze aria-pressed:border-glow aria-pressed:bg-glow aria-pressed:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
+          className="inline-flex cursor-pointer items-center gap-2 rounded border-2 border-spot bg-stage px-4 py-1 font-display text-lg tracking-widest text-haze aria-pressed:border-glow aria-pressed:bg-glow aria-pressed:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
         >
+          {option !== 'all' && <DomainIcon domain={option} className="size-4" />}
           {label}
         </button>
       ))}

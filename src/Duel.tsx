@@ -139,8 +139,13 @@ export function Duel({
           <span aria-hidden="true" className="hidden size-2 rounded-full bg-neon sm:block" />
           <span className="text-glow">Un invité : deux choix possibles</span>
         </p>
-        <h1 className="font-display text-4xl leading-none tracking-wide text-glow sm:text-6xl">
-          Tu préfères dîner avec qui&nbsp;?
+        <h1 className="flex items-center gap-2 font-display text-4xl leading-none tracking-wide text-glow sm:gap-4 sm:text-6xl">
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            className="hidden size-[0.85em] shrink-0 -rotate-6 sm:block"
+          />
+          <span>Tu préfères dîner avec qui&nbsp;?</span>
         </h1>
         {showFilter() && <DomainFilter value={filter} onChange={changeFilter} />}
       </header>

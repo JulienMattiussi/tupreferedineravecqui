@@ -25,11 +25,11 @@ et une nouvelle paire arrive.
 - Un filtre pour rester dans un seul domaine, caché par défaut : ajouter `?withfilter=true` à l'adresse.
 - Le même duel ne revient jamais, et une fois tes classements remplis, au moins un dîner sur 15 ramène quelqu'un qui y figure.
 - « Mes stats » : nombre de dîners, les 10 personnes les plus invitées et les 10 plus
-  recalées, filtrables par domaine. Tout reste dans ton navigateur.
+  recalées, filtrables par domaine, et ta catégorie favorite et la moins appréciée. Tout reste dans ton navigateur.
 
 ## Les données
 
-676 personnalités françaises vivantes, les plus connues de chaque domaine selon
+714 personnalités françaises vivantes, les plus connues de chaque domaine selon
 [Wikidata](https://www.wikidata.org) (nombre de Wikipédias qui leur consacrent un
 article), plus une sélection à la main de milliardaires et de personnes célèbres pour une affaire
 judiciaire jugée il y a plus de deux ans. Les résumés viennent de [Wikipédia](https://fr.wikipedia.org), les photos de

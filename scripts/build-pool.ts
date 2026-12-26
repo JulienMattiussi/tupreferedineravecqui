@@ -14,6 +14,7 @@ import {
   MANUAL_EXCLUSIONS,
   MAX_PER_DOMAIN,
   MIN_SITELINKS,
+  PHOTO_OPTIONAL,
   isMediaPerson,
   isModel,
   MODEL_OCCUPATION,
@@ -38,12 +39,18 @@ const query = (text: string) => sparql(text, CACHE_DIR, FRESH)
 async function fetchCandidates(domain: QueriedDomain): Promise<Candidate[]> {
   const rows: Bindings = []
   for (const occupation of occupationsOf(domain)) {
-    rows.push(...(await query(occupationQuery(occupation, MIN_SITELINKS[domain]))))
+    rows.push(
+      ...(await query(
+        occupationQuery(occupation, MIN_SITELINKS[domain], !PHOTO_OPTIONAL.has(domain)),
+      )),
+    )
   }
   return toCandidates(domain, rows)
 }
 
-function occupationQuery(occupation: string, minSitelinks: number) {
+function occupationQuery(occupation: string, minSitelinks: number, photoRequired: boolean) {
+  // Same text as before when the photo is required, so the cached results still apply
+  const photo = photoRequired ? 'wdt:P18 ?image;' : ''
   return `
     SELECT ?p ?pLabel ?pDescription ?birth ?gender ?image ?article ?links ?occ ?occLabel WHERE {
       BIND(wd:${occupation} AS ?occ)
@@ -51,12 +58,12 @@ function occupationQuery(occupation: string, minSitelinks: number) {
          wdt:P27 wd:Q142;
          wdt:P31 wd:Q5;
          wdt:P569 ?birth;
-         wdt:P18 ?image;
+         ${photo}
          wikibase:sitelinks ?links.
       FILTER(?links >= ${minSitelinks})
       FILTER(YEAR(?birth) >= 1925)
       FILTER NOT EXISTS { ?p wdt:P570 [] }
-      OPTIONAL { ?p wdt:P21 ?gender }
+      OPTIONAL { ?p wdt:P21 ?gender }${photoRequired ? '' : '\n      OPTIONAL { ?p wdt:P18 ?image }'}
       ?article schema:about ?p; schema:isPartOf <https://fr.wikipedia.org/>.
       SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". }
     }
@@ -116,7 +123,7 @@ async function main() {
   candidatesByDomain.medias = candidatesByDomain.medias.filter((c) => isMediaPerson(c.description))
 
   const minSitelinks = Math.min(...Object.values(MIN_SITELINKS))
-  const models = personIds(await query(occupationQuery(MODEL_OCCUPATION, minSitelinks)))
+  const models = personIds(await query(occupationQuery(MODEL_OCCUPATION, minSitelinks, false)))
   for (const domain of DOMAINS) {
     if (domain === 'politique') continue
     candidatesByDomain[domain] = candidatesByDomain[domain].filter(

@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { CategoryTile } from '@/CategoryTile.tsx'
 import { DomainFilter } from '@/DomainFilter.tsx'
 import { RankingList } from '@/RankingList.tsx'
+import { categoryExtremes } from '@/lib/categories.ts'
 import { ranking, type History } from '@/lib/history.ts'
 import type { DomainFilter as Filter, Person } from '@/lib/types.ts'
 
@@ -35,6 +37,7 @@ export function StatsView({
   }
 
   const plural = history.dinners > 1 ? 's' : ''
+  const extremes = history.dinners >= MIN_DINNERS ? categoryExtremes(history, pool) : null
 
   return (
     <section className="flex w-full flex-col items-center gap-6 py-2">
@@ -62,12 +65,30 @@ export function StatsView({
           Tes stats
         </h1>
       </div>
-      <p className="flex flex-col items-center rounded-2xl border-3 border-neon bg-stage px-10 py-3 shadow-[0_0_0_6px_var(--color-night),0_0_0_9px_var(--color-neon)]">
-        <span className="font-display text-7xl leading-none sm:text-8xl">{history.dinners}</span>
-        <span className="font-display text-xl tracking-[0.2em] text-haze">
-          dîner{plural} réservé{plural}
-        </span>
-      </p>
+      <div className="grid w-full max-w-3xl grid-cols-2 items-stretch gap-x-4 gap-y-6 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-8">
+        <p className="col-span-2 flex flex-col items-center justify-self-center rounded-2xl sm:order-2 sm:col-span-1 sm:col-start-2 border-3 border-neon bg-stage px-10 py-3 shadow-[0_0_0_6px_var(--color-night),0_0_0_9px_var(--color-neon)]">
+          <span className="font-display text-7xl leading-none sm:text-8xl">{history.dinners}</span>
+          <span className="font-display text-xl tracking-[0.2em] text-haze">
+            dîner{plural} réservé{plural}
+          </span>
+        </p>
+        {extremes && (
+          <>
+            <CategoryTile
+              title="Catégorie favorite"
+              score={extremes.best}
+              accent="glow"
+              className="sm:order-1"
+            />
+            <CategoryTile
+              title="La moins appréciée"
+              score={extremes.worst}
+              accent="neon"
+              className="sm:order-3"
+            />
+          </>
+        )}
+      </div>
 
       {history.dinners < MIN_DINNERS ? (
         <p className="text-center text-haze">

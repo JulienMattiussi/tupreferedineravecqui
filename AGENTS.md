@@ -29,6 +29,7 @@ src/
 ├── lib/                 # Logique pure, zéro React (entièrement testée)
 │   ├── types.ts         # Person, PersonDetails, domaines et leurs libellés
 │   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus et les paires jouées, peut imposer une personne) + ageOf
+│   ├── categories.ts    # Catégorie favorite et moins appréciée (part de duels gagnés)
 │   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, classements, retour des favoris
 │   ├── remarks.ts       # Remarques au joueur après chaque dîner (jamais sur l'invité)
 │   └── wiki.ts          # Résumé Wikipédia, crédits photo Commons (avec cache), URL de miniature
@@ -38,7 +39,10 @@ src/
 ├── Silhouette.tsx       # Silhouette en contre-jour à la place d'une photo manquante
 ├── StatsView.tsx        # Mes stats : dîners, classements filtrables par domaine, effacement
 ├── RankingList.tsx      # Un top 10 (plus invités ou plus recalés), photo ronde, lien Wikipédia
+├── RankingAvatar.tsx    # Photo ronde d'un classement, crédits au survol
+├── CategoryTile.tsx     # Tuile catégorie favorite ou moins appréciée
 ├── DomainFilter.tsx     # Filtre par domaine, affiché avec ?withfilter=true
+├── DomainIcon.tsx       # Icône de chaque domaine (filtre, carte, stats)
 ├── main.tsx             # Point d'entrée
 └── index.css            # Import Tailwind + thème plateau télé (couleurs, polices, animations)
 scripts/
@@ -66,7 +70,7 @@ Deux étapes, pour rester sous les limites de débit de Wikimedia :
 1. **Pool, à la génération** (`make pool`) : `scripts/build-pool.ts` interroge uniquement
    Wikidata (SPARQL, une requête par métier : une requête par domaine dépasse le délai du
    serveur) et écrit `public/people.json`. Critères : nationalité française (P27) confirmée
-   par la description Wikidata, vivant, né en 1925 ou après, avec photo et article sur
+   par la description Wikidata, vivant, né en 1925 ou après, avec photo (sauf en médias) et article sur
    fr.wikipedia. Classement au nombre de wikis qui ont une page sur la personne
    (notoriété), 250 personnes par domaine au plus.
 2. **Détails, dans le navigateur** : `src/lib/wiki.ts` charge le résumé Wikipédia (API REST
@@ -94,6 +98,8 @@ Règles (`scripts/lib/rules.ts`) :
   mais peu connues en France (un ancien ministre d'État de Monaco).
 - Mannequins exclus (le choix serait trop facile), repérés par le métier Wikidata ou par
   la description (« mannequin », « miss », « reine de beauté »), sauf en politique.
+- Photo : obligatoire, sauf en médias (`PHOTO_OPTIONAL`) où beaucoup de visages de la télé
+  n'en ont pas dans Wikidata ; la carte affiche alors une silhouette.
 - Ajouts manuels (`MANUAL_ADDITIONS`) : des personnes que les règles ratent (aucun métier
   Wikidata utile, double nationalité dans la description), ajoutées dans un domaine choisi,
   hors plafond, même sans photo (la carte affiche alors une silhouette, féminine ou masculine selon Wikidata P21).
