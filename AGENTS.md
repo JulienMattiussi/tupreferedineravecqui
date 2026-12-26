@@ -37,10 +37,12 @@ src/
 │   ├── outbox.ts        # File des choix à envoyer (localStorage), envoi par lots avec sendBeacon
 │   ├── globalStats.ts   # Lecture des stats du site (GET /api/stats)
 │   ├── remarks.ts       # Remarques au joueur après chaque dîner (jamais sur l'invité)
+│   ├── share.ts         # Lien de partage d'un duel (?d=, code brouillé avec contrôle), texte partagé
 │   └── wiki.ts          # Résumé Wikipédia, crédits photo Commons (avec cache), URL de miniature
 ├── App.tsx              # Charge le pool et l'historique, aiguille entre duel et stats (#stats)
 ├── Duel.tsx             # Écran de jeu : paire, choix à confirmer, animations, filtre
 ├── PersonCard.tsx       # Carte d'une personne (photo, infos, crédits)
+├── ShareButton.tsx      # « Partager ce dilemme » : partage natif, sinon copie du lien
 ├── Silhouette.tsx       # Silhouette en contre-jour à la place d'une photo manquante
 ├── StatsView.tsx        # Page des stats : onglets « Mes stats » et « Tout le monde », effacement
 ├── StatsBoard.tsx       # Compteur, catégories, deux top 10 et « Ça divise », filtrables (pour les deux onglets)
@@ -143,6 +145,20 @@ un JSON tronqué, et le script relance. Chaque résultat est mis en cache dans
 cache.
 
 ---
+
+## Lien de partage
+
+- Après un dîner confirmé, « Partager ce dilemme » ouvre le partage natif
+  (`navigator.share`), ou copie le lien et le texte dans le presse-papier.
+- Le lien `?d=<code>` porte la paire et le choix de l'expéditeur. Le code
+  (`src/lib/share.ts`) entrelace les chiffres des deux ids Wikidata, ajoute en tête un
+  chiffre de choix, passe en base 36 et finit par un caractère de contrôle : il ne se lit
+  pas à l'oeil, pour qu'on ne fabrique pas un duel en combinant des ids. Ce n'est pas une
+  sécurité, juste un frein.
+- À l'ouverture, ce duel passe en premier (côtés tirés au hasard), avec le bandeau « On te
+  pose la question : avec qui tu dînes ? », et le paramètre quitte l'adresse. Après le
+  choix, une ligne dit si l'on est d'accord avec l'expéditeur. Un code invalide ou une
+  personne sortie du pool : on joue normalement.
 
 ## Stats
 

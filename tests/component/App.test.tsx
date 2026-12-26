@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { App } from '@/App.tsx'
 import type { Person } from '@/lib/types.ts'
 import { emptyHistory, recordChoice, saveHistory } from '@/lib/history.ts'
+import { encodeDuel } from '@/lib/share.ts'
 import { clearDetailsCache } from '@/lib/wiki.ts'
 import { person } from '../fixtures.ts'
 
@@ -308,5 +309,53 @@ describe('Stats', () => {
     await user.click(await screen.findByRole('tab', { name: 'Tout le monde' }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('indisponibles')
+  })
+
+  it('copies a link to the dilemma just played', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findAllByRole('article')
+    const [first, second] = shownNames()
+
+    await user.click(screen.getByRole('button', { name: `Dîner avec ${first}` }))
+    await user.click(screen.getByRole('button', { name: 'Confirmer' }))
+    await user.click(screen.getByRole('button', { name: 'Partager ce dilemme' }))
+
+    expect(screen.getByRole('button', { name: 'Lien copié !' })).toBeInTheDocument()
+    const copied = await navigator.clipboard.readText()
+    expect(copied).toMatch(
+      new RegExp(
+        `^Ce soir, j'ai dîné avec ${first} plutôt qu'avec ${second}\\..* http.*\\?d=[0-9a-z]+$`,
+      ),
+    )
+    expect(copied).not.toMatch(/P1|P2|S1|S2|S3/)
+  })
+
+  it('opens a shared link on its duel and tells whether the sender agrees', async () => {
+    // Shared codes carry Wikidata ids (Q and digits)
+    const wikidataPool = POOL.map((p, i) => ({ ...p, id: `Q${i + 1}` }))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        url.endsWith('people.json')
+          ? Promise.resolve(new Response(JSON.stringify(wikidataPool)))
+          : respond(url),
+      ),
+    )
+    window.history.replaceState(null, '', `/?d=${encodeDuel({ ids: ['Q4', 'Q1'], chosen: 'Q4' })}`)
+    const user = userEvent.setup()
+    render(<App />)
+
+    await screen.findAllByRole('article')
+    expect(shownNames().sort()).toEqual(['Alice Politique', 'David Medias'])
+    expect(screen.getByText('On te pose la question : avec qui tu dînes ?')).toBeInTheDocument()
+    expect(window.location.search).toBe('')
+
+    await user.click(screen.getByRole('button', { name: 'Dîner avec Alice Politique' }))
+    await user.click(screen.getByRole('button', { name: 'Confirmer' }))
+
+    expect(
+      screen.getByText('Ton ami·e avait choisi David Medias : pas d’accord !'),
+    ).toBeInTheDocument()
   })
 })

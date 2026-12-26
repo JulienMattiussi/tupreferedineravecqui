@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { DomainFilter } from '@/DomainFilter.tsx'
 import { PersonCard, type CardState } from '@/PersonCard.tsx'
+import { ShareButton } from '@/ShareButton.tsx'
 import { favouritesDue, pairKey, type History } from '@/lib/history.ts'
 import { PairPicker, type Pair } from '@/lib/pairs.ts'
 import { pickRemark } from '@/lib/remarks.ts'
+import { SHARE_PARAM, sharedDuelFrom } from '@/lib/share.ts'
 import type { DomainFilter as Filter, Person } from '@/lib/types.ts'
 import { loadDetails } from '@/lib/wiki.ts'
 
@@ -11,11 +13,11 @@ import { loadDetails } from '@/lib/wiki.ts'
 const CHOSEN_MS = 1200
 const LEAVE_MS = 200
 
-/** The domain filter is hidden unless the page is opened with ?withfilter=true */
 /** The buttons rise once the chosen card has mostly reached the middle */
 const CONFIRM_BUTTON =
   'cursor-pointer rounded border-2 px-4 py-1 font-display text-xl tracking-[0.15em] shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-2xl sm:tracking-[0.2em] motion-safe:animate-rise'
 
+/** The domain filter is hidden unless the page is opened with ?withfilter=true */
 const showFilter = () => new URLSearchParams(window.location.search).get('withfilter') === 'true'
 
 /** The game screen. The pool and the player's history belong to App, shared with the stats. */
@@ -33,7 +35,11 @@ export function Duel({
   const [chosen, setChosen] = useState<0 | 1 | null>(null)
   const [confirmed, setConfirmed] = useState(false)
   const [leaving, setLeaving] = useState(false)
-  const [lastChoice, setLastChoice] = useState<string | null>(null)
+  const [lastDuel, setLastDuel] = useState<{ winner: Person; loser: Person } | null>(null)
+  /** Opened from a shared link: the shared pair, and who the sender chose */
+  const [invite, setInvite] = useState(() => sharedDuelFrom(window.location.search, pool))
+  const openingPair = useRef(invite?.pair)
+  const [verdict, setVerdict] = useState<string | null>(null)
   const [remark, setRemark] = useState<string | null>(null)
   const picker = useRef<PairPicker | null>(null)
   const upcoming = useRef<Pair | null>(null)
@@ -46,12 +52,13 @@ export function Duel({
     latestHistory.current = history
   }, [history])
 
-  const showNextPair = useCallback((activeFilter: Filter, reuseUpcoming = true) => {
+  const showNextPair = useCallback((activeFilter: Filter, reuseUpcoming = true, forced?: Pair) => {
     if (!picker.current) return
     window.clearTimeout(timer.current)
     const next =
-      (reuseUpcoming && upcoming.current) ||
-      picker.current.next(activeFilter, favouritesDue(latestHistory.current))
+      forced ??
+      ((reuseUpcoming && upcoming.current) ||
+        picker.current.next(activeFilter, favouritesDue(latestHistory.current)))
     upcoming.current = picker.current.next(
       activeFilter,
       favouritesDue(
@@ -74,7 +81,13 @@ export function Duel({
     picker.current = new PairPicker(pool, Math.random, (a, b) =>
       seenPairs.current.has(pairKey(a, b)),
     )
-    showNextPair('all', false)
+    if (openingPair.current) {
+      // A reload goes back to the normal game
+      const url = new URL(window.location.href)
+      url.searchParams.delete(SHARE_PARAM)
+      window.history.replaceState(null, '', url)
+    }
+    showNextPair('all', false, openingPair.current)
   }, [pool, showNextPair])
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
@@ -87,8 +100,16 @@ export function Duel({
   function confirm() {
     if (!pair || chosen === null || confirmed) return
     setConfirmed(true)
-    onChoice(pair[chosen], pair[chosen === 0 ? 1 : 0])
-    setLastChoice(pair[chosen].name)
+    const [winner, loser] = [pair[chosen], pair[chosen === 0 ? 1 : 0]]
+    onChoice(winner, loser)
+    setLastDuel({ winner, loser })
+    const fromInvite = invite?.pair === pair
+    setVerdict(
+      fromInvite && invite.chosen
+        ? `Ton ami·e avait choisi ${invite.chosen.name} : ${invite.chosen === winner ? 'vous êtes d’accord !' : 'pas d’accord !'}`
+        : null,
+    )
+    if (fromInvite) setInvite(null)
     setRemark((previous) => pickRemark(previous))
     timer.current = window.setTimeout(() => {
       setLeaving(true)
@@ -150,6 +171,12 @@ export function Duel({
         {showFilter() && <DomainFilter value={filter} onChange={changeFilter} />}
       </header>
 
+      {invite?.pair === pair && (
+        <p className="mt-3 font-display text-xl tracking-[0.15em] text-neon">
+          On te pose la question : avec qui tu dînes ?
+        </p>
+      )}
+
       <main aria-live="polite" className="my-5 w-full">
         {pair && (
           <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2 sm:gap-5">
@@ -182,10 +209,17 @@ export function Duel({
         )}
       </main>
 
-      <p className="flex min-h-11 items-center text-center text-base font-bold text-glow">
-        {lastChoice &&
-          `Ce soir, tu dînes avec ${lastChoice}. ${remark} ${history.dinners} dîner${plural} réservé${plural}.`}
-      </p>
+      {verdict && <p className="font-display text-xl tracking-[0.1em] text-neon">{verdict}</p>}
+      <div className="flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+        {lastDuel && (
+          <>
+            <p className="text-base font-bold text-glow">
+              {`Ce soir, tu dînes avec ${lastDuel.winner.name}. ${remark} ${history.dinners} dîner${plural} réservé${plural}.`}
+            </p>
+            <ShareButton winner={lastDuel.winner} loser={lastDuel.loser} />
+          </>
+        )}
+      </div>
     </div>
   )
 }

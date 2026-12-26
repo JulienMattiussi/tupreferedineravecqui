@@ -39,6 +39,7 @@ tu confirmes, et la paire suivante entre en scène.
 
 - **Choisir** : clic sur une carte, puis « Confirmer » (ou « Annuler »). Au clavier : Tab puis Entrée.
 - **Jamais deux fois le même duel**, et une fois tes classements remplis, au moins un dîner sur 15 ramène l'un de tes favoris ou de tes recalés.
+- **Partager ce dilemme** : après un dîner, envoie le duel à un ami ou une amie, qui découvre en jouant si vous êtes d'accord.
 - **Un filtre par catégorie**, caché par défaut : ajoute `?withfilter=true` à l'adresse.
 
 ## 📊 Les stats
