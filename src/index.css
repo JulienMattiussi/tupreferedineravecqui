@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #0b1030;
+  --color-stage: #141a45;
+  --color-spot: #232b66;
+  --color-dim: #8f97d6;
+  --color-haze: #c9cdf2;
+  --color-glow: #ffe14d;
+  --color-neon: #ff2e88;
+  --font-sans: Barlow, system-ui, sans-serif;
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+
+  /* Round transitions: the next pair slides in from the sides */
+  --animate-enter-left: enter-left 450ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  --animate-enter-right: enter-right 450ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  --animate-pop: pop 400ms cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+
+  @keyframes enter-left {
+    from {
+      opacity: 0;
+      transform: translateX(-60px) rotate(-3deg);
+    }
+  }
+  @keyframes enter-right {
+    from {
+      opacity: 0;
+      transform: translateX(60px) rotate(3deg);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+}
+
+body {
+  @apply bg-night font-sans text-white;
+}

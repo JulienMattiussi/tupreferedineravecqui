@@ -1,0 +1,151 @@
+/**
+ * Builds public/people.json: living French public figures, ranked by notoriety.
+ * Only Wikidata is queried here (see AGENTS.md, "Données").
+ * Run with `make pool`; `npm run pool -- --fresh` ignores the SPARQL cache.
+ */
+import { writeFile } from 'node:fs/promises'
+import type { Domain, Person } from '../src/lib/types.ts'
+import {
+  bestPositions,
+  DOMAINS,
+  isPolitician,
+  MANUAL_ADDITIONS,
+  MANUAL_EXCLUSIONS,
+  MAX_PER_DOMAIN,
+  MIN_SITELINKS,
+  isMediaPerson,
+  isModel,
+  MODEL_OCCUPATION,
+  personIds,
+  occupationsOf,
+  POSITION_MIN_START_YEAR,
+  selectPeople,
+  toCandidates,
+  toManualCandidates,
+  type Bindings,
+  type Candidate,
+} from './lib/rules.ts'
+import { sparql } from './lib/wikidata.ts'
+
+const OUTPUT = new URL('../public/people.json', import.meta.url)
+const CACHE_DIR = new URL('./.cache/', import.meta.url)
+const FRESH = process.argv.includes('--fresh')
+
+const query = (text: string) => sparql(text, CACHE_DIR, FRESH)
+
+/** One query per occupation: a single query for a whole domain times out. */
+async function fetchCandidates(domain: Domain): Promise<Candidate[]> {
+  const rows: Bindings = []
+  for (const occupation of occupationsOf(domain)) {
+    rows.push(...(await query(occupationQuery(occupation, MIN_SITELINKS[domain]))))
+  }
+  return toCandidates(domain, rows)
+}
+
+function occupationQuery(occupation: string, minSitelinks: number) {
+  return `
+    SELECT ?p ?pLabel ?pDescription ?birth ?gender ?image ?article ?links ?occ ?occLabel WHERE {
+      BIND(wd:${occupation} AS ?occ)
+      ?p wdt:P106 ?occ;
+         wdt:P27 wd:Q142;
+         wdt:P31 wd:Q5;
+         wdt:P569 ?birth;
+         wdt:P18 ?image;
+         wikibase:sitelinks ?links.
+      FILTER(?links >= ${minSitelinks})
+      FILTER(YEAR(?birth) >= 1925)
+      FILTER NOT EXISTS { ?p wdt:P570 [] }
+      OPTIONAL { ?p wdt:P21 ?gender }
+      ?article schema:about ?p; schema:isPartOf <https://fr.wikipedia.org/>.
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". }
+    }
+  `
+}
+
+function manualQuery(ids: string[]) {
+  return `
+    SELECT ?p ?pLabel ?pDescription ?birth ?gender ?image ?article ?links WHERE {
+      VALUES ?p { ${ids.map((id) => `wd:${id}`).join(' ')} }
+      ?p wdt:P569 ?birth;
+         wikibase:sitelinks ?links.
+      OPTIONAL { ?p wdt:P18 ?image }
+      OPTIONAL { ?p wdt:P21 ?gender }
+      ?article schema:about ?p; schema:isPartOf <https://fr.wikipedia.org/>.
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". }
+    }
+  `
+}
+
+function positionsQuery(politicians: Candidate[]) {
+  return `
+    SELECT ?p ?posLabel ?posLinks WHERE {
+      VALUES ?p { ${politicians.map((c) => `wd:${c.id}`).join(' ')} }
+      ?p p:P39 ?st.
+      ?st ps:P39 ?pos;
+          pq:P580 ?start.
+      FILTER(YEAR(?start) >= ${POSITION_MIN_START_YEAR})
+      FILTER NOT EXISTS { ?st pq:P582 [] }
+      FILTER NOT EXISTS { ?st wikibase:rank wikibase:DeprecatedRank }
+      ?pos wikibase:sitelinks ?posLinks.
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". }
+    }
+  `
+}
+
+async function main() {
+  const candidatesByDomain = {} as Record<Domain, Candidate[]>
+  for (const domain of DOMAINS) {
+    const candidates = await fetchCandidates(domain)
+    candidatesByDomain[domain] = candidates.filter(
+      (c) => !(c.id in MANUAL_ADDITIONS) && !MANUAL_EXCLUSIONS.has(c.id),
+    )
+  }
+  const manual = toManualCandidates(await query(manualQuery(Object.keys(MANUAL_ADDITIONS))))
+
+  const politicians = candidatesByDomain.politique
+  const manualPoliticians = manual.filter((c) => c.domain === 'politique')
+  const positions = bestPositions(
+    await query(positionsQuery([...politicians, ...manualPoliticians])),
+    new Map([...politicians, ...manualPoliticians].map((c) => [c.id, c.female])),
+  )
+  candidatesByDomain.politique = politicians.filter((c) =>
+    isPolitician(c.description, positions.has(c.id)),
+  )
+
+  candidatesByDomain.medias = candidatesByDomain.medias.filter((c) => isMediaPerson(c.description))
+
+  const minSitelinks = Math.min(...Object.values(MIN_SITELINKS))
+  const models = personIds(await query(occupationQuery(MODEL_OCCUPATION, minSitelinks)))
+  for (const domain of DOMAINS) {
+    if (domain === 'politique') continue
+    candidatesByDomain[domain] = candidatesByDomain[domain].filter(
+      (c) => !models.has(c.id) && !isModel(c.description),
+    )
+  }
+
+  const selected = [...selectPeople(candidatesByDomain, MAX_PER_DOMAIN), ...manual]
+  for (const domain of DOMAINS) {
+    console.log(`${domain}: ${selected.filter((c) => c.domain === domain).length} kept`)
+  }
+
+  const people: Person[] = selected.map((c) => {
+    const description = c.description || c.occupation
+    return {
+      id: c.id,
+      name: c.name,
+      birthDate: c.birthDate,
+      domain: c.domain,
+      role: positions.get(c.id) ?? description,
+      description,
+      articleTitle: c.articleTitle,
+      wikipediaUrl: c.wikipediaUrl,
+      sitelinks: c.sitelinks,
+      imageFile: c.imageFile,
+    }
+  })
+
+  await writeFile(OUTPUT, `${JSON.stringify(people, null, 2)}\n`)
+  console.log(`${people.length} people written to public/people.json`)
+}
+
+await main()
