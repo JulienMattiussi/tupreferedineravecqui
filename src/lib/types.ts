@@ -11,7 +11,7 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   showbiz: 'Artistes',
   medias: 'Télé',
   malgrelui: 'Malgré eux',
-  milliardaires: 'Milliardaires',
+  milliardaires: 'Milliardaires ou pas loin',
 }
 
 /** The domain badge of one person, agreed with their gender */
@@ -22,7 +22,7 @@ export function domainLabel(person: Pick<Person, 'domain' | 'female'>): string {
     case 'showbiz':
       return 'Artiste'
     case 'milliardaires':
-      return 'Milliardaire'
+      return 'Milliardaire ou pas loin'
     default:
       return DOMAIN_LABELS[person.domain]
   }

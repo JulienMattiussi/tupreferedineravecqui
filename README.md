@@ -29,13 +29,13 @@ Ce soir, une seule personne a droit à ta table. Deux personnalités françaises
 côte à côte, avec photo, âge, fonction et un court résumé tiré de Wikipédia. Tu choisis,
 tu confirmes, et la paire suivante entre en scène.
 
-|                      |                                                                                         |
-| -------------------- | --------------------------------------------------------------------------------------- |
-| 🏛️ **Politique**     | Ministres, élus, anciens présidents                                                     |
-| ⭐ **Artistes**      | Cinéma, chanson, scène                                                                  |
-| 📺 **Télé**          | Animateurs, présentateurs, visages de la télé                                           |
-| 💎 **Milliardaires** | Les plus grandes fortunes françaises                                                    |
-| ⛓️ **Malgré eux**    | Célèbres pour une affaire judiciaire, jugée il y a plus de deux ans. Humour noir assumé |
+|                                  |                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------- |
+| 🏛️ **Politique**                 | Ministres, élus, anciens présidents                                                     |
+| ⭐ **Artistes**                  | Cinéma, chanson, scène                                                                  |
+| 📺 **Télé**                      | Animateurs, présentateurs, visages de la télé                                           |
+| 💎 **Milliardaires ou pas loin** | Les plus grandes fortunes françaises                                                    |
+| ⛓️ **Malgré eux**                | Célèbres pour une affaire judiciaire, jugée il y a plus de deux ans. Humour noir assumé |
 
 - **Choisir** : clic sur une carte, puis « Confirmer » (ou « Annuler »). Au clavier : Tab puis Entrée.
 - **Jamais deux fois le même duel**, et une fois tes classements remplis, au moins un dîner sur 15 ramène l'un de tes favoris ou de tes recalés.
@@ -55,7 +55,7 @@ L'onglet « Tout le monde » montre la même chose pour l'ensemble des joueurs d
 
 ## 📚 Les données
 
-**669 personnalités françaises vivantes**, les plus connues de chaque domaine selon
+**640 personnalités françaises vivantes**, les plus connues de chaque domaine selon
 [Wikidata](https://www.wikidata.org) (au nombre de Wikipédias qui leur consacrent un
 article), complétées à la main pour les milliardaires et les « malgré eux ».
 

@@ -7,6 +7,11 @@ node_modules
 dist
 *.local
 
+# Secrets: REDIS_URL lives on Vercel only
+.env
+.env.*
+.vercel
+
 # Coverage
 coverage/
 

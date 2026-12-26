@@ -12,6 +12,6 @@ describe('domainLabel', () => {
   })
 
   it('names one billionaire in the singular', () => {
-    expect(domainLabel({ domain: 'milliardaires', female: false })).toBe('Milliardaire')
+    expect(domainLabel({ domain: 'milliardaires', female: false })).toBe('Milliardaire ou pas loin')
   })
 })

@@ -58,7 +58,7 @@ export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
 export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
   medias: 250,
-  showbiz: 200,
+  showbiz: 160,
 }
 
 /** Wikidata often lacks end dates for old mandates: only recent ones are trusted. */
@@ -187,6 +187,11 @@ export function toCandidates(domain: QueriedDomain, rows: Bindings): Candidate[]
  */
 export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q21511883: 'politique', // Brigitte Macron, "enseignante"
+  Q945181: 'politique', // Patrick Balkany, 4 wikis: below the politique threshold
+  Q3154865: 'politique', // Isabelle Balkany, 2 wikis, no photo
+  Q111050069: 'politique', // Sylvain Durif, "personnalité médiatique": no occupation the queries look for
+  Q137612820: 'politique', // Bally Bagayoko, 10 wikis: below the politique threshold
+  Q353514: 'politique', // Teddy Riner, judoka: no sports category, filed here by choice
   Q143945: 'showbiz', // Carla Bruni, "franco-italienne"
   Q3009012: 'medias', // Cyril Hanouna, "franco-tunisien"
   Q3270032: 'medias', // Léa Salamé, "franco-libanaise", no photo
@@ -199,6 +204,10 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q459676: 'showbiz', // Marie-Anne Chazel, kept below the showbiz cap
   Q3219319: 'showbiz', // Laurent Lafitte, kept below the showbiz cap
   Q1429449: 'showbiz', // Florent Pagny, kept below the showbiz cap
+  Q261489: 'showbiz', // Sheila, kept below the showbiz cap
+  Q448508: 'showbiz', // Chantal Goya, kept below the showbiz cap
+  Q466982: 'showbiz', // Line Renaud, kept below the showbiz cap
+  Q1509297: 'showbiz', // Pierre Palmade, 11 wikis: below the showbiz threshold
   // Billionaires
   Q32055: 'milliardaires', // Bernard Arnault
   Q1371822: 'milliardaires', // François-Henri Pinault
@@ -211,6 +220,7 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q3438372: 'milliardaires', // Rodolphe Saadé
   Q1338183: 'milliardaires', // Emmanuel Besnier
   Q56305953: 'milliardaires', // Pierre-Édouard Stérin
+  Q3308806: 'milliardaires', // Michel-Édouard Leclerc, family fortune (E.Leclerc)
   // Famous for a court case, judged more than two years ago
   Q442162: 'malgrelui', // Jérôme Kerviel
   Q130220187: 'malgrelui', // Dominique Pelicot
@@ -228,6 +238,7 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q3310457: 'malgrelui', // Michel Neyret
   Q46579094: 'malgrelui', // Gilbert Chikli
   Q125143199: 'malgrelui', // Monique Olivier
+  Q55649583: 'malgrelui', // Alexandre Benalla, affaire Benalla (appeal ruling 2023)
 }
 
 /** Wikidata has no French description for these people */
@@ -263,6 +274,7 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q1888059', // Woodkid
   'Q465971', // Laura Smet
   'Q168012', // Alizée
+  'Q58168', // Nolwenn Leroy
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */
