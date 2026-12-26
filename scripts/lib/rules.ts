@@ -208,6 +208,11 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q448508: 'showbiz', // Chantal Goya, kept below the showbiz cap
   Q466982: 'showbiz', // Line Renaud, kept below the showbiz cap
   Q1509297: 'showbiz', // Pierre Palmade, 11 wikis: below the showbiz threshold
+  Q318991: 'showbiz', // Gad Elmaleh, "maroco-canadien": fails the nationality check
+  Q310692: 'showbiz', // Christian Clavier, "franco-belge": fails the nationality check
+  Q3167575: 'showbiz', // Jean-Marie Bigard, humoriste: no occupation the queries look for
+  Q3219247: 'showbiz', // Laurent Gerra, imitateur: no occupation the queries look for
+  Q3340173: 'medias', // Nicolas Canteloup, radio host whose description lacks television
   // Billionaires
   Q32055: 'milliardaires', // Bernard Arnault
   Q1371822: 'milliardaires', // François-Henri Pinault
