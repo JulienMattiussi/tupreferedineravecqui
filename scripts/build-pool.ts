@@ -4,9 +4,10 @@
  * Run with `make pool`; `npm run pool -- --fresh` ignores the SPARQL cache.
  */
 import { writeFile } from 'node:fs/promises'
-import type { Domain, Person } from '../src/lib/types.ts'
+import { DOMAIN_LABELS, type Person, type QueriedDomain } from '../src/lib/types.ts'
 import {
   bestPositions,
+  DESCRIPTION_OVERRIDES,
   DOMAINS,
   isPolitician,
   MANUAL_ADDITIONS,
@@ -34,7 +35,7 @@ const FRESH = process.argv.includes('--fresh')
 const query = (text: string) => sparql(text, CACHE_DIR, FRESH)
 
 /** One query per occupation: a single query for a whole domain times out. */
-async function fetchCandidates(domain: Domain): Promise<Candidate[]> {
+async function fetchCandidates(domain: QueriedDomain): Promise<Candidate[]> {
   const rows: Bindings = []
   for (const occupation of occupationsOf(domain)) {
     rows.push(...(await query(occupationQuery(occupation, MIN_SITELINKS[domain]))))
@@ -93,7 +94,7 @@ function positionsQuery(politicians: Candidate[]) {
 }
 
 async function main() {
-  const candidatesByDomain = {} as Record<Domain, Candidate[]>
+  const candidatesByDomain = {} as Record<QueriedDomain, Candidate[]>
   for (const domain of DOMAINS) {
     const candidates = await fetchCandidates(domain)
     candidatesByDomain[domain] = candidates.filter(
@@ -124,12 +125,12 @@ async function main() {
   }
 
   const selected = [...selectPeople(candidatesByDomain, MAX_PER_DOMAIN), ...manual]
-  for (const domain of DOMAINS) {
+  for (const domain of Object.keys(DOMAIN_LABELS)) {
     console.log(`${domain}: ${selected.filter((c) => c.domain === domain).length} kept`)
   }
 
   const people: Person[] = selected.map((c) => {
-    const description = c.description || c.occupation
+    const description = DESCRIPTION_OVERRIDES[c.id] ?? (c.description || c.occupation)
     return {
       id: c.id,
       name: c.name,
@@ -141,6 +142,7 @@ async function main() {
       wikipediaUrl: c.wikipediaUrl,
       sitelinks: c.sitelinks,
       imageFile: c.imageFile,
+      female: c.female,
     }
   })
 

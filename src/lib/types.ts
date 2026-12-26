@@ -1,4 +1,8 @@
-export type Domain = 'politique' | 'showbiz' | 'medias'
+/** Filled from Wikidata occupations by scripts/build-pool.ts */
+export type QueriedDomain = 'politique' | 'showbiz' | 'medias'
+
+/** Plus hand-picked ones (MANUAL_ADDITIONS): people famous for a court case, billionaires */
+export type Domain = QueriedDomain | 'malgrelui' | 'milliardaires'
 
 export type DomainFilter = Domain | 'all'
 
@@ -6,6 +10,20 @@ export const DOMAIN_LABELS: Record<Domain, string> = {
   politique: 'Politique',
   showbiz: 'Showbiz',
   medias: 'Médias',
+  malgrelui: 'Malgré eux',
+  milliardaires: 'Milliardaires',
+}
+
+/** The domain badge of one person, agreed with their gender */
+export function domainLabel(person: Pick<Person, 'domain' | 'female'>): string {
+  switch (person.domain) {
+    case 'malgrelui':
+      return person.female ? 'Célèbre malgré elle' : 'Célèbre malgré lui'
+    case 'milliardaires':
+      return 'Milliardaire'
+    default:
+      return DOMAIN_LABELS[person.domain]
+  }
 }
 
 /** One entry of public/people.json, built from Wikidata by scripts/build-pool.ts */
@@ -26,6 +44,8 @@ export interface Person {
   sitelinks: number
   /** Wikimedia Commons file name, null for a manual addition without a photo */
   imageFile: string | null
+  /** From Wikidata (P21), for the silhouette shown without a photo */
+  female: boolean
 }
 
 /** Loaded by the browser for the people on screen (see wiki.ts) */

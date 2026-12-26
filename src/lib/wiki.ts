@@ -59,13 +59,27 @@ interface CommonsImageInfo {
   extmetadata?: Record<string, { value: string } | undefined>
 }
 
+/** Commons redirects to a thumbnail of the requested width, without an API call */
+export function filePathUrl(file: string, width: number): string {
+  return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${width}`
+}
+
+export function filePageUrl(file: string): string {
+  return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`
+}
+
+/** "Author, licence", or just the author when Commons gives no licence */
+export function photoCredit(photo: Photo): string {
+  return [photo.author, photo.license].filter(Boolean).join(', ')
+}
+
 async function fetchPhoto(file: string | null): Promise<Photo | null> {
   if (!file) return null
   const fallback: Photo = {
-    url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${THUMB_WIDTH}`,
+    url: filePathUrl(file, THUMB_WIDTH),
     author: 'Wikimedia Commons',
     license: '',
-    sourceUrl: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`,
+    sourceUrl: filePageUrl(file),
   }
   const params = new URLSearchParams({
     action: 'query',

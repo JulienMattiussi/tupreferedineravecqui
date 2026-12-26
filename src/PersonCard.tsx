@@ -1,18 +1,24 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Silhouette, type Spotlight } from '@/Silhouette.tsx'
 import { ageOf } from '@/lib/pairs.ts'
-import { DOMAIN_LABELS, type Person, type PersonDetails } from '@/lib/types.ts'
-import { loadDetails } from '@/lib/wiki.ts'
+import { domainLabel, type Person, type PersonDetails } from '@/lib/types.ts'
+import { loadDetails, photoCredit } from '@/lib/wiki.ts'
 
-export type CardState = 'idle' | 'chosen' | 'dismissed'
+/** chosen: picked, waiting for confirmation; winner: confirmed, stamped */
+export type CardState = 'idle' | 'chosen' | 'winner' | 'rejected' | 'dismissed'
 
 const STATE_CLASSES: Record<CardState, string> = {
   idle: 'hover:-translate-y-1',
   chosen: 'z-10 scale-[1.06] sm:scale-[1.03]',
-  dismissed: 'scale-90 opacity-0',
+  winner: 'z-10 scale-[1.06] sm:scale-[1.03]',
+  rejected: 'pointer-events-none scale-75 opacity-40 grayscale',
+  dismissed: 'pointer-events-none scale-75 opacity-0 grayscale',
 }
 
 /** Each side of the stage has its own spotlight colour, whatever the domain. */
 export type Side = 'left' | 'right'
+
+const SPOTLIGHT: Record<Side, Spotlight> = { left: 'glow', right: 'neon' }
 
 const SIDE_CLASSES: Record<
   Side,
@@ -36,8 +42,8 @@ const SIDE_CLASSES: Record<
 
 /**
  * Re-mounted per person (keyed by id), so the details state never leaks between people.
- * Once chosen, the card moves to the middle of the stage; `leaving` fades it out
- * before the next pair.
+ * Once chosen, the card moves to the middle of the stage and waits for confirmation
+ * before getting the winner stamp; `leaving` fades it out before the next pair.
  */
 export function PersonCard({
   person,
@@ -45,12 +51,15 @@ export function PersonCard({
   state,
   leaving,
   onChoose,
+  actions,
 }: {
   person: Person
   side: Side
   state: CardState
   leaving: boolean
   onChoose: () => void
+  /** Shown over the photo; kept out of the card's button, which cannot hold other buttons */
+  actions?: ReactNode
 }) {
   const [details, setDetails] = useState<PersonDetails | null>(null)
   const [photoLoaded, setPhotoLoaded] = useState(false)
@@ -77,8 +86,11 @@ export function PersonCard({
   return (
     <article
       ref={card}
-      style={state === 'chosen' ? { translate: `${shiftToCenter}px 0` } : undefined}
-      className={`flex flex-col rounded-2xl border-3 bg-stage transition duration-500 ease-out ${colors.frame} ${colors.enter} ${STATE_CLASSES[state]} ${leaving ? 'opacity-0 duration-200' : ''}`}
+      inert={state === 'rejected' || state === 'dismissed'}
+      style={
+        state === 'chosen' || state === 'winner' ? { translate: `${shiftToCenter}px 0` } : undefined
+      }
+      className={`relative flex flex-col rounded-2xl border-3 bg-stage transition duration-500 ease-out ${colors.frame} ${colors.enter} ${STATE_CLASSES[state]} ${leaving ? 'opacity-0 duration-200' : ''}`}
     >
       <button
         type="button"
@@ -88,12 +100,11 @@ export function PersonCard({
       >
         <div className="relative aspect-[2/3] w-full shrink-0 overflow-hidden rounded-t-[13px] bg-spot sm:aspect-[8/7]">
           {details && !details.photo && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center font-display text-6xl text-dim sm:text-8xl"
-            >
-              {initials(person.name)}
-            </span>
+            <Silhouette
+              female={person.female}
+              spotlight={SPOTLIGHT[side]}
+              className="absolute inset-0"
+            />
           )}
           {details?.photo && (
             <img
@@ -103,7 +114,7 @@ export function PersonCard({
               className={`absolute inset-0 h-full w-full object-cover object-[center_25%] transition-opacity duration-300 ${photoLoaded ? '' : 'opacity-0'}`}
             />
           )}
-          {state === 'chosen' && (
+          {state === 'winner' && (
             <span
               aria-hidden="true"
               className="absolute inset-x-0 bottom-4 flex justify-center motion-safe:animate-pop"
@@ -120,9 +131,9 @@ export function PersonCard({
           className={`flex flex-col items-start gap-1 border-t-4 bg-night px-3 py-2 sm:px-5 sm:py-3 ${colors.photo}`}
         >
           <span
-            className={`rounded px-2 font-display text-sm tracking-[0.2em] text-night sm:text-lg ${colors.badge}`}
+            className={`rounded px-2 font-display text-sm tracking-[0.12em] whitespace-nowrap text-night sm:text-lg sm:tracking-[0.2em] ${colors.badge}`}
           >
-            {DOMAIN_LABELS[person.domain]}
+            {domainLabel(person)}
           </span>
           <h2 className="font-display text-2xl leading-none tracking-wide sm:text-5xl">
             {person.name}
@@ -145,20 +156,20 @@ export function PersonCard({
           <p>
             Photo :{' '}
             <a href={details.photo.sourceUrl} target="_blank" rel="noopener">
-              {[details.photo.author, details.photo.license].filter(Boolean).join(', ')}
+              {photoCredit(details.photo)}
             </a>
           </p>
         )}
       </footer>
+      {actions && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex aspect-[2/3] items-end justify-center rounded-t-[13px] bg-gradient-to-t from-night/80 via-transparent to-transparent p-3 motion-safe:animate-fade sm:aspect-[8/7] sm:p-5">
+          <div className="pointer-events-auto flex flex-col items-stretch gap-2 sm:flex-row">
+            {actions}
+          </div>
+        </div>
+      )}
     </article>
   )
 }
 
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
-
-const initials = (name: string) =>
-  name
-    .split(/[\s-]+/)
-    .map((word) => word.charAt(0))
-    .join('')
-    .slice(0, 3)

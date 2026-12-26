@@ -1,4 +1,4 @@
-import { cleanSummary, clearDetailsCache, loadDetails } from '@/lib/wiki.ts'
+import { cleanSummary, clearDetailsCache, filePathUrl, loadDetails } from '@/lib/wiki.ts'
 import { person } from '../fixtures.ts'
 
 function jsonResponse(body: unknown, status = 200) {
@@ -24,6 +24,14 @@ const COMMONS = {
     ],
   },
 }
+
+describe('filePathUrl', () => {
+  it('asks Commons for a thumbnail of the given width', () => {
+    expect(filePathUrl('Jean Dupont 2020.jpg', 96)).toBe(
+      'https://commons.wikimedia.org/wiki/Special:FilePath/Jean%20Dupont%202020.jpg?width=96',
+    )
+  })
+})
 
 describe('cleanSummary', () => {
   it('drops pronunciation notes', () => {

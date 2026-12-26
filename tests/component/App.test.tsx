@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '@/App.tsx'
 import type { Person } from '@/lib/types.ts'
+import { emptyHistory, recordChoice, saveHistory } from '@/lib/history.ts'
 import { clearDetailsCache } from '@/lib/wiki.ts'
 import { person } from '../fixtures.ts'
 
@@ -27,6 +28,7 @@ function shownNames() {
 }
 
 beforeEach(() => {
+  localStorage.clear()
   clearDetailsCache()
   vi.stubGlobal('fetch', vi.fn(respond))
 })
@@ -46,7 +48,7 @@ describe('App', () => {
     expect(within(cards[0]!).getByRole('link', { name: 'Lire sur Wikipédia' })).toBeInTheDocument()
   })
 
-  it('shows initials and no photo credits for a person without a photo', async () => {
+  it('shows a silhouette and no photo credits for a person without a photo', async () => {
     const noPhotos = POOL.map((p) => ({ ...p, imageFile: null }))
     vi.stubGlobal(
       'fetch',
@@ -59,12 +61,8 @@ describe('App', () => {
     render(<App />)
 
     const [card] = await screen.findAllByRole('article')
-    const name = within(card!).getByRole('heading', { level: 2 }).textContent ?? ''
-    const initials = name
-      .split(' ')
-      .map((w) => w[0])
-      .join('')
-    expect(await within(card!).findByText(initials)).toBeInTheDocument()
+    await vi.waitFor(() => expect(card!.querySelector('svg')).toBeInTheDocument())
+    expect(within(card!).queryByRole('img')).not.toBeInTheDocument()
     expect(within(card!).queryByText(/Photo :/)).not.toBeInTheDocument()
   })
 
@@ -75,11 +73,35 @@ describe('App', () => {
     const [first] = shownNames()
 
     await user.click(screen.getByRole('button', { name: `Dîner avec ${first}` }))
+    await user.click(screen.getByRole('button', { name: 'Confirmer' }))
 
     expect(
-      screen.getByText(`Ce soir, tu dînes avec ${first}. 1 dîner réservé.`),
+      screen.getByText(new RegExp(`^Ce soir, tu dînes avec ${first}\\. .+ 1 dîner réservé\\.$`)),
     ).toBeInTheDocument()
     await vi.waitFor(() => expect(shownNames()).not.toContain(first), { timeout: 2000 })
+  })
+
+  it('numbers the round after the dinners already booked', async () => {
+    saveHistory(recordChoice(recordChoice(emptyHistory(), 'P1', 'S1'), 'P2', 'S2'))
+    render(<App />)
+    await screen.findAllByRole('article')
+
+    expect(screen.getByText('Manche 3')).toBeInTheDocument()
+  })
+
+  it('lets the player take the choice back before confirming', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findAllByRole('article')
+    const shown = shownNames()
+
+    await user.click(screen.getByRole('button', { name: `Dîner avec ${shown[0]}` }))
+    expect(screen.queryByText(/Vainqueur/)).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+
+    expect(screen.queryByRole('button', { name: 'Confirmer' })).not.toBeInTheDocument()
+    expect(shownNames()).toEqual(shown)
+    expect(localStorage.getItem('tpdaq:history')).not.toMatch(/"dinners":1/)
   })
 
   it('hides the domain filter by default', async () => {
@@ -109,5 +131,98 @@ describe('App', () => {
     render(<App />)
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Impossible de charger')
+  })
+})
+
+describe('Stats', () => {
+  function playedFiveTimes() {
+    const duels: [string, string][] = [
+      ['P1', 'S1'],
+      ['P1', 'S2'],
+      ['P1', 'S3'],
+      ['P2', 'S1'],
+      ['S3', 'S1'],
+    ]
+    saveHistory(duels.reduce((h, [w, l]) => recordChoice(h, w, l), emptyHistory()))
+  }
+
+  it('keeps each dinner in this browser', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findAllByRole('article')
+    const [first] = shownNames()
+
+    await user.click(screen.getByRole('button', { name: `Dîner avec ${first}` }))
+    await user.click(screen.getByRole('button', { name: 'Confirmer' }))
+
+    const stored = JSON.parse(localStorage.getItem('tpdaq:history') ?? '{}')
+    expect(stored.dinners).toBe(1)
+    expect(stored.seenPairs).toHaveLength(1)
+  })
+
+  it('shows the dinners and both top lists', async () => {
+    playedFiveTimes()
+    window.history.replaceState(null, '', '/#stats')
+    render(<App />)
+
+    expect(await screen.findByRole('heading', { name: 'Tes stats' })).toBeInTheDocument()
+    expect(screen.getByText('5')).toBeInTheDocument()
+    const chosen = screen.getByRole('heading', { name: 'Les plus invités' }).parentElement!
+    expect(within(chosen).getAllByRole('listitem')[0]).toHaveTextContent('Alice Politique')
+    expect(within(chosen).getByRole('link', { name: 'Alice Politique' })).toHaveAttribute(
+      'href',
+      POOL[0]!.wikipediaUrl,
+    )
+    const photo = within(chosen).getByRole('link', { name: /^Photo de Alice Politique/ })
+    expect(photo).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:P1.jpg')
+    await userEvent.setup().hover(photo)
+    expect(await within(photo).findByRole('tooltip')).toHaveTextContent(/^Photo : (?!…)/)
+    const refused = screen.getByRole('heading', { name: 'Les plus recalés' }).parentElement!
+    expect(within(refused).getAllByRole('listitem')[0]).toHaveTextContent('Chloé Medias')
+  })
+
+  it('filters the top lists by domain, not the dinners', async () => {
+    playedFiveTimes()
+    window.history.replaceState(null, '', '/#stats')
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(await screen.findByRole('button', { name: 'Médias' }))
+
+    expect(screen.getByText('5')).toBeInTheDocument()
+    const chosen = screen.getByRole('heading', { name: 'Les plus invités' }).parentElement!
+    expect(
+      within(chosen)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual([expect.stringContaining('Emma Medias')])
+
+    await user.click(screen.getByRole('button', { name: 'Politique' }))
+    const refused = screen.getByRole('heading', { name: 'Les plus recalés' }).parentElement!
+    expect(within(refused).getByText("Personne pour l'instant.")).toBeInTheDocument()
+  })
+
+  it('waits for a few dinners before ranking', async () => {
+    window.history.replaceState(null, '', '/#stats')
+    render(<App />)
+
+    expect(await screen.findByText(/Encore 5 dîners/)).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Les plus invités' })).not.toBeInTheDocument()
+  })
+
+  it('asks before erasing the stats', async () => {
+    playedFiveTimes()
+    window.history.replaceState(null, '', '/#stats')
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(await screen.findByRole('button', { name: 'Effacer mes stats' }))
+    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+    expect(screen.getByText('5')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Effacer mes stats' }))
+    await user.click(screen.getByRole('button', { name: 'Oui, effacer' }))
+    expect(screen.getByText('0')).toBeInTheDocument()
+    expect(JSON.parse(localStorage.getItem('tpdaq:history') ?? '{}').dinners).toBe(0)
   })
 })

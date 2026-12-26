@@ -1,6 +1,7 @@
 # Tu préfères dîner avec qui ?
 
-Site humoristique : deux personnalités françaises vivantes (politique, showbiz, médias)
+Site humoristique : deux personnalités françaises vivantes (politique, showbiz, médias,
+milliardaires, « célèbre malgré lui »)
 côte à côte, et le joueur choisit avec laquelle il préférerait dîner. Les paires
 s'enchaînent au hasard. Interface en **français**. Partage la stack et les conventions de
 `allinmorse` et `hide-words`.
@@ -27,13 +28,19 @@ s'enchaînent au hasard. Interface en **français**. Partage la stack et les con
 src/
 ├── lib/                 # Logique pure, zéro React (entièrement testée)
 │   ├── types.ts         # Person, PersonDetails, domaines et leurs libellés
-│   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus) + ageOf
-│   └── wiki.ts          # Résumé Wikipédia et crédits photo Commons, avec cache
-├── App.tsx              # État du jeu : paire, choix, filtre
+│   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus et les paires jouées, peut imposer une personne) + ageOf
+│   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, classements, retour des favoris
+│   ├── remarks.ts       # Remarques au joueur après chaque dîner (jamais sur l'invité)
+│   └── wiki.ts          # Résumé Wikipédia, crédits photo Commons (avec cache), URL de miniature
+├── App.tsx              # Charge le pool et l'historique, aiguille entre duel et stats (#stats)
+├── Duel.tsx             # Écran de jeu : paire, choix à confirmer, animations, filtre
 ├── PersonCard.tsx       # Carte d'une personne (photo, infos, crédits)
+├── Silhouette.tsx       # Silhouette en contre-jour à la place d'une photo manquante
+├── StatsView.tsx        # Mes stats : dîners, classements filtrables par domaine, effacement
+├── RankingList.tsx      # Un top 10 (plus invités ou plus recalés), photo ronde, lien Wikipédia
 ├── DomainFilter.tsx     # Filtre par domaine, affiché avec ?withfilter=true
 ├── main.tsx             # Point d'entrée
-└── index.css            # Import Tailwind + thème (couleurs, police serif)
+└── index.css            # Import Tailwind + thème plateau télé (couleurs, polices, animations)
 scripts/
 ├── build-pool.ts        # Génère public/people.json depuis Wikidata
 └── lib/
@@ -46,7 +53,7 @@ tests/
 ├── fixtures.ts          # Fabrique de Person pour les tests
 ├── setup.ts             # jest-dom
 ├── unit/                # Un fichier par module de src/lib et scripts/lib
-├── component/           # App (Testing Library)
+├── component/           # App, duel et stats (Testing Library)
 └── e2e/                 # Playwright, Wikimedia simulé par page.route
 ```
 
@@ -89,7 +96,14 @@ Règles (`scripts/lib/rules.ts`) :
   la description (« mannequin », « miss », « reine de beauté »), sauf en politique.
 - Ajouts manuels (`MANUAL_ADDITIONS`) : des personnes que les règles ratent (aucun métier
   Wikidata utile, double nationalité dans la description), ajoutées dans un domaine choisi,
-  hors plafond, même sans photo (la carte affiche alors leurs initiales).
+  hors plafond, même sans photo (la carte affiche alors une silhouette, féminine ou masculine selon Wikidata P21).
+- « Célèbre malgré lui » (domaine `malgrelui`, « malgré elle » pour une femme, « Malgré eux »
+  dans le filtre) : uniquement des ajouts manuels, des personnes connues pour une affaire
+  judiciaire, choisies une par une. Humour noir assumé, mais rien de moins de deux ans
+  après la condamnation. 20 personnes au plus.
+- « Milliardaires » (domaine `milliardaires`, « Milliardaire » sur la carte) : uniquement des
+  ajouts manuels, Wikidata renseigne trop peu la fortune pour une requête.
+- `DESCRIPTION_OVERRIDES` : une description française quand Wikidata n'en a pas.
 - Fonction affichée : pour les politiques, le mandat en cours le plus notable, seulement
   s'il a commencé en 2015 ou après (Wikidata oublie souvent les dates de fin) et si son
   libellé n'est pas trop vague (« président »). Sinon, la description Wikidata.
@@ -100,6 +114,22 @@ un JSON tronqué, et le script relance. Chaque résultat est mis en cache dans
 `scripts/.cache/` (non versionné) : une relance reprend là où le script s'est arrêté.
 `npm run pool -- --fresh` ignore le cache. Changer le texte d'une requête invalide son
 cache.
+
+---
+
+## Stats
+
+- **Personnelles (phase 2, en place)** : uniquement dans le `localStorage` du navigateur
+  (`src/lib/history.ts`, clé `tpdaq:history`, format versionné). Paires déjà jouées (jamais
+  reproposées), nombre de dîners, nombre de choix et de refus par personne. Rien n'est
+  envoyé nulle part.
+- **Retour des favoris** : une fois les deux top 10 pleins, au plus 14 dîners d'affilée
+  sans personne de ces classements ; le 15e en ramène une (`favouritesDue`), dans le
+  domaine filtré s'il y en a.
+- **Communes (phase 3, plus tard)** : agrégats anonymes du site, sans aucune trace de qui a
+  choisi quoi, ni identifiant, ni lien avec les stats personnelles. Aucune donnée
+  personnelle, pour ne pas relever du RGPD. Les stats personnelles restent locales et ne
+  s'y mêlent jamais.
 
 ---
 

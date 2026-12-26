@@ -16,6 +16,7 @@ export function person(
     wikipediaUrl: `https://fr.wikipedia.org/wiki/Personne_${id}`,
     sitelinks: 20,
     imageFile: `${id}.jpg`,
+    female: false,
     ...extra,
   }
 }

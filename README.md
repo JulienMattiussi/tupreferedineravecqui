@@ -17,18 +17,22 @@
 
 ## Le jeu
 
-Deux personnalités apparaissent côte à côte : politique, showbiz ou médias. Photo,
+Deux personnalités apparaissent côte à côte : politique, showbiz, médias, milliardaires ou « célèbre malgré lui ». Photo,
 âge, fonction et un court résumé tiré de Wikipédia. Tu choisis avec qui tu préfères dîner,
 et une nouvelle paire arrive.
 
-- Clic sur une carte pour choisir.
+- Clic sur une carte pour choisir, puis « Confirmer » (ou « Annuler »).
 - Un filtre pour rester dans un seul domaine, caché par défaut : ajouter `?withfilter=true` à l'adresse.
+- Le même duel ne revient jamais, et une fois tes classements remplis, au moins un dîner sur 15 ramène quelqu'un qui y figure.
+- « Mes stats » : nombre de dîners, les 10 personnes les plus invitées et les 10 plus
+  recalées, filtrables par domaine. Tout reste dans ton navigateur.
 
 ## Les données
 
-648 personnalités françaises vivantes, les plus connues de chaque domaine selon
+676 personnalités françaises vivantes, les plus connues de chaque domaine selon
 [Wikidata](https://www.wikidata.org) (nombre de Wikipédias qui leur consacrent un
-article). Les résumés viennent de [Wikipédia](https://fr.wikipedia.org), les photos de
+article), plus une sélection à la main de milliardaires et de personnes célèbres pour une affaire
+judiciaire jugée il y a plus de deux ans. Les résumés viennent de [Wikipédia](https://fr.wikipedia.org), les photos de
 [Wikimedia Commons](https://commons.wikimedia.org), avec leur auteur et leur licence
 affichés sous chaque photo.
 

@@ -68,12 +68,16 @@ test('two people side by side, with summary, photo and credits', async ({ page }
 test('choosing someone books the dinner and brings a new pair', async ({ page }) => {
   const [first] = await names(page)
   await page.getByRole('button', { name: `Dîner avec ${first}` }).click()
+  await page.getByRole('button', { name: 'Confirmer' }).click()
 
-  await expect(page.getByText(`Ce soir, tu dînes avec ${first}. 1 dîner réservé.`)).toBeVisible()
+  await expect(
+    page.getByText(new RegExp(`^Ce soir, tu dînes avec ${first}\\. .+ 1 dîner réservé\\.$`)),
+  ).toBeVisible()
   await expect.poll(() => names(page)).not.toContain(first)
 
   const [, second] = await names(page)
   await page.getByRole('button', { name: `Dîner avec ${second}` }).click()
+  await page.getByRole('button', { name: 'Confirmer' }).click()
   await expect(page.getByText(/2 dîners réservés/)).toBeVisible()
 })
 
@@ -94,4 +98,21 @@ test('both cards fit side by side on a phone', async ({ page }) => {
   expect(right!.x).toBeGreaterThan(left!.x + left!.width)
   expect(right!.x + right!.width).toBeLessThanOrEqual(390)
   expect(left!.y + left!.height).toBeLessThanOrEqual(844)
+})
+
+test('the stats count the dinners played in this browser', async ({ page }) => {
+  const [first] = await names(page)
+  await page.getByRole('button', { name: `Dîner avec ${first}` }).click()
+  await page.getByRole('button', { name: 'Confirmer' }).click()
+  await expect(page.getByText(/1 dîner réservé/)).toBeVisible()
+
+  await page.getByRole('link', { name: 'Mes stats' }).click()
+  await expect(page.getByRole('heading', { name: 'Tes stats' })).toBeVisible()
+  await expect(page.getByText('dîner réservé', { exact: true })).toBeVisible()
+  await expect(page.getByText(/Encore 4 dîners/)).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByText(/Encore 4 dîners/)).toBeVisible()
+  await page.getByRole('link', { name: 'Retour au jeu' }).click()
+  await expect(cards(page)).toHaveCount(2)
 })

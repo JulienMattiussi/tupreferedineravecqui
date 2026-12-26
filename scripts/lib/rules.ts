@@ -1,4 +1,4 @@
-import type { Domain } from '../../src/lib/types.ts'
+import type { Domain, QueriedDomain } from '../../src/lib/types.ts'
 
 /**
  * Occupations per domain, by priority: the first one a person holds becomes
@@ -8,7 +8,7 @@ import type { Domain } from '../../src/lib/types.ts'
  * and essayists, while TV journalists also hold one listed here. YouTubers and
  * influencers are left out too: they only come in through TV, film or politics.
  */
-const OCCUPATIONS: Record<Domain, string[]> = {
+const OCCUPATIONS: Record<QueriedDomain, string[]> = {
   politique: ['Q82955'],
   medias: [
     'Q947873', // television presenter
@@ -26,33 +26,33 @@ const OCCUPATIONS: Record<Domain, string[]> = {
   ],
 }
 
-export const DOMAINS = Object.keys(OCCUPATIONS) as Domain[]
+export const DOMAINS = Object.keys(OCCUPATIONS) as QueriedDomain[]
 
 /**
  * Occupations that only count when the Wikidata description confirms a TV
  * activity: many TV hosts are only listed as radio hosts ("animateur de
  * télévision et de radio"), while radio-only hosts stay out.
  */
-const CONDITIONAL_OCCUPATIONS: Partial<Record<Domain, Record<string, RegExp>>> = {
+const CONDITIONAL_OCCUPATIONS: Partial<Record<QueriedDomain, Record<string, RegExp>>> = {
   medias: {
     Q2722764: /télévision|\btélé\b/i, // radio personality
   },
 }
 
 /** Occupations queried for a domain, by priority (conditional ones last) */
-export function occupationsOf(domain: Domain): string[] {
+export function occupationsOf(domain: QueriedDomain): string[] {
   return [...OCCUPATIONS[domain], ...Object.keys(CONDITIONAL_OCCUPATIONS[domain] ?? {})]
 }
 
 /** TV hosts are mostly known in France only, so they get a lower bar. */
-export const MIN_SITELINKS: Record<Domain, number> = {
+export const MIN_SITELINKS: Record<QueriedDomain, number> = {
   politique: 13,
   medias: 3,
   showbiz: 15,
 }
 
 /** Most people kept per domain */
-export const MAX_PER_DOMAIN: Record<Domain, number> = {
+export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
   medias: 250,
   showbiz: 250,
@@ -158,7 +158,7 @@ export function personIds(rows: Bindings): Set<string> {
 }
 
 /** SPARQL rows (one per person and occupation) -> candidates, most notable first */
-export function toCandidates(domain: Domain, rows: Bindings): Candidate[] {
+export function toCandidates(domain: QueriedDomain, rows: Bindings): Candidate[] {
   const byId = new Map<string, Candidate>()
   const occRanks = new Map<string, number>()
   for (const row of rows) {
@@ -187,11 +187,70 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q3009012: 'medias', // Cyril Hanouna, "franco-tunisien"
   Q3270032: 'medias', // Léa Salamé, "franco-libanaise", no photo
   Q23034454: 'politique', // Louis Sarkozy, no photo
+  Q3559703: 'medias', // Vincent Lagaf', no photo
+  Q8298: 'showbiz', // David Guetta, DJ: no occupation the queries look for
+  Q1190688: 'showbiz', // Raël, "gourou": no occupation the queries look for
+  // Billionaires
+  Q32055: 'milliardaires', // Bernard Arnault
+  Q1371822: 'milliardaires', // François-Henri Pinault
+  Q721491: 'milliardaires', // Vincent Bolloré
+  Q1450891: 'milliardaires', // Xavier Niel
+  Q15714038: 'milliardaires', // Patrick Drahi
+  Q557074: 'milliardaires', // Alain Wertheimer
+  Q1415359: 'milliardaires', // Gérard Mulliez
+  Q680669: 'milliardaires', // Martin Bouygues
+  Q3438372: 'milliardaires', // Rodolphe Saadé
+  Q1338183: 'milliardaires', // Emmanuel Besnier
+  Q56305953: 'milliardaires', // Pierre-Édouard Stérin
+  // Famous for a court case, judged more than two years ago
+  Q442162: 'malgrelui', // Jérôme Kerviel
+  Q130220187: 'malgrelui', // Dominique Pelicot
+  Q1614833: 'malgrelui', // Hervé Falciani
+  Q1348718: 'malgrelui', // Jean-Claude Romand
+  Q371704: 'malgrelui', // Guy Georges
+  Q704586: 'malgrelui', // Maxime Brunerie
+  Q724396: 'malgrelui', // Stéphane Breitwieser
+  Q3367555: 'malgrelui', // Pascal Payet
+  Q2825901: 'malgrelui', // Véronique Courjault
+  Q21559848: 'malgrelui', // Jawad Bendaoud
+  Q2087661: 'malgrelui', // Philippe Maurice
+  Q46832086: 'malgrelui', // Nordahl Lelandais
+  Q2825730: 'malgrelui', // Patrice Alègre
+  Q3310457: 'malgrelui', // Michel Neyret
+  Q46579094: 'malgrelui', // Gilbert Chikli
+  Q125143199: 'malgrelui', // Monique Olivier
 }
 
-/** People the rules let in but who are little known in France */
+/** Wikidata has no French description for these people */
+export const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  Q1614833: "lanceur d'alerte franco-italien", // Hervé Falciani: "Italo-French whistleblower"
+}
+
+/** People the rules let in but who do not belong in the game (little known in France, or by choice) */
 export const MANUAL_EXCLUSIONS = new Set([
   'Q57849', // Michel Roger, ministre d'État de Monaco
+  'Q3008986', // Cyril Chauquet
+  'Q281352', // Claire Keim
+  'Q42397176', // Pomme
+  'Q263178', // Julie Dreyfus
+  'Q159704', // Patricia Kaas
+  'Q262822', // Sandrine Kiberlain
+  'Q31353', // Adèle Haenel
+  'Q18684181', // Louane
+  'Q456668', // Françoise Fabian
+  'Q238869', // Elsa Lunghini
+  'Q460201', // Elsa Zylberstein
+  'Q28736241', // Alma
+  'Q3479546', // Serge Telle, ministre d'État de Monaco
+  'Q441502', // Philippe Jaroussky
+  'Q106365', // Isabelle Huppert
+  'Q433193', // Dominique Rocheteau
+  'Q230747', // Jacqueline Boyer
+  'Q106349', // Fanny Ardant
+  'Q359066', // Martin Solveig
+  'Q436682', // Valérie Kaprisky
+  'Q457268', // Alexandra Lamy
+  'Q21405456', // Jain
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */
@@ -229,8 +288,8 @@ export function bestPositions(rows: Bindings, femaleById: Map<string, boolean>) 
  * there (a minor politician turned TV host stays "politique").
  */
 export function selectPeople(
-  candidatesByDomain: Record<Domain, Candidate[]>,
-  perDomain: Record<Domain, number>,
+  candidatesByDomain: Record<QueriedDomain, Candidate[]>,
+  perDomain: Record<QueriedDomain, number>,
 ) {
   const claimed = new Set<string>()
   const selected: (Candidate & { domain: Domain })[] = []
