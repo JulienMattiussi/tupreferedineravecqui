@@ -29,6 +29,7 @@ export function GlobalStats({ pool }: { pool: Person[] }) {
       dinners={stats.dinners}
       scope="sur le site"
       waiting="les classements du site"
+      splitDuels={10}
     />
   )
 }

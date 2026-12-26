@@ -16,8 +16,8 @@ const POOL: Person[] = [
 
 const SITE_STATS = {
   dinners: 1234,
-  chosen: { S2: 40, P1: 12, gone: 99 },
-  refused: { P2: 30, S1: 9 },
+  chosen: { S2: 40, P1: 12, S3: 11, gone: 99 },
+  refused: { P2: 30, S1: 9, S3: 10 },
 }
 
 function respond(url: string) {
@@ -280,7 +280,17 @@ describe('Stats', () => {
       within(chosen)
         .getAllByRole('listitem')
         .map((li) => li.textContent),
-    ).toEqual([expect.stringContaining('David Medias'), expect.stringContaining('Alice Politique')])
+    ).toEqual([
+      expect.stringContaining('David Medias'),
+      expect.stringContaining('Alice Politique'),
+      expect.stringContaining('Emma Medias'),
+    ])
+    const divided = screen.getByRole('heading', { name: 'Ça divise' }).parentElement!
+    expect(within(divided).getAllByRole('listitem')).toHaveLength(1)
+    expect(within(divided).getByRole('listitem')).toHaveTextContent('Emma Medias')
+    expect(within(divided).getByRole('listitem')).toHaveTextContent(
+      '11 fois invité, 10 fois recalé',
+    )
     expect(screen.queryByRole('button', { name: 'Effacer mes stats' })).not.toBeInTheDocument()
   })
 

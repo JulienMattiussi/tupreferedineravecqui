@@ -1,5 +1,5 @@
 import { emptyHistory, recordChoice } from '@/lib/history.ts'
-import { rankTiers, ranking, sharedRanks } from '@/lib/rankings.ts'
+import { divisive, rankTiers, ranking, sharedRanks } from '@/lib/rankings.ts'
 
 describe('ranking', () => {
   const play = (...duels: [string, string][]) =>
@@ -44,5 +44,22 @@ describe('rankTiers', () => {
   it('sets apart no one when nobody is ahead', () => {
     expect(rankTiers([1, 1, 1, 1])).toEqual(['rest', 'rest', 'rest', 'rest'])
     expect(rankTiers([2])).toEqual(['rest'])
+  })
+})
+
+describe('divisive', () => {
+  const tally = {
+    chosen: { even: 10, close: 6, lopsided: 9, few: 1, onlyRefused: 0 },
+    refused: { even: 10, close: 4, lopsided: 1, few: 1, onlyRefused: 12 },
+  }
+
+  it('keeps the people won 40 to 60 % of their duels, the most duels first', () => {
+    expect(divisive(tally, 4).map((s) => s.id)).toEqual(['even', 'close'])
+    expect(divisive(tally, 4)[0]).toEqual({ id: 'even', chosen: 10, refused: 10 })
+  })
+
+  it('leaves out an even split over too few duels', () => {
+    expect(divisive(tally, 2).map((s) => s.id)).toContain('few')
+    expect(divisive(tally, 4).map((s) => s.id)).not.toContain('few')
   })
 })

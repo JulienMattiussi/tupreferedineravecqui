@@ -47,7 +47,8 @@ tu confirmes, et la paire suivante entre en scène.
 les plus invitées et les 10 plus recalées (avec podium et ex aequo), ta catégorie favorite
 et la moins appréciée. Le tout filtrable par catégorie.
 
-L'onglet « Tout le monde » montre la même chose pour l'ensemble des joueurs du site.
+L'onglet « Tout le monde » montre la même chose pour l'ensemble des joueurs du site. Sous les
+classements, « Ça divise » montre les personnes autant invitées que recalées.
 
 > 🔒 **Ton historique ne quitte pas ton navigateur.** Pour les stats du site, seule la paire
 > de chaque dîner (qui a été choisi, qui a été recalé) est envoyée : pas de compte, pas de

@@ -58,3 +58,32 @@ export function rankTiers(counts: number[]): Tier[] {
     return 'rest'
   })
 }
+
+export interface Split {
+  id: string
+  chosen: number
+  refused: number
+}
+
+/** How far from an even split still counts as divided: 40 to 60 % of duels won */
+const SPLIT_MARGIN = 0.1
+
+/**
+ * The people chosen about as often as refused, the most duels first: 25 to 24
+ * says more than 2 to 2. Below `minDuels`, an even split is mere chance.
+ */
+export function divisive(tally: Tally, minDuels: number): Split[] {
+  const ids = new Set([...Object.keys(tally.chosen), ...Object.keys(tally.refused)])
+  return [...ids]
+    .map((id) => ({ id, chosen: tally.chosen[id] ?? 0, refused: tally.refused[id] ?? 0 }))
+    .filter(({ chosen, refused }) => {
+      const duels = chosen + refused
+      return duels >= minDuels && Math.abs(chosen / duels - 0.5) <= SPLIT_MARGIN
+    })
+    .sort(
+      (a, b) =>
+        b.chosen + b.refused - (a.chosen + a.refused) ||
+        Math.abs(a.chosen - a.refused) - Math.abs(b.chosen - b.refused) ||
+        a.id.localeCompare(b.id),
+    )
+}

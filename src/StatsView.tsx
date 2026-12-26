@@ -70,6 +70,7 @@ export function StatsView({
           tally={history}
           dinners={history.dinners}
           waiting="de voir tes classements"
+          splitDuels={4}
         />
       )}
 

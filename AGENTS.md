@@ -32,7 +32,7 @@ src/
 │   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus et les paires jouées, peut imposer une personne) + ageOf
 │   ├── categories.ts    # Catégorie favorite et moins appréciée (part de duels gagnés)
 │   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, retour des favoris
-│   ├── rankings.ts      # Tally (choix et refus par id), classements, rangs partagés, vainqueur et podium
+│   ├── rankings.ts      # Tally (choix et refus par id), classements, rangs partagés, vainqueur et podium, « Ça divise »
 │   ├── votes.ts         # Choix anonymes envoyés au site : format, validation, totaux (partagé avec l'API)
 │   ├── outbox.ts        # File des choix à envoyer (localStorage), envoi par lots avec sendBeacon
 │   ├── globalStats.ts   # Lecture des stats du site (GET /api/stats)
@@ -43,10 +43,12 @@ src/
 ├── PersonCard.tsx       # Carte d'une personne (photo, infos, crédits)
 ├── Silhouette.tsx       # Silhouette en contre-jour à la place d'une photo manquante
 ├── StatsView.tsx        # Page des stats : onglets « Mes stats » et « Tout le monde », effacement
-├── StatsBoard.tsx       # Compteur, catégories et deux top 10 filtrables (pour les deux onglets)
+├── StatsBoard.tsx       # Compteur, catégories, deux top 10 et « Ça divise », filtrables (pour les deux onglets)
 ├── GlobalStats.tsx      # Onglet « Tout le monde » : charge les stats du site
 ├── RankingList.tsx      # Un top 10 (plus invités ou plus recalés), photo ronde, lien Wikipédia
 ├── RankingAvatar.tsx    # Photo ronde d'un classement, crédits au survol
+├── PersonLabel.tsx      # Nom (lien Wikipédia) et catégorie d'une ligne de classement
+├── DividedList.tsx      # « Ça divise » : autant invités que recalés (40 à 60 %), barre partagée
 ├── CategoryTile.tsx     # Tuile catégorie favorite ou moins appréciée
 ├── DomainFilter.tsx     # Filtre par domaine, affiché avec ?withfilter=true
 ├── DomainIcon.tsx       # Icône de chaque domaine (filtre, carte, stats)

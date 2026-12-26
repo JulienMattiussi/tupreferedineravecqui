@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { CategoryTile } from '@/CategoryTile.tsx'
 import { DomainFilter } from '@/DomainFilter.tsx'
+import { DividedList } from '@/DividedList.tsx'
 import { RankingList } from '@/RankingList.tsx'
 import { categoryExtremes } from '@/lib/categories.ts'
-import { ranking, type Tally } from '@/lib/rankings.ts'
+import { divisive, ranking, type Tally } from '@/lib/rankings.ts'
 import type { DomainFilter as Filter, Person } from '@/lib/types.ts'
 
 /** Below this, a top 10 says nothing yet */
 const MIN_DINNERS = 5
 const TOP = 10
+const DIVIDED = 5
 
 /** The dinner count, the favourite and least liked categories, and both top 10s */
 export function StatsBoard({
@@ -17,6 +19,7 @@ export function StatsBoard({
   dinners,
   scope = '',
   waiting,
+  splitDuels,
 }: {
   pool: Person[]
   tally: Tally
@@ -25,19 +28,23 @@ export function StatsBoard({
   scope?: string
   /** Ends "Encore 3 dîners … avant", shown instead of the rankings below MIN_DINNERS */
   waiting: string
+  /** The fewest duels before an even split means something */
+  splitDuels: number
 }) {
   const [filter, setFilter] = useState<Filter>('all')
   const byId = new Map(pool.map((p) => [p.id, p]))
 
   // People since removed from the pool are left out of the rankings.
-  function top(kind: 'chosen' | 'refused') {
-    return ranking(tally, kind, Infinity)
-      .flatMap(({ id, count }) => {
-        const person = byId.get(id)
-        return person && (filter === 'all' || person.domain === filter) ? [{ person, count }] : []
+  function shown<T extends { id: string }>(items: T[], limit: number) {
+    return items
+      .flatMap((item) => {
+        const person = byId.get(item.id)
+        return person && (filter === 'all' || person.domain === filter) ? [{ ...item, person }] : []
       })
-      .slice(0, TOP)
+      .slice(0, limit)
   }
+  const top = (kind: 'chosen' | 'refused') => shown(ranking(tally, kind, Infinity), TOP)
+  const divided = shown(divisive(tally, splitDuels), DIVIDED)
 
   const plural = dinners > 1 ? 's' : ''
   const missing = MIN_DINNERS - dinners
@@ -84,6 +91,7 @@ export function StatsBoard({
             <RankingList title="Les plus invités" accent="glow" items={top('chosen')} />
             <RankingList title="Les plus recalés" accent="neon" items={top('refused')} />
           </div>
+          {divided.length > 0 && <DividedList items={divided} />}
         </>
       )}
     </>

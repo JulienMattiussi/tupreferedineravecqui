@@ -1,7 +1,7 @@
-import { DomainIcon } from '@/DomainIcon.tsx'
+import { PersonLabel } from '@/PersonLabel.tsx'
 import { RankingAvatar } from '@/RankingAvatar.tsx'
 import { rankTiers, sharedRanks, type Tier } from '@/lib/rankings.ts'
-import { domainLabel, type Person } from '@/lib/types.ts'
+import type { Person } from '@/lib/types.ts'
 
 /** A full list spreads over the height of its neighbour; a short one stays packed at the top */
 const FULL = 10
@@ -102,21 +102,7 @@ export function RankingList({
                   </span>
                 </span>
                 <div className="min-w-0">
-                  <p className="flex flex-wrap items-baseline gap-x-2">
-                    <a
-                      href={person.wikipediaUrl}
-                      target="_blank"
-                      rel="noopener"
-                      title="Lire sur Wikipédia"
-                      className={`underline decoration-dim underline-offset-2 hover:decoration-current focus-visible:outline-2 focus-visible:outline-white ${sizes.name}`}
-                    >
-                      {person.name}
-                    </a>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs text-dim">
-                      <DomainIcon domain={person.domain} className="size-3" />
-                      {domainLabel(person)}
-                    </span>
-                  </p>
+                  <PersonLabel person={person} nameClass={sizes.name} />
                   <div aria-hidden="true" className="mt-1.5 h-1.5 rounded-full bg-spot">
                     <div
                       className={`h-full rounded-full ${colors.bar}`}
