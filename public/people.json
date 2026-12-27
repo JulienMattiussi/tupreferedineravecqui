@@ -5967,19 +5967,6 @@
     "female": true
   },
   {
-    "id": "Q11485",
-    "name": "Jean-Claude Killy",
-    "birthDate": "1943-08-30",
-    "domain": "showbiz",
-    "role": "skieur alpin et dirigeant sportif français",
-    "description": "skieur alpin et dirigeant sportif français",
-    "articleTitle": "Jean-Claude Killy",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jean-Claude_Killy",
-    "sitelinks": 46,
-    "imageFile": "Jean-Claude Killy.jpg",
-    "female": false
-  },
-  {
     "id": "Q295834",
     "name": "Jean-Pierre Léaud",
     "birthDate": "1944-05-28",
@@ -7642,6 +7629,19 @@
     "sitelinks": 27,
     "imageFile": "Charles Berling Cannes 2016.jpg",
     "female": false
+  },
+  {
+    "id": "Q1150409",
+    "name": "Céline Sallette",
+    "birthDate": "1980-04-25",
+    "domain": "showbiz",
+    "role": "actrice et réalisatrice française",
+    "description": "actrice et réalisatrice française",
+    "articleTitle": "Céline Sallette",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/C%C3%A9line_Sallette",
+    "sitelinks": 27,
+    "imageFile": "Céline Sallette 2014.jpg",
+    "female": true
   },
   {
     "id": "Q8298",

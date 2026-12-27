@@ -86,6 +86,12 @@ make start       # http://localhost:4903
 Déployé sur [Vercel](https://vercel.com), stats du site dans Redis. La documentation technique (architecture, règles
 du pool, conventions) est dans [AGENTS.md](AGENTS.md).
 
+## ☕ Soutenir le projet
+
+Si le jeu t'a fait rire, tu peux offrir un café à l'auteur :
+
+<a href="https://buymeacoffee.com/julienmattiussi" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="40"></a>
+
 ## 📄 Licence
 
 [MIT](LICENSE). Les photos restent sous la licence de leurs auteurs.

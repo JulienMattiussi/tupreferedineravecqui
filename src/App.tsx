@@ -91,7 +91,7 @@ export function App() {
         ce navigateur : seuls tes choix, anonymes, comptent dans les stats du site.
         <p className="mt-1">
           <a
-            href="https://github.com/JulienMattiussi"
+            href="https://github.com/JulienMattiussi/tupreferedineravecqui"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors hover:text-glow"
