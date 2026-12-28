@@ -96,7 +96,7 @@ Deux étapes, pour rester sous les limites de débit de Wikimedia :
    serveur) et écrit `public/people.json`. Critères : nationalité française (P27) confirmée
    par la description Wikidata, vivant, né en 1925 ou après, avec photo (sauf en médias) et article sur
    fr.wikipedia. Classement au nombre de wikis qui ont une page sur la personne
-   (notoriété), 250 personnes par domaine au plus (159 en showbiz, catégorie Artistes).
+   (notoriété), 250 personnes par domaine au plus (156 en showbiz, catégorie Artistes).
    Une personne sous le plafond peut être repêchée en ajout manuel.
 2. **Détails, dans le navigateur** : `src/lib/wiki.ts` charge le résumé Wikipédia (API REST
    `page/summary`) et les crédits photo (API Commons) pour la paire affichée et la suivante.
@@ -134,7 +134,9 @@ Règles (`scripts/lib/rules.ts`) :
   après la condamnation. 20 personnes au plus.
 - « Milliardaires ou pas loin » (domaine `milliardaires`, « Milliardaire ou pas loin » sur la carte, car certains, comme Michel-Édouard Leclerc, ne le sont que par leur famille) : uniquement des
   ajouts manuels, Wikidata renseigne trop peu la fortune pour une requête.
-- `DESCRIPTION_OVERRIDES` : une description française quand Wikidata n'en a pas.
+- `DESCRIPTION_OVERRIDES` : une description française quand Wikidata n'en a pas, ou
+  quand la sienne passe à côté de ce qui rend la personne connue (Michel Leeb, « acteur
+  français » seulement).
 - Fonction affichée : pour les politiques, le mandat en cours le plus notable, seulement
   s'il a commencé en 2015 ou après (Wikidata oublie souvent les dates de fin) et si son
   libellé n'est pas trop vague (« président »). Sinon, la description Wikidata.

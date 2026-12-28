@@ -58,7 +58,7 @@ export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
 export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
   medias: 250,
-  showbiz: 159,
+  showbiz: 156,
 }
 
 /** Wikidata often lacks end dates for old mandates: only recent ones are trusted. */
@@ -213,6 +213,24 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q310692: 'showbiz', // Christian Clavier, "franco-belge": fails the nationality check
   Q3167575: 'showbiz', // Jean-Marie Bigard, humoriste: no occupation the queries look for
   Q3219247: 'showbiz', // Laurent Gerra, imitateur: no occupation the queries look for
+  Q3310156: 'showbiz', // Michel Leeb, humoriste: no occupation the queries look for
+  Q545516: 'showbiz', // Bertrand Cantat, 20 wikis: below the showbiz cap
+  Q27182: 'politique', // Rachida Dati, "franco-marocaine": fails the nationality check
+  Q2617157: 'politique', // Alain Soral, 15 wikis, "franco-suisse": fails the nationality check
+  Q29574353: 'politique', // Jean Messiha, "né égyptien": fails the nationality check
+  Q112654108: 'politique', // Louis Boyard, below the politique threshold
+  Q642477: 'showbiz', // Booba, 28 wikis: below the showbiz cap
+  Q51552: 'showbiz', // Roman Polanski, "franco-polonais": fails the nationality check
+  Q380443: 'showbiz', // Alain Finkielkraut, essayist: no occupation the queries look for
+  Q7060: 'showbiz', // Michel Onfray, philosopher: no occupation the queries look for
+  Q3081533: 'showbiz', // Francis Lalanne, below the showbiz cap
+  Q741655: 'showbiz', // Nicolas Bedos, 16 wikis: below the showbiz cap
+  Q10872855: 'medias', // Nabilla, 12 wikis, "franco-suisse-algerienne": fails the nationality check
+  Q276347: 'medias', // Christine Angot, writer best known on TV talk shows
+  Q767547: 'medias', // Yann Moix, writer best known on TV talk shows
+  Q915676: 'medias', // Didier Raoult, microbiologist made famous by TV during Covid
+  Q2966089: 'medias', // Christophe Barbier, journalist without the television keyword
+  Q3124179: 'medias', // Gérard Miller, psychoanalyst and TV pundit
   Q43697: 'showbiz', // Jean Reno, "franco-espagnol": fails the nationality check
   Q221908: 'showbiz', // Yannick Noah, "franco-camerounais": fails the nationality check
   Q3340173: 'medias', // Nicolas Canteloup, radio host whose description lacks television
@@ -252,6 +270,7 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
 /** Wikidata has no French description for these people */
 export const DESCRIPTION_OVERRIDES: Record<string, string> = {
   Q1614833: "lanceur d'alerte franco-italien", // Hervé Falciani: "Italo-French whistleblower"
+  Q3310156: 'humoriste, imitateur et acteur français', // Michel Leeb: only "acteur français"
 }
 
 /** People the rules let in but who do not belong in the game (little known in France, or by choice) */
@@ -289,6 +308,15 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q298338', // Vikash Dhorasoo, footballer filed under showbiz
   'Q1322456', // Serge Blanco, rugby player with a dubious current mandate
   'Q1379905', // Roger Bambuck, former minister little known today
+  'Q63765646', // Michèle Rubirola, little known (politique)
+  'Q2853819', // Antoine Cormery, little known (medias)
+  'Q3083880', // François Bachy, little known (medias)
+  'Q3380194', // Philippe Lefait, little known (medias)
+  'Q3073957', // Florence Dauchez, little known (medias)
+  'Q3193324', // Karine de Ménonville, little known (medias)
+  'Q139052', // Zabou Breitman, little known (showbiz)
+  'Q1150409', // Céline Sallette, little known (showbiz)
+  'Q272804', // Emmanuelle Bercot, little known (showbiz)
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */
