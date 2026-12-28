@@ -245,7 +245,7 @@ describe('Stats', () => {
     const refused = (await screen.findByRole('heading', { name: 'Les plus recalés' }))
       .parentElement!
     const alice = within(refused).getByText('Alice Politique').closest('li')!
-    expect(alice).toHaveTextContent('Bête noire : Télé')
+    expect(alice).toHaveTextContent('Sa bête noire : Télé')
     expect(within(refused).getByText('Chloé Medias').closest('li')).not.toHaveTextContent(
       'Bête noire',
     )
