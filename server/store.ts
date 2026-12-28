@@ -1,37 +1,35 @@
 import { Redis } from 'ioredis'
-import { tallyVotes, type Vote } from '../src/lib/votes.js'
+import type { Counts, VoteTally } from '../src/lib/votes.js'
 
 /**
  * The site-wide counters. In Redis when REDIS_URL is set (production): the
  * store is shared with other projects, so every key of this one starts with
  * `tpdaq:`. In memory otherwise (local dev, previews), lost on restart.
  */
-interface GlobalCounts {
-  dinners: number
-  chosen: Record<string, number>
-  refused: Record<string, number>
-}
+type GlobalCounts = VoteTally
 
 export interface Store {
-  add(votes: Vote[]): Promise<void>
+  add(batch: VoteTally): Promise<void>
   read(): Promise<GlobalCounts>
 }
 
-const KEYS = {
-  dinners: 'tpdaq:dinners',
+const HASHES = {
   chosen: 'tpdaq:chosen',
   refused: 'tpdaq:refused',
+  beat: 'tpdaq:beat',
+  lostTo: 'tpdaq:lostto',
 } as const
+const DINNERS = 'tpdaq:dinners'
+const HASH_NAMES = Object.keys(HASHES) as (keyof typeof HASHES)[]
 
 export function memoryStore(): Store {
-  const counts: GlobalCounts = { dinners: 0, chosen: {}, refused: {} }
+  const counts: GlobalCounts = { dinners: 0, chosen: {}, refused: {}, beat: {}, lostTo: {} }
   return {
-    async add(votes) {
-      const batch = tallyVotes(votes)
+    async add(batch) {
       counts.dinners += batch.dinners
-      for (const kind of ['chosen', 'refused'] as const) {
-        for (const [id, n] of Object.entries(batch[kind])) {
-          counts[kind][id] = (counts[kind][id] ?? 0) + n
+      for (const name of HASH_NAMES) {
+        for (const [key, n] of Object.entries(batch[name])) {
+          counts[name][key] = (counts[name][key] ?? 0) + n
         }
       }
     },
@@ -43,38 +41,41 @@ export function memoryStore(): Store {
 
 function redisStore(redis: Redis): Store {
   return {
-    async add(votes) {
-      const batch = tallyVotes(votes)
+    async add(batch) {
       // One round trip, applied as a whole or not at all
-      const multi = redis.multi().incrby(KEYS.dinners, batch.dinners)
-      for (const [id, n] of Object.entries(batch.chosen)) multi.hincrby(KEYS.chosen, id, n)
-      for (const [id, n] of Object.entries(batch.refused)) multi.hincrby(KEYS.refused, id, n)
+      const multi = redis.multi().incrby(DINNERS, batch.dinners)
+      for (const name of HASH_NAMES) {
+        for (const [key, n] of Object.entries(batch[name])) multi.hincrby(HASHES[name], key, n)
+      }
       const results = await multi.exec()
       const failure = results?.find(([error]) => error)?.[0]
       if (failure) throw failure
     },
     async read() {
-      const results = await redis
-        .pipeline()
-        .get(KEYS.dinners)
-        .hgetall(KEYS.chosen)
-        .hgetall(KEYS.refused)
-        .exec()
+      const pipeline = redis.pipeline().get(DINNERS)
+      for (const name of HASH_NAMES) pipeline.hgetall(HASHES[name])
+      const results = await pipeline.exec()
       const value = (index: number) => {
         const [error, result] = results?.[index] ?? [new Error('No reply from Redis')]
         if (error) throw error
         return result
       }
-      return {
+      const counts: GlobalCounts = {
         dinners: Number(value(0) ?? 0),
-        chosen: numbers(value(1)),
-        refused: numbers(value(2)),
+        chosen: {},
+        refused: {},
+        beat: {},
+        lostTo: {},
       }
+      HASH_NAMES.forEach((name, index) => {
+        counts[name] = numbers(value(index + 1))
+      })
+      return counts
     },
   }
 }
 
-function numbers(hash: unknown): Record<string, number> {
+function numbers(hash: unknown): Counts {
   const entries = Object.entries((hash ?? {}) as Record<string, string>)
   return Object.fromEntries(entries.map(([id, n]) => [id, Number(n)]))
 }

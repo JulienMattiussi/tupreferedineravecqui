@@ -196,7 +196,7 @@ describe('Stats', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    await user.click(await screen.findByRole('button', { name: 'Télé' }))
+    await user.click(await screen.findByRole('button', { name: /^Télé/ }))
 
     expect(screen.getByText('5')).toBeInTheDocument()
     const chosen = screen.getByRole('heading', { name: 'Les plus invités' }).parentElement!
@@ -206,7 +206,7 @@ describe('Stats', () => {
         .map((li) => li.textContent),
     ).toEqual([expect.stringContaining('Emma Medias')])
 
-    await user.click(screen.getByRole('button', { name: 'Politique' }))
+    await user.click(screen.getByRole('button', { name: /^Politique/ }))
     const refused = screen.getByRole('heading', { name: 'Les plus recalés' }).parentElement!
     expect(within(refused).getByText("Personne pour l'instant.")).toBeInTheDocument()
   })
@@ -222,6 +222,33 @@ describe('Stats', () => {
     const worst = screen.getByText('La moins appréciée').parentElement!
     expect(worst).toHaveTextContent('Télé')
     expect(worst).toHaveTextContent('17 % de duels gagnés')
+
+    expect(
+      screen.getByRole('button', { name: 'Politique, 100 % de duels gagnés' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Télé, 17 % de duels gagnés' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Artistes, pas encore assez de duels' }),
+    ).toHaveTextContent('- %')
+  })
+
+  it('names the category a person loses to most, once they met it often enough', async () => {
+    const duels: [string, string][] = [
+      ...Array.from({ length: 8 }, (): [string, string] => ['S1', 'P1']),
+      ['P1', 'S1'],
+      ['P1', 'S2'],
+    ]
+    saveHistory(duels.reduce((h, [w, l]) => recordChoice(h, w, l), emptyHistory()))
+    window.history.replaceState(null, '', '/#stats')
+    render(<App />)
+
+    const refused = (await screen.findByRole('heading', { name: 'Les plus recalés' }))
+      .parentElement!
+    const alice = within(refused).getByText('Alice Politique').closest('li')!
+    expect(alice).toHaveTextContent('Bête noire : Télé')
+    expect(within(refused).getByText('Chloé Medias').closest('li')).not.toHaveTextContent(
+      'Bête noire',
+    )
   })
 
   it('waits for a few dinners before ranking', async () => {

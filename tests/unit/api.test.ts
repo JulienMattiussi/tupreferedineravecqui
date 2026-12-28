@@ -3,6 +3,7 @@ import { GET } from '../../api/stats.ts'
 import { POST } from '../../api/votes.ts'
 import { createLimiter } from '../../server/limiter.ts'
 import { memoryStore } from '../../server/store.ts'
+import { tallyVotes } from '../../src/lib/votes.ts'
 import people from '../../public/people.json' with { type: 'json' }
 
 const [a, b, c] = people.map((p) => p.id)
@@ -36,6 +37,9 @@ describe('the votes and stats API', () => {
     expect(after.dinners - before.dinners).toBe(2)
     expect(after.chosen[a!] - (before.chosen[a!] ?? 0)).toBe(2)
     expect(after.chosen.nobody).toBeUndefined()
+    const domainOf = (id: string) => people.find((p) => p.id === id)!.domain
+    const beatKey = `${a}>${domainOf(b!)}`
+    expect(after.beat[beatKey] - (before.beat[beatKey] ?? 0)).toBeGreaterThanOrEqual(1)
   })
 
   it('rejects a body that is not a list of pairs', async () => {
@@ -63,8 +67,15 @@ describe('createLimiter', () => {
 describe('memoryStore', () => {
   it('adds batches together', async () => {
     const store = memoryStore()
-    await store.add([['A', 'B']])
-    await store.add([['A', 'C']])
-    expect(await store.read()).toEqual({ dinners: 2, chosen: { A: 2 }, refused: { B: 1, C: 1 } })
+    const domain = () => 'politique'
+    await store.add(tallyVotes([['A', 'B']], domain))
+    await store.add(tallyVotes([['A', 'C']], domain))
+    expect(await store.read()).toEqual({
+      dinners: 2,
+      chosen: { A: 2 },
+      refused: { B: 1, C: 1 },
+      beat: { 'A>politique': 2 },
+      lostTo: { 'B>politique': 1, 'C>politique': 1 },
+    })
   })
 })

@@ -30,14 +30,15 @@ describe('pairKey', () => {
 
 describe('recordChoice', () => {
   it('counts the dinner, the pair, the choice and the refusal', () => {
-    const history = recordChoice(emptyHistory(), 'A', 'B')
+    const history = recordChoice(emptyHistory(), 'B', 'A')
     expect(history).toEqual({
       version: 1,
       dinners: 1,
       seenPairs: ['A|B'],
-      chosen: { A: 1 },
-      refused: { B: 1 },
+      chosen: { B: 1 },
+      refused: { A: 1 },
       sinceFavourite: 0,
+      results: [['B', 'A']],
     })
   })
 
@@ -106,6 +107,16 @@ describe('storage', () => {
     const history = recordChoice(emptyHistory(), 'A', 'B')
     saveHistory(history, storage)
     expect(loadHistory(storage)).toEqual(history)
+  })
+
+  it('loads a history kept before the results were, and adds to it', () => {
+    const storage = memoryStorage()
+    const older = recordChoice(emptyHistory(), 'A', 'B')
+    delete older.results
+    saveHistory(older, storage)
+    const loaded = loadHistory(storage)
+    expect(loaded.dinners).toBe(1)
+    expect(recordChoice(loaded, 'C', 'D').results).toEqual([['C', 'D']])
   })
 
   it('starts over when nothing, garbage or an older format is stored', () => {

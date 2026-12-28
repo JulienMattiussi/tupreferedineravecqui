@@ -58,7 +58,7 @@ export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
 export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
   medias: 250,
-  showbiz: 160,
+  showbiz: 159,
 }
 
 /** Wikidata often lacks end dates for old mandates: only recent ones are trusted. */
@@ -192,6 +192,7 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q111050069: 'politique', // Sylvain Durif, "personnalité médiatique": no occupation the queries look for
   Q137612820: 'politique', // Bally Bagayoko, 10 wikis: below the politique threshold
   Q353514: 'politique', // Teddy Riner, judoka: no sports category, filed here by choice
+  Q76837: 'politique', // Daniel Cohn-Bendit, "franco-allemand": fails the nationality check
   Q143945: 'showbiz', // Carla Bruni, "franco-italienne"
   Q3009012: 'medias', // Cyril Hanouna, "franco-tunisien"
   Q3270032: 'medias', // Léa Salamé, "franco-libanaise", no photo
@@ -212,6 +213,8 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q310692: 'showbiz', // Christian Clavier, "franco-belge": fails the nationality check
   Q3167575: 'showbiz', // Jean-Marie Bigard, humoriste: no occupation the queries look for
   Q3219247: 'showbiz', // Laurent Gerra, imitateur: no occupation the queries look for
+  Q43697: 'showbiz', // Jean Reno, "franco-espagnol": fails the nationality check
+  Q221908: 'showbiz', // Yannick Noah, "franco-camerounais": fails the nationality check
   Q3340173: 'medias', // Nicolas Canteloup, radio host whose description lacks television
   // Billionaires
   Q32055: 'milliardaires', // Bernard Arnault
@@ -283,6 +286,9 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q3046479', // Earvin N'Gapeth, volleyball player listed as a singer
   'Q369421', // Frédérick Bousquet, former swimmer with a current local mandate
   'Q11485', // Jean-Claude Killy, skier filed under showbiz
+  'Q298338', // Vikash Dhorasoo, footballer filed under showbiz
+  'Q1322456', // Serge Blanco, rugby player with a dubious current mandate
+  'Q1379905', // Roger Bambuck, former minister little known today
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */

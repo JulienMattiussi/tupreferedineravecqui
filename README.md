@@ -46,7 +46,9 @@ tu confirmes, et la paire suivante entre en scène.
 
 « Mes stats » fait le bilan de tes soirées : nombre de dîners réservés, les 10 personnes
 les plus invitées et les 10 plus recalées (avec podium et ex aequo), ta catégorie favorite
-et la moins appréciée. Le tout filtrable par catégorie.
+et la moins appréciée, avec le taux de chaque catégorie. Sous chaque personne, sa « bête
+noire » et sa « proie favorite » : la catégorie qui la bat et celle qu'elle bat le plus. Le
+tout filtrable par catégorie.
 
 L'onglet « Tout le monde » montre la même chose pour l'ensemble des joueurs du site. Sous les
 classements, « Ça divise » montre les personnes autant invitées que recalées.

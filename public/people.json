@@ -1508,19 +1508,6 @@
     "female": true
   },
   {
-    "id": "Q1322456",
-    "name": "Serge Blanco",
-    "birthDate": "1958-08-31",
-    "domain": "politique",
-    "role": "maire de Biarritz",
-    "description": "joueur français de rugby à XV et homme politique",
-    "articleTitle": "Serge Blanco",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Serge_Blanco",
-    "sitelinks": 20,
-    "imageFile": "Serge Blanco cropped.jpg",
-    "female": false
-  },
-  {
     "id": "Q960643",
     "name": "Vincent Peillon",
     "birthDate": "1960-07-07",
@@ -1752,19 +1739,6 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Herv%C3%A9_de_Charette",
     "sitelinks": 18,
     "imageFile": "Hervé de Charette 1999.jpg",
-    "female": false
-  },
-  {
-    "id": "Q1379905",
-    "name": "Roger Bambuck",
-    "birthDate": "1945-11-22",
-    "domain": "politique",
-    "role": "athlète et homme politique français",
-    "description": "athlète et homme politique français",
-    "articleTitle": "Roger Bambuck",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Roger_Bambuck",
-    "sitelinks": 18,
-    "imageFile": "Roger Bambuck.JPG",
     "female": false
   },
   {
@@ -6383,19 +6357,6 @@
     "female": true
   },
   {
-    "id": "Q298338",
-    "name": "Vikash Dhorasoo",
-    "birthDate": "1973-10-10",
-    "domain": "showbiz",
-    "role": "footballeur français",
-    "description": "footballeur français",
-    "articleTitle": "Vikash Dhorasoo",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Vikash_Dhorasoo",
-    "sitelinks": 38,
-    "imageFile": "Vikash Dhorasoo (cropped).jpg",
-    "female": false
-  },
-  {
     "id": "Q737693",
     "name": "Leos Carax",
     "birthDate": "1960-11-22",
@@ -7657,6 +7618,19 @@
     "female": false
   },
   {
+    "id": "Q43697",
+    "name": "Jean Reno",
+    "birthDate": "1948-07-30",
+    "domain": "showbiz",
+    "role": "acteur franco-espagnol",
+    "description": "acteur franco-espagnol",
+    "articleTitle": "Jean Reno",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jean_Reno",
+    "sitelinks": 84,
+    "imageFile": "Jean Reno Cannes 2016.jpg",
+    "female": false
+  },
+  {
     "id": "Q143945",
     "name": "Carla Bruni",
     "birthDate": "1967-12-23",
@@ -7696,6 +7670,32 @@
     "female": true
   },
   {
+    "id": "Q76837",
+    "name": "Daniel Cohn-Bendit",
+    "birthDate": "1945-04-04",
+    "domain": "politique",
+    "role": "homme politique franco-allemand",
+    "description": "homme politique franco-allemand",
+    "articleTitle": "Daniel Cohn-Bendit",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Daniel_Cohn-Bendit",
+    "sitelinks": 52,
+    "imageFile": "Europe Ecologie closing rally regional elections 2010-03-10 n14.jpg",
+    "female": false
+  },
+  {
+    "id": "Q221908",
+    "name": "Yannick Noah",
+    "birthDate": "1960-05-18",
+    "domain": "showbiz",
+    "role": "chanteur et  joueur de tennis franco-camerounais",
+    "description": "chanteur et  joueur de tennis franco-camerounais",
+    "articleTitle": "Yannick Noah",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Yannick_Noah",
+    "sitelinks": 50,
+    "imageFile": "Yannick Noah (cropped).jpg",
+    "female": false
+  },
+  {
     "id": "Q310692",
     "name": "Christian Clavier",
     "birthDate": "1952-05-06",
@@ -7722,19 +7722,6 @@
     "female": false
   },
   {
-    "id": "Q318991",
-    "name": "Gad Elmaleh",
-    "birthDate": "1971-04-19",
-    "domain": "showbiz",
-    "role": "comédien et humoriste maroco-canadien",
-    "description": "comédien et humoriste maroco-canadien",
-    "articleTitle": "Gad Elmaleh",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Gad_Elmaleh",
-    "sitelinks": 39,
-    "imageFile": "Gad Elmaleh Cannes 2019.jpg",
-    "female": false
-  },
-  {
     "id": "Q1371822",
     "name": "François-Henri Pinault",
     "birthDate": "1962-05-28",
@@ -7745,6 +7732,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois-Henri_Pinault",
     "sitelinks": 39,
     "imageFile": "Portrait de François-Henri Pinault pris aux journée de la terre en 2011 à l'unesco paris.jpg",
+    "female": false
+  },
+  {
+    "id": "Q318991",
+    "name": "Gad Elmaleh",
+    "birthDate": "1971-04-19",
+    "domain": "showbiz",
+    "role": "comédien et humoriste maroco-canadien",
+    "description": "comédien et humoriste maroco-canadien",
+    "articleTitle": "Gad Elmaleh",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Gad_Elmaleh",
+    "sitelinks": 39,
+    "imageFile": "Gad Elmaleh Cannes 2019.jpg",
     "female": false
   },
   {
@@ -7813,19 +7813,6 @@
     "female": true
   },
   {
-    "id": "Q459676",
-    "name": "Marie-Anne Chazel",
-    "birthDate": "1951-09-19",
-    "domain": "showbiz",
-    "role": "actrice, réalisatrice et scénariste française",
-    "description": "actrice, réalisatrice et scénariste française",
-    "articleTitle": "Marie-Anne Chazel",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Marie-Anne_Chazel",
-    "sitelinks": 23,
-    "imageFile": "Marie-Anne Chazel - Monte-Carlo Television Festival.JPG",
-    "female": true
-  },
-  {
     "id": "Q1190688",
     "name": "Raël",
     "birthDate": "1946-09-30",
@@ -7850,6 +7837,19 @@
     "sitelinks": 23,
     "imageFile": "Florent Pagny Forest National 2017 - 5.jpg",
     "female": false
+  },
+  {
+    "id": "Q459676",
+    "name": "Marie-Anne Chazel",
+    "birthDate": "1951-09-19",
+    "domain": "showbiz",
+    "role": "actrice, réalisatrice et scénariste française",
+    "description": "actrice, réalisatrice et scénariste française",
+    "articleTitle": "Marie-Anne Chazel",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Marie-Anne_Chazel",
+    "sitelinks": 23,
+    "imageFile": "Marie-Anne Chazel - Monte-Carlo Television Festival.JPG",
+    "female": true
   },
   {
     "id": "Q3219319",
@@ -7982,19 +7982,6 @@
     "female": false
   },
   {
-    "id": "Q137612820",
-    "name": "Bally Bagayoko",
-    "birthDate": "1973-07-31",
-    "domain": "politique",
-    "role": "conseiller municipal de Saint-Denis",
-    "description": "homme politique français",
-    "articleTitle": "Bally Bagayoko",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Bally_Bagayoko",
-    "sitelinks": 11,
-    "imageFile": "Bally Bagayoko at the Fête de l'Humanité 2026 (cropped).jpg",
-    "female": false
-  },
-  {
     "id": "Q557074",
     "name": "Alain Wertheimer",
     "birthDate": "1948-09-28",
@@ -8018,6 +8005,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Patrick_Drahi",
     "sitelinks": 11,
     "imageFile": "Patrick Drahi 2016.jpg",
+    "female": false
+  },
+  {
+    "id": "Q137612820",
+    "name": "Bally Bagayoko",
+    "birthDate": "1973-07-31",
+    "domain": "politique",
+    "role": "conseiller municipal de Saint-Denis",
+    "description": "homme politique français",
+    "articleTitle": "Bally Bagayoko",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Bally_Bagayoko",
+    "sitelinks": 11,
+    "imageFile": "Bally Bagayoko at the Fête de l'Humanité 2026 (cropped).jpg",
     "female": false
   },
   {
@@ -8060,19 +8060,6 @@
     "female": false
   },
   {
-    "id": "Q371704",
-    "name": "Guy Georges",
-    "birthDate": "1962-10-15",
-    "domain": "malgrelui",
-    "role": "Tueur en série français",
-    "description": "Tueur en série français",
-    "articleTitle": "Guy Georges",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Guy_Georges",
-    "sitelinks": 8,
-    "imageFile": "Guy Georges.jpg",
-    "female": false
-  },
-  {
     "id": "Q680669",
     "name": "Martin Bouygues",
     "birthDate": "1952-05-03",
@@ -8086,6 +8073,19 @@
     "female": false
   },
   {
+    "id": "Q371704",
+    "name": "Guy Georges",
+    "birthDate": "1962-10-15",
+    "domain": "malgrelui",
+    "role": "Tueur en série français",
+    "description": "Tueur en série français",
+    "articleTitle": "Guy Georges",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Guy_Georges",
+    "sitelinks": 8,
+    "imageFile": "Guy Georges.jpg",
+    "female": false
+  },
+  {
     "id": "Q3438372",
     "name": "Rodolphe Saadé",
     "birthDate": "1970-03-03",
@@ -8096,32 +8096,6 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Rodolphe_Saad%C3%A9",
     "sitelinks": 7,
     "imageFile": "Rodolphe Saadé 2025 (cropped).jpg",
-    "female": false
-  },
-  {
-    "id": "Q55649583",
-    "name": "Alexandre Benalla",
-    "birthDate": "1991-09-08",
-    "domain": "malgrelui",
-    "role": "ancien collaborateur-sécurité auprès du président de la République française",
-    "description": "ancien collaborateur-sécurité auprès du président de la République française",
-    "articleTitle": "Alexandre Benalla",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Alexandre_Benalla",
-    "sitelinks": 6,
-    "imageFile": "Alexandre Benalla.jpg",
-    "female": false
-  },
-  {
-    "id": "Q111050069",
-    "name": "Sylvain Durif",
-    "birthDate": "1962-01-01",
-    "domain": "politique",
-    "role": "personnalité médiatique française née en 1969",
-    "description": "personnalité médiatique française née en 1969",
-    "articleTitle": "Sylvain Durif",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Sylvain_Durif",
-    "sitelinks": 6,
-    "imageFile": "Sylvain Durif, sur une aire d'autoroute, en 2013.png",
     "female": false
   },
   {
@@ -8177,16 +8151,29 @@
     "female": false
   },
   {
-    "id": "Q56305953",
-    "name": "Pierre-Édouard Stérin",
-    "birthDate": "1974-01-03",
-    "domain": "milliardaires",
-    "role": "entrepreneur français et militant d'extrême droite",
-    "description": "entrepreneur français et militant d'extrême droite",
-    "articleTitle": "Pierre-Édouard Stérin",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Pierre-%C3%89douard_St%C3%A9rin",
-    "sitelinks": 5,
-    "imageFile": null,
+    "id": "Q55649583",
+    "name": "Alexandre Benalla",
+    "birthDate": "1991-09-08",
+    "domain": "malgrelui",
+    "role": "ancien collaborateur-sécurité auprès du président de la République française",
+    "description": "ancien collaborateur-sécurité auprès du président de la République française",
+    "articleTitle": "Alexandre Benalla",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Alexandre_Benalla",
+    "sitelinks": 6,
+    "imageFile": "Alexandre Benalla.jpg",
+    "female": false
+  },
+  {
+    "id": "Q111050069",
+    "name": "Sylvain Durif",
+    "birthDate": "1969-08-23",
+    "domain": "politique",
+    "role": "vidéaste web français",
+    "description": "vidéaste web français",
+    "articleTitle": "Sylvain Durif",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Sylvain_Durif",
+    "sitelinks": 6,
+    "imageFile": "Sylvain Durif, sur une aire d'autoroute, en 2013.png",
     "female": false
   },
   {
@@ -8229,15 +8216,15 @@
     "female": false
   },
   {
-    "id": "Q21559848",
-    "name": "Jawad Bendaoud",
-    "birthDate": "1986-08-30",
-    "domain": "malgrelui",
-    "role": "criminel français",
-    "description": "criminel français",
-    "articleTitle": "Jawad Bendaoud",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jawad_Bendaoud",
-    "sitelinks": 4,
+    "id": "Q56305953",
+    "name": "Pierre-Édouard Stérin",
+    "birthDate": "1974-01-03",
+    "domain": "milliardaires",
+    "role": "entrepreneur français",
+    "description": "entrepreneur français",
+    "articleTitle": "Pierre-Édouard Stérin",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Pierre-%C3%89douard_St%C3%A9rin",
+    "sitelinks": 5,
     "imageFile": null,
     "female": false
   },
@@ -8281,15 +8268,15 @@
     "female": false
   },
   {
-    "id": "Q46832086",
-    "name": "Nordahl Lelandais",
-    "birthDate": "1983-09-18",
+    "id": "Q21559848",
+    "name": "Jawad Bendaoud",
+    "birthDate": "1986-08-30",
     "domain": "malgrelui",
-    "role": "criminel français et tueur en série présumé",
-    "description": "criminel français et tueur en série présumé",
-    "articleTitle": "Nordahl Lelandais",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nordahl_Lelandais",
-    "sitelinks": 3,
+    "role": "criminel français",
+    "description": "criminel français",
+    "articleTitle": "Jawad Bendaoud",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jawad_Bendaoud",
+    "sitelinks": 4,
     "imageFile": null,
     "female": false
   },
@@ -8320,6 +8307,32 @@
     "female": false
   },
   {
+    "id": "Q46832086",
+    "name": "Nordahl Lelandais",
+    "birthDate": "1983-09-18",
+    "domain": "malgrelui",
+    "role": "criminel français et tueur en série présumé",
+    "description": "criminel français et tueur en série présumé",
+    "articleTitle": "Nordahl Lelandais",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nordahl_Lelandais",
+    "sitelinks": 3,
+    "imageFile": null,
+    "female": false
+  },
+  {
+    "id": "Q3154865",
+    "name": "Isabelle Balkany",
+    "birthDate": "1947-09-20",
+    "domain": "politique",
+    "role": "personnalité politique française",
+    "description": "personnalité politique française",
+    "articleTitle": "Isabelle Balkany",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Isabelle_Balkany",
+    "sitelinks": 2,
+    "imageFile": null,
+    "female": true
+  },
+  {
     "id": "Q23034454",
     "name": "Louis Sarkozy",
     "birthDate": "1997-04-28",
@@ -8344,19 +8357,6 @@
     "sitelinks": 2,
     "imageFile": null,
     "female": false
-  },
-  {
-    "id": "Q3154865",
-    "name": "Isabelle Balkany",
-    "birthDate": "1947-09-20",
-    "domain": "politique",
-    "role": "personnalité politique française",
-    "description": "personnalité politique française",
-    "articleTitle": "Isabelle Balkany",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Isabelle_Balkany",
-    "sitelinks": 2,
-    "imageFile": null,
-    "female": true
   },
   {
     "id": "Q125143199",

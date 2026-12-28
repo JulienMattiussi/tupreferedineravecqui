@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { GlobalStats } from '@/GlobalStats.tsx'
 import { StatsBoard } from '@/StatsBoard.tsx'
 import type { History } from '@/lib/history.ts'
+import { versusOf } from '@/lib/rivals.ts'
 import type { Person } from '@/lib/types.ts'
 
 const TABS = { mine: 'Mes stats', site: 'Tout le monde' } as const
@@ -71,6 +72,7 @@ export function StatsView({
           dinners={history.dinners}
           waiting="de voir tes classements"
           splitDuels={4}
+          versus={history.results && versusOf(history.results, pool)}
         />
       )}
 

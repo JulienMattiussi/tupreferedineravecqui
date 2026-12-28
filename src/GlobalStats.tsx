@@ -30,6 +30,7 @@ export function GlobalStats({ pool }: { pool: Person[] }) {
       scope="sur le site"
       waiting="les classements du site"
       splitDuels={10}
+      versus={stats.versus}
     />
   )
 }

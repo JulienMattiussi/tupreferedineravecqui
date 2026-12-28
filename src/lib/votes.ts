@@ -17,12 +17,41 @@ export function parseVotes(body: unknown, known: ReadonlySet<string>): Vote[] | 
   return votes
 }
 
-export function tallyVotes(votes: Vote[]) {
-  const chosen: Record<string, number> = {}
-  const refused: Record<string, number> = {}
-  for (const [winner, loser] of votes) {
-    chosen[winner] = (chosen[winner] ?? 0) + 1
-    refused[loser] = (refused[loser] ?? 0) + 1
+export type Counts = Record<string, number>
+
+/**
+ * How each person fared against each category, keyed by `versusKey`. Kept per
+ * category rather than per pair: there are too many pairs for any of them to
+ * meet often, and one counter per pair would not fit the shared store.
+ */
+export interface Versus {
+  beat: Counts
+  lostTo: Counts
+}
+
+export function versusKey(id: string, domain: string): string {
+  return `${id}>${domain}`
+}
+
+export interface VoteTally extends Versus {
+  dinners: number
+  chosen: Counts
+  refused: Counts
+}
+
+/** People missing from `domainOf` still count as chosen or refused, but not against a category */
+export function tallyVotes(votes: Vote[], domainOf: (id: string) => string | undefined): VoteTally {
+  const tally: VoteTally = { dinners: votes.length, chosen: {}, refused: {}, beat: {}, lostTo: {} }
+  const add = (counts: Counts, key: string) => {
+    counts[key] = (counts[key] ?? 0) + 1
   }
-  return { dinners: votes.length, chosen, refused }
+  for (const [winner, loser] of votes) {
+    add(tally.chosen, winner)
+    add(tally.refused, loser)
+    const winnerDomain = domainOf(winner)
+    const loserDomain = domainOf(loser)
+    if (loserDomain) add(tally.beat, versusKey(winner, loserDomain))
+    if (winnerDomain) add(tally.lostTo, versusKey(loser, winnerDomain))
+  }
+  return tally
 }

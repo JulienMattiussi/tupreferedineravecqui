@@ -11,16 +11,18 @@ export interface CategoryScore {
   rate: number
 }
 
+export interface CategoryRate {
+  domain: Domain
+  /** Share of its duels the category won, 0 to 1 */
+  rate: number
+}
+
 /**
- * The category picked most often and the one turned down most (by the player,
- * or by everyone), by share of duels won: raw counts would favour the biggest
- * categories.
- * Null until two categories can be compared and differ.
+ * Each category's share of duels won (by the player, or by everyone), best
+ * first: raw counts would favour the biggest categories. Categories with too
+ * few duels are left out.
  */
-export function categoryExtremes(
-  counts: Tally,
-  pool: Person[],
-): { best: CategoryScore; worst: CategoryScore } | null {
+export function categoryRates(counts: Tally, pool: Person[]): CategoryRate[] {
   const domainOf = new Map(pool.map((p) => [p.id, p.domain]))
   const tally = new Map<Domain, { won: number; duels: number }>()
   const add = (counts: Record<string, number>, won: boolean) => {
@@ -36,13 +38,22 @@ export function categoryExtremes(
   add(counts.chosen, true)
   add(counts.refused, false)
 
-  const rates = [...tally]
+  return [...tally]
     .filter(([, { duels }]) => duels >= MIN_DUELS)
     .map(([domain, { won, duels }]) => ({ domain, rate: won / duels }))
-  if (rates.length < 2) return null
-  const max = Math.max(...rates.map((r) => r.rate))
-  const min = Math.min(...rates.map((r) => r.rate))
-  if (max === min) return null
+    .sort((a, b) => b.rate - a.rate || a.domain.localeCompare(b.domain))
+}
+
+/**
+ * The category picked most often and the one turned down most.
+ * Null until two categories can be compared and differ.
+ */
+export function categoryExtremes(
+  rates: CategoryRate[],
+): { best: CategoryScore; worst: CategoryScore } | null {
+  const max = rates[0]?.rate
+  const min = rates.at(-1)?.rate
+  if (max === undefined || min === undefined || max === min) return null
   const at = (rate: number) => ({
     domains: rates.filter((r) => r.rate === rate).map((r) => r.domain),
     rate,

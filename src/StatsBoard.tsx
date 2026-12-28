@@ -3,8 +3,10 @@ import { CategoryTile } from '@/CategoryTile.tsx'
 import { DomainFilter } from '@/DomainFilter.tsx'
 import { DividedList } from '@/DividedList.tsx'
 import { RankingList } from '@/RankingList.tsx'
-import { categoryExtremes } from '@/lib/categories.ts'
+import { categoryExtremes, categoryRates } from '@/lib/categories.ts'
 import { divisive, ranking, type Tally } from '@/lib/rankings.ts'
+import { rivals } from '@/lib/rivals.ts'
+import type { Versus } from '@/lib/votes.ts'
 import type { DomainFilter as Filter, Person } from '@/lib/types.ts'
 
 /** Below this, a top 10 says nothing yet */
@@ -12,7 +14,7 @@ const MIN_DINNERS = 5
 const TOP = 10
 const DIVIDED = 5
 
-/** The dinner count, the favourite and least liked categories, and both top 10s */
+/** The dinner count, the categories (favourite, least liked, every rate), both top 10s and their rivals */
 export function StatsBoard({
   pool,
   tally,
@@ -20,6 +22,7 @@ export function StatsBoard({
   scope = '',
   waiting,
   splitDuels,
+  versus,
 }: {
   pool: Person[]
   tally: Tally
@@ -30,6 +33,8 @@ export function StatsBoard({
   waiting: string
   /** The fewest duels before an even split means something */
   splitDuels: number
+  /** Who beats whom, by category: absent while nothing was counted */
+  versus?: Versus
 }) {
   const [filter, setFilter] = useState<Filter>('all')
   const byId = new Map(pool.map((p) => [p.id, p]))
@@ -39,7 +44,9 @@ export function StatsBoard({
     return items
       .flatMap((item) => {
         const person = byId.get(item.id)
-        return person && (filter === 'all' || person.domain === filter) ? [{ ...item, person }] : []
+        return person && (filter === 'all' || person.domain === filter)
+          ? [{ ...item, person, ...(versus && rivals(versus, item.id)) }]
+          : []
       })
       .slice(0, limit)
   }
@@ -49,7 +56,8 @@ export function StatsBoard({
   const plural = dinners > 1 ? 's' : ''
   const missing = MIN_DINNERS - dinners
   const where = scope ? ` ${scope}` : ''
-  const extremes = dinners >= MIN_DINNERS ? categoryExtremes(tally, pool) : null
+  const rates = dinners >= MIN_DINNERS ? categoryRates(tally, pool) : []
+  const extremes = categoryExtremes(rates)
 
   return (
     <>
@@ -86,7 +94,7 @@ export function StatsBoard({
         </p>
       ) : (
         <>
-          <DomainFilter value={filter} onChange={setFilter} />
+          <DomainFilter value={filter} onChange={setFilter} rates={rates} />
           <div className="grid w-full gap-6 sm:grid-cols-2">
             <RankingList title="Les plus invités" accent="glow" items={top('chosen')} />
             <RankingList title="Les plus recalés" accent="neon" items={top('refused')} />

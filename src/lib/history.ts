@@ -5,6 +5,7 @@
  */
 
 import { ranking, type Tally } from '@/lib/rankings.ts'
+import type { Vote } from '@/lib/votes.ts'
 
 const STORAGE_KEY = 'tpdaq:history'
 const VERSION = 1
@@ -19,6 +20,11 @@ export interface History extends Tally {
    * seen recently, which resets the count. Missing from older histories.
    */
   sinceFavourite?: number
+  /**
+   * Each dinner as [chosen, refused]: `seenPairs` does not say who won. Missing
+   * from older histories, and only kept from then on.
+   */
+  results?: Vote[]
 }
 
 export function emptyHistory(): History {
@@ -38,6 +44,7 @@ export function recordChoice(history: History, winnerId: string, loserId: string
     sinceFavourite: withFavourite ? 0 : (history.sinceFavourite ?? 0) + 1,
     dinners: history.dinners + 1,
     seenPairs: [...history.seenPairs, pairKey(winnerId, loserId)],
+    results: [...(history.results ?? []), [winnerId, loserId]],
     chosen: { ...history.chosen, [winnerId]: (history.chosen[winnerId] ?? 0) + 1 },
     refused: { ...history.refused, [loserId]: (history.refused[loserId] ?? 0) + 1 },
   }
@@ -97,6 +104,7 @@ function isHistory(value: unknown): value is History {
     typeof h.chosen === 'object' &&
     h.chosen !== null &&
     typeof h.refused === 'object' &&
-    h.refused !== null
+    h.refused !== null &&
+    (h.results === undefined || Array.isArray(h.results))
   )
 }

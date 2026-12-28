@@ -30,10 +30,11 @@ src/
 ├── lib/                 # Logique pure, zéro React (entièrement testée)
 │   ├── types.ts         # Person, PersonDetails, domaines et leurs libellés (showbiz « Artistes », medias « Télé »)
 │   ├── pairs.ts         # PairPicker (tirage, évite les 20 derniers vus et les paires jouées, peut imposer une personne) + ageOf
-│   ├── categories.ts    # Catégorie favorite et moins appréciée (part de duels gagnés)
-│   ├── history.ts       # Historique du joueur (paires jouées, choix, refus) en localStorage, retour des favoris
+│   ├── categories.ts    # Part de duels gagnés par catégorie, favorite et moins appréciée
+│   ├── history.ts       # Historique du joueur (paires jouées, résultats, choix, refus) en localStorage, retour des favoris
 │   ├── rankings.ts      # Tally (choix et refus par id), classements, rangs partagés, vainqueur et podium, « Ça divise »
-│   ├── votes.ts         # Choix anonymes envoyés au site : format, validation, totaux (partagé avec l'API)
+│   ├── votes.ts         # Choix anonymes envoyés au site : format, validation, totaux et bilan par catégorie (partagé avec l'API)
+│   ├── rivals.ts        # Bête noire et proie favorite d'une personne (catégorie), bilan local
 │   ├── outbox.ts        # File des choix à envoyer (localStorage), envoi par lots avec sendBeacon
 │   ├── globalStats.ts   # Lecture des stats du site (GET /api/stats)
 │   ├── remarks.ts       # Remarques au joueur après chaque dîner (jamais sur l'invité)
@@ -45,14 +46,15 @@ src/
 ├── ShareButton.tsx      # « Partager ce dilemme » : partage natif, sinon copie du lien
 ├── Silhouette.tsx       # Silhouette en contre-jour à la place d'une photo manquante
 ├── StatsView.tsx        # Page des stats : onglets « Mes stats » et « Tout le monde », effacement
-├── StatsBoard.tsx       # Compteur, catégories, deux top 10 et « Ça divise », filtrables (pour les deux onglets)
+├── StatsBoard.tsx       # Compteur, catégories et leurs taux, deux top 10 et « Ça divise », filtrables (pour les deux onglets)
 ├── GlobalStats.tsx      # Onglet « Tout le monde » : charge les stats du site
 ├── RankingList.tsx      # Un top 10 (plus invités ou plus recalés), photo ronde, lien Wikipédia
 ├── RankingAvatar.tsx    # Photo ronde d'un classement, crédits au survol
 ├── PersonLabel.tsx      # Nom (lien Wikipédia) et catégorie d'une ligne de classement
+├── RivalsLine.tsx       # « Bête noire » et « Proie favorite » sous une ligne de classement
 ├── DividedList.tsx      # « Ça divise » : autant invités que recalés (40 à 60 %), barre partagée
 ├── CategoryTile.tsx     # Tuile catégorie favorite ou moins appréciée
-├── DomainFilter.tsx     # Filtre par domaine, affiché avec ?withfilter=true
+├── DomainFilter.tsx     # Filtre par domaine (avec ?withfilter=true en jeu), taux de duels gagnés dans les stats
 ├── DomainIcon.tsx       # Icône de chaque domaine (filtre, carte, stats)
 ├── main.tsx             # Point d'entrée
 └── index.css            # Import Tailwind + thème plateau télé (couleurs, polices, animations)
@@ -94,7 +96,7 @@ Deux étapes, pour rester sous les limites de débit de Wikimedia :
    serveur) et écrit `public/people.json`. Critères : nationalité française (P27) confirmée
    par la description Wikidata, vivant, né en 1925 ou après, avec photo (sauf en médias) et article sur
    fr.wikipedia. Classement au nombre de wikis qui ont une page sur la personne
-   (notoriété), 250 personnes par domaine au plus (160 en showbiz, catégorie Artistes).
+   (notoriété), 250 personnes par domaine au plus (159 en showbiz, catégorie Artistes).
    Une personne sous le plafond peut être repêchée en ajout manuel.
 2. **Détails, dans le navigateur** : `src/lib/wiki.ts` charge le résumé Wikipédia (API REST
    `page/summary`) et les crédits photo (API Commons) pour la paire affichée et la suivante.
@@ -166,6 +168,15 @@ cache.
   (`src/lib/history.ts`, clé `tpdaq:history`, format versionné). Paires déjà jouées (jamais
   reproposées), nombre de dîners, nombre de choix et de refus par personne. Cet
   historique n'est jamais envoyé.
+- **Bête noire et proie favorite** (`src/lib/rivals.ts`) : sous une ligne de classement, la
+  catégorie contre laquelle la personne perd le plus et celle qu'elle bat le plus, en part
+  de duels gagnés, à partir de 10 duels contre cette catégorie. Bête noire seulement si
+  elle gagne plus d'une fois sur deux, proie seulement si elle perd plus d'une fois sur
+  deux. Par catégorie et non par personne : avec 644 personnes, une même paire ne se
+  croise presque jamais (et jamais deux fois chez un joueur), et un compteur par paire
+  prendrait la moitié de la base partagée. Localement, l'historique garde les résultats
+  (`results`, gagnant en premier) depuis la mise en ligne, `seenPairs` ne disant pas qui
+  a gagné ; les catégories du jour s'appliquent.
 - **Retour des favoris** : une fois les deux top 10 pleins, au plus 14 dîners d'affilée
   sans personne de ces classements ; le 15e en ramène une (`favouritesDue`), dans le
   domaine filtré s'il y en a.
@@ -184,7 +195,8 @@ cache.
   - Redis : la base Redis Cloud gratuite (30 Mo) de `legoroscope`, partagée aussi avec
     `veilleur`, connectée au projet sur Vercel (Storage, environnement Production seulement,
     variable `REDIS_URL`). Clés `tpdaq:dinners` (entier), `tpdaq:chosen` et `tpdaq:refused`
-    (hashes id vers nombre), le préfixe `tpdaq:` évite toute collision. Le ping quotidien
+    (hashes id vers nombre), `tpdaq:beat` et `tpdaq:lostto` (hashes `id>catégorie` vers
+    nombre, environ 6 400 champs au plus, catégorie de l'adversaire au moment du vote), le préfixe `tpdaq:` évite toute collision. Le ping quotidien
     de `legoroscope` garde la base en vie (supprimée après 14 jours sans commande).
   - `GET /api/stats` est mis en cache par le CDN de Vercel 5 minutes
     (`Vercel-CDN-Cache-Control`) : une lecture Redis par région toutes les 5 minutes au

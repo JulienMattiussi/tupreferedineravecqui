@@ -1,6 +1,8 @@
 import { PersonLabel } from '@/PersonLabel.tsx'
 import { RankingAvatar } from '@/RankingAvatar.tsx'
+import { RivalsLine } from '@/RivalsLine.tsx'
 import { rankTiers, sharedRanks, type Tier } from '@/lib/rankings.ts'
+import type { Rival } from '@/lib/rivals.ts'
 import type { Person } from '@/lib/types.ts'
 
 /** A full list spreads over the height of its neighbour; a short one stays packed at the top */
@@ -62,7 +64,7 @@ export function RankingList({
 }: {
   title: string
   accent: Accent
-  items: { person: Person; count: number }[]
+  items: { person: Person; count: number; nemesis?: Rival; prey?: Rival }[]
 }) {
   const colors = ACCENT_CLASSES[accent]
   const max = Math.max(1, ...items.map((item) => item.count))
@@ -79,7 +81,7 @@ export function RankingList({
         <ol
           className={`mt-3 flex flex-1 flex-col gap-3 ${items.length >= FULL ? 'justify-between' : ''}`}
         >
-          {items.map(({ person, count }, index) => {
+          {items.map(({ person, count, nemesis, prey }, index) => {
             const rank = ranks[index] ?? index + 1
             const tier = tiers[index] ?? 'rest'
             const firstAfterPodium = tier === 'rest' && index > 0 && tiers[index - 1] !== 'rest'
@@ -109,6 +111,7 @@ export function RankingList({
                       style={{ width: `${(count / max) * 100}%` }}
                     />
                   </div>
+                  <RivalsLine nemesis={nemesis} prey={prey} />
                 </div>
                 <span className={`font-display leading-none ${sizes.count}`}>
                   {count}
