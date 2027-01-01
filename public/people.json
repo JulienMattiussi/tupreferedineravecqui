@@ -4693,19 +4693,6 @@
     "female": false
   },
   {
-    "id": "Q1966443",
-    "name": "Nathalie Licard",
-    "birthDate": "1964-04-17",
-    "domain": "medias",
-    "role": "animatrice de télévision française",
-    "description": "animatrice de télévision française",
-    "articleTitle": "Nathalie Licard",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nathalie_Licard",
-    "sitelinks": 3,
-    "imageFile": null,
-    "female": true
-  },
-  {
     "id": "Q3306382",
     "name": "Mercotte",
     "birthDate": "1942-09-28",
@@ -7609,8 +7596,8 @@
     "name": "Rachida Dati",
     "birthDate": "1965-11-27",
     "domain": "politique",
-    "role": "ministre de la Culture",
-    "description": "magistrate et femme politique franco-marocaine",
+    "role": "femme politique française, maire du 7e arrondissement de Paris",
+    "description": "femme politique française, maire du 7e arrondissement de Paris",
     "articleTitle": "Rachida Dati",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Rachida_Dati",
     "sitelinks": 45,

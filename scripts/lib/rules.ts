@@ -57,7 +57,7 @@ export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
 /** Most people kept per domain */
 export const MAX_PER_DOMAIN: Record<QueriedDomain, number> = {
   politique: 250,
-  medias: 250,
+  medias: 200,
   showbiz: 156,
 }
 
@@ -271,6 +271,7 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
 export const DESCRIPTION_OVERRIDES: Record<string, string> = {
   Q1614833: "lanceur d'alerte franco-italien", // Hervé Falciani: "Italo-French whistleblower"
   Q3310156: 'humoriste, imitateur et acteur français', // Michel Leeb: only "acteur français"
+  Q27182: 'femme politique française, maire du 7e arrondissement de Paris', // Rachida Dati: left the ministry of Culture in February 2026, Wikidata still has it open
 }
 
 /** People the rules let in but who do not belong in the game (little known in France, or by choice) */
@@ -308,6 +309,7 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q298338', // Vikash Dhorasoo, footballer filed under showbiz
   'Q1322456', // Serge Blanco, rugby player with a dubious current mandate
   'Q1379905', // Roger Bambuck, former minister little known today
+  'Q1966443', // Nathalie Licard, known for German TV (261 views a year on fr.wikipedia)
   'Q63765646', // Michèle Rubirola, little known (politique)
   'Q2853819', // Antoine Cormery, little known (medias)
   'Q3083880', // François Bachy, little known (medias)

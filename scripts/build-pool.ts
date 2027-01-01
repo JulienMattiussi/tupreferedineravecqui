@@ -137,13 +137,15 @@ async function main() {
   }
 
   const people: Person[] = selected.map((c) => {
-    const description = DESCRIPTION_OVERRIDES[c.id] ?? (c.description || c.occupation)
+    const override = DESCRIPTION_OVERRIDES[c.id]
+    const description = override ?? (c.description || c.occupation)
     return {
       id: c.id,
       name: c.name,
       birthDate: c.birthDate,
       domain: c.domain,
-      role: positions.get(c.id) ?? description,
+      // An override also corrects a mandate Wikidata has not closed yet
+      role: override ?? positions.get(c.id) ?? description,
       description,
       articleTitle: c.articleTitle,
       wikipediaUrl: c.wikipediaUrl,

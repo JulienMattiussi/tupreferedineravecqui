@@ -136,7 +136,8 @@ Règles (`scripts/lib/rules.ts`) :
   ajouts manuels, Wikidata renseigne trop peu la fortune pour une requête.
 - `DESCRIPTION_OVERRIDES` : une description française quand Wikidata n'en a pas, ou
   quand la sienne passe à côté de ce qui rend la personne connue (Michel Leeb, « acteur
-  français » seulement).
+  français » seulement). Elle remplace aussi la fonction affichée, pour un mandat que
+  Wikidata n'a pas encore clos (Rachida Dati, plus ministre depuis février 2026).
 - Fonction affichée : pour les politiques, le mandat en cours le plus notable, seulement
   s'il a commencé en 2015 ou après (Wikidata oublie souvent les dates de fin) et si son
   libellé n'est pas trop vague (« président »). Sinon, la description Wikidata.
