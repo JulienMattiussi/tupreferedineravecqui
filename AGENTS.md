@@ -68,6 +68,8 @@ server/
 scripts/
 ├── build-pool.ts        # Génère public/people.json depuis Wikidata
 ├── render-og.ts         # Rend design/og.html en public/og.png (Playwright)
+├── data/
+│   └── frwiki-views.json # Vues annuelles sur fr.wikipedia par personne (relevé à la main, versionné)
 └── lib/
     ├── rules.ts         # Règles pures : métiers, nationalité, domaines, fonctions
     └── wikidata.ts      # Requêtes SPARQL avec relances et cache disque
@@ -96,8 +98,8 @@ Deux étapes, pour rester sous les limites de débit de Wikimedia :
    serveur) et écrit `public/people.json`. Critères : nationalité française (P27) confirmée
    par la description Wikidata, vivant, né en 1925 ou après, avec photo (sauf en médias) et article sur
    fr.wikipedia. Classement au nombre de wikis qui ont une page sur la personne
-   (notoriété), 250 personnes par domaine au plus (156 en showbiz, catégorie Artistes).
-   Une personne sous le plafond peut être repêchée en ajout manuel.
+   (notoriété), 250 personnes par domaine au plus (200 en médias, 156 en showbiz, catégorie
+   Artistes). Une personne sous le plafond peut être repêchée en ajout manuel.
 2. **Détails, dans le navigateur** : `src/lib/wiki.ts` charge le résumé Wikipédia (API REST
    `page/summary`) et les crédits photo (API Commons) pour la paire affichée et la suivante.
    Les récupérer pour tout le pool au moment de la génération déclenche des erreurs 429. En
@@ -119,6 +121,13 @@ Règles (`scripts/lib/rules.ts`) :
 - Médias : seulement ceux dont la description Wikidata mentionne une activité média
   (télévision, radio, animateur, journaliste, chroniqueur, consultant…). Les autres (un
   arbitre, un chef cuisinier) retombent dans leur autre domaine s'ils en ont un.
+- Vues sur fr.wikipedia : au moins 3 000 par an (`MIN_FRWIKI_VIEWS`), lues dans
+  `scripts/data/frwiki-views.json`. Le nombre de wikis surestime des gens connus à
+  l'étranger (Nathalie Licard, connue à la télé allemande). Ajouts manuels exemptés. Ce
+  fichier n'est pas rafraîchi par `make pool` : une personne absente est gardée. Le relevé
+  se fait une requête par personne (API REST `per-article`, mensuel sur un an, une toutes
+  les 30 secondes pour éviter les 429) ; la fenêtre de 60 jours de l'API groupée est trop
+  sensible aux pics.
 - Exclusions manuelles (`MANUAL_EXCLUSIONS`) : des personnes que les règles laissent passer
   mais peu connues en France (un ancien ministre d'État de Monaco).
 - Mannequins exclus (le choix serait trop facile), repérés par le métier Wikidata ou par

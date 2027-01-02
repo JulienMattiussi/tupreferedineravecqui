@@ -51,6 +51,18 @@ export const MIN_SITELINKS: Record<QueriedDomain, number> = {
   showbiz: 15,
 }
 
+/**
+ * Sitelinks overrate people known abroad (Nathalie Licard, famous on German TV):
+ * a yearly floor of fr.wikipedia views catches them. Manual additions are exempt.
+ */
+const MIN_FRWIKI_VIEWS = 3000
+
+/** People missing from the views file are kept: the file is refreshed by hand, not by `make pool`. */
+export function isViewedEnough(id: string, views: Record<string, number>): boolean {
+  const count = views[id]
+  return count === undefined || count >= MIN_FRWIKI_VIEWS
+}
+
 /** Domains where a person without a photo still gets in (the card shows a silhouette): many TV faces have none on Wikidata */
 export const PHOTO_OPTIONAL = new Set<QueriedDomain>(['medias'])
 

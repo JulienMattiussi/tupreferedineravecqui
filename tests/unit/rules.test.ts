@@ -6,6 +6,7 @@ import {
   isModel,
   personIds,
   isPolitician,
+  isViewedEnough,
   selectPeople,
   toCandidates,
   toManualCandidates,
@@ -233,5 +234,18 @@ describe('selectPeople', () => {
       'medias:C',
       'showbiz:D',
     ])
+  })
+})
+
+describe('isViewedEnough', () => {
+  const views = { Q1: 2999, Q2: 3000 }
+
+  it('rejects people under the yearly floor of fr.wikipedia views', () => {
+    expect(isViewedEnough('Q1', views)).toBe(false)
+    expect(isViewedEnough('Q2', views)).toBe(true)
+  })
+
+  it('keeps people missing from the views file', () => {
+    expect(isViewedEnough('Q3', views)).toBe(true)
   })
 })

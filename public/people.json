@@ -1209,19 +1209,6 @@
     "female": false
   },
   {
-    "id": "Q696028",
-    "name": "Joseph Daul",
-    "birthDate": "1947-04-13",
-    "domain": "politique",
-    "role": "personnalité politique française",
-    "description": "personnalité politique française",
-    "articleTitle": "Joseph Daul",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Joseph_Daul",
-    "sitelinks": 23,
-    "imageFile": "2016-12-06 Joseph Daul CDU Parteitag by Olaf Kosinsky-10.jpg",
-    "female": false
-  },
-  {
     "id": "Q704846",
     "name": "Philippe de Villiers",
     "birthDate": "1949-03-25",
@@ -1239,7 +1226,7 @@
     "name": "David Lisnard",
     "birthDate": "1969-02-02",
     "domain": "politique",
-    "role": "conseiller départemental des Alpes-Maritimes",
+    "role": "maire de Cannes",
     "description": "homme politique français",
     "articleTitle": "David Lisnard",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/David_Lisnard",
@@ -1473,7 +1460,7 @@
     "name": "Richard Ferrand",
     "birthDate": "1962-07-01",
     "domain": "politique",
-    "role": "conseiller régional de Bretagne",
+    "role": "Président du Conseil constitutionnel",
     "description": "homme politique français",
     "articleTitle": "Richard Ferrand",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Richard_Ferrand",
@@ -2234,19 +2221,6 @@
     "sitelinks": 15,
     "imageFile": "Yamina Benguigui.jpg",
     "female": true
-  },
-  {
-    "id": "Q1450883",
-    "name": "François Alfonsi",
-    "birthDate": "1953-09-14",
-    "domain": "politique",
-    "role": "maire d’Osani",
-    "description": "personnalité politique française",
-    "articleTitle": "François Alfonsi",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Alfonsi",
-    "sitelinks": 15,
-    "imageFile": "AlfonsiFrancois.jpg",
-    "female": false
   },
   {
     "id": "Q63275",
@@ -4329,19 +4303,6 @@
     "female": true
   },
   {
-    "id": "Q6755528",
-    "name": "Marc Edwards",
-    "birthDate": "1980-11-11",
-    "domain": "medias",
-    "role": "animateur de télévision français",
-    "description": "animateur de télévision français",
-    "articleTitle": "Marc Edwards",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Marc_Edwards",
-    "sitelinks": 4,
-    "imageFile": null,
-    "female": false
-  },
-  {
     "id": "Q16645075",
     "name": "Jarry",
     "birthDate": "1977-08-05",
@@ -4888,19 +4849,6 @@
     "female": true
   },
   {
-    "id": "Q3081409",
-    "name": "Francis Duranthon",
-    "birthDate": "1961-09-18",
-    "domain": "medias",
-    "role": "paléontologue, animateur de télévision, vulgarisateur scientifique et directeur de musée français",
-    "description": "paléontologue, animateur de télévision, vulgarisateur scientifique et directeur de musée français",
-    "articleTitle": "Francis Duranthon",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Francis_Duranthon",
-    "sitelinks": 3,
-    "imageFile": "Rencontres Wikimedia France - Intervention de Francis Duranthon.JPG",
-    "female": false
-  },
-  {
     "id": "Q3083646",
     "name": "François-Régis Gaudry",
     "birthDate": "1975-08-19",
@@ -4989,19 +4937,6 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Tania_de_Montaigne",
     "sitelinks": 3,
     "imageFile": "Tania de Montaigne.jpg",
-    "female": true
-  },
-  {
-    "id": "Q3554523",
-    "name": "Vanessa Dolmen",
-    "birthDate": "1977-04-23",
-    "domain": "medias",
-    "role": "animatrice de télévision française",
-    "description": "animatrice de télévision française",
-    "articleTitle": "Vanessa Dolmen",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Vanessa_Dolmen",
-    "sitelinks": 3,
-    "imageFile": "VanessaDolmen.jpg",
     "female": true
   },
   {
@@ -5239,19 +5174,6 @@
     "female": true
   },
   {
-    "id": "Q16645397",
-    "name": "Jean-Régis Ramsamy",
-    "birthDate": "1966-04-16",
-    "domain": "medias",
-    "role": "journaliste, historien et écrivain français",
-    "description": "journaliste, historien et écrivain français",
-    "articleTitle": "Jean-Régis Ramsamy",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jean-R%C3%A9gis_Ramsamy",
-    "sitelinks": 3,
-    "imageFile": "Jean-Régis Ramsamy.jpg",
-    "female": false
-  },
-  {
     "id": "Q16655614",
     "name": "Leïla Kaddour-Boudadi",
     "birthDate": "1980-06-25",
@@ -5302,19 +5224,6 @@
     "sitelinks": 3,
     "imageFile": "Photo Nicolas Charbonneau 3.jpg",
     "female": false
-  },
-  {
-    "id": "Q3369084",
-    "name": "Patricia Charnelet",
-    "birthDate": "1951-07-02",
-    "domain": "medias",
-    "role": "journaliste française",
-    "description": "journaliste française",
-    "articleTitle": "Patricia Charnelet",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Patricia_Charnelet",
-    "sitelinks": 3,
-    "imageFile": null,
-    "female": true
   },
   {
     "id": "Q3369337",

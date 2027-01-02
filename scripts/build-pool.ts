@@ -3,13 +3,14 @@
  * Only Wikidata is queried here (see AGENTS.md, "Données").
  * Run with `make pool`; `npm run pool -- --fresh` ignores the SPARQL cache.
  */
-import { writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { DOMAIN_LABELS, type Person, type QueriedDomain } from '../src/lib/types.ts'
 import {
   bestPositions,
   DESCRIPTION_OVERRIDES,
   DOMAINS,
   isPolitician,
+  isViewedEnough,
   MANUAL_ADDITIONS,
   MANUAL_EXCLUSIONS,
   MAX_PER_DOMAIN,
@@ -30,6 +31,7 @@ import {
 import { sparql } from './lib/wikidata.ts'
 
 const OUTPUT = new URL('../public/people.json', import.meta.url)
+const VIEWS = new URL('./data/frwiki-views.json', import.meta.url)
 const CACHE_DIR = new URL('./.cache/', import.meta.url)
 const FRESH = process.argv.includes('--fresh')
 
@@ -101,11 +103,13 @@ function positionsQuery(politicians: Candidate[]) {
 }
 
 async function main() {
+  const { views } = JSON.parse(await readFile(VIEWS, 'utf8')) as { views: Record<string, number> }
   const candidatesByDomain = {} as Record<QueriedDomain, Candidate[]>
   for (const domain of DOMAINS) {
     const candidates = await fetchCandidates(domain)
     candidatesByDomain[domain] = candidates.filter(
-      (c) => !(c.id in MANUAL_ADDITIONS) && !MANUAL_EXCLUSIONS.has(c.id),
+      (c) =>
+        !(c.id in MANUAL_ADDITIONS) && !MANUAL_EXCLUSIONS.has(c.id) && isViewedEnough(c.id, views),
     )
   }
   const manual = toManualCandidates(await query(manualQuery(Object.keys(MANUAL_ADDITIONS))))

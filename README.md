@@ -59,7 +59,7 @@ classements, « Ça divise » montre les personnes autant invitées que recalée
 
 ## 📚 Les données
 
-**652 personnalités françaises vivantes**, les plus connues de chaque domaine selon
+**645 personnalités françaises vivantes**, les plus connues de chaque domaine selon
 [Wikidata](https://www.wikidata.org) (au nombre de Wikipédias qui leur consacrent un
 article), complétées à la main pour les milliardaires et les « malgré eux ».
 
