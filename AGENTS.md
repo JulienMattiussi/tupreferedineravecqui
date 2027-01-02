@@ -72,6 +72,7 @@ scripts/
 │   └── frwiki-views.json # Vues annuelles sur fr.wikipedia par personne (relevé à la main, versionné)
 └── lib/
     ├── rules.ts         # Règles pures : métiers, nationalité, domaines, fonctions
+    ├── parties.ts       # Partis des politiques, ajoutés à la fonction affichée
     └── wikidata.ts      # Requêtes SPARQL avec relances et cache disque
 design/
 └── og.html              # Source de l'image de partage (polices Google, rendue par make og)
@@ -155,6 +156,17 @@ Règles (`scripts/lib/rules.ts`) :
   récent mais mineur peut ainsi passer devant (Yaël Braun-Pivet, députée après sa
   présidence de l'Assemblée) : le corriger par `DESCRIPTION_OVERRIDES`. Ajouter ou retirer
   un politique relance cette requête : relire les fonctions dans le diff de `people.json`.
+- Parti (`scripts/lib/parties.ts`) : ajouté entre parenthèses à la fonction des politiques,
+  d'après Wikidata (P102), partis français (ou sans pays) seulement. Adhésions en cours
+  (sans date de fin, parti jamais dissous, P576) : affichées s'il y en a une ou deux ;
+  au-delà, Wikidata ne dit pas laquelle est actuelle (il clôt rarement les adhésions).
+  Aucune en cours mais un seul ancien parti : « ex-Parti socialiste ». Deux partis peuvent
+  mêler l'ancien et l'actuel (PS et Renaissance) : c'est assumé. Un parti renommé
+  (`RENAMED_PARTIES`, l'UMP devenue LR) compte comme le nouveau, sinon Wikidata le donne
+  pour dissous et ses membres deviendraient « ex- ». Seulement sans autre parti en cours :
+  Wikidata a souvent laissé l'UMP ouverte chez ceux qui sont partis ailleurs. Sigles seulement s'ils sont connus
+  (`ACRONYMS` : PS, LR, RN…), sinon le nom (Renaissance, Horizons) : Wikidata en a de peu
+  parlants (« RE »).
 - Libellés « acteur ou actrice » accordés selon le genre (P21).
 
 La génération prend environ 10 minutes : le service SPARQL répond souvent 5xx, ou 200 avec

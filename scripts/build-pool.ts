@@ -28,6 +28,7 @@ import {
   type Bindings,
   type Candidate,
 } from './lib/rules.ts'
+import { shownParties, withParties } from './lib/parties.ts'
 import { sparql } from './lib/wikidata.ts'
 
 const OUTPUT = new URL('../public/people.json', import.meta.url)
@@ -102,6 +103,23 @@ function positionsQuery(politicians: Candidate[]) {
   `
 }
 
+/** Party memberships, open or not, of French parties (or parties without a country) */
+function partiesQuery(politicians: Candidate[]) {
+  return `
+    SELECT ?p ?party ?partyLabel ?left ?dissolved WHERE {
+      VALUES ?p { ${politicians.map((c) => `wd:${c.id}`).join(' ')} }
+      ?p p:P102 ?st.
+      ?st ps:P102 ?party.
+      FILTER NOT EXISTS { ?st wikibase:rank wikibase:DeprecatedRank }
+      ?party wdt:P31/wdt:P279* wd:Q7278.
+      FILTER NOT EXISTS { ?party wdt:P17 ?country. FILTER(?country != wd:Q142) }
+      BIND(EXISTS { ?st pq:P582 [] } AS ?left)
+      BIND(EXISTS { ?party wdt:P576 [] } AS ?dissolved)
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". }
+    }
+  `
+}
+
 async function main() {
   const { views } = JSON.parse(await readFile(VIEWS, 'utf8')) as { views: Record<string, number> }
   const candidatesByDomain = {} as Record<QueriedDomain, Candidate[]>
@@ -122,6 +140,7 @@ async function main() {
     await query(positionsQuery([...politicians, ...manualPoliticians])),
     new Map([...politicians, ...manualPoliticians].map((c) => [c.id, c.female])),
   )
+  const parties = shownParties(await query(partiesQuery([...politicians, ...manualPoliticians])))
   candidatesByDomain.politique = politicians.filter((c) =>
     isPolitician(c.description, positions.has(c.id)),
   )
@@ -151,7 +170,10 @@ async function main() {
       birthDate: c.birthDate,
       domain: c.domain,
       // An override also corrects a mandate Wikidata has not closed yet
-      role: override ?? positions.get(c.id) ?? description,
+      role: withParties(
+        override ?? positions.get(c.id) ?? description,
+        c.domain === 'politique' ? parties.get(c.id) : undefined,
+      ),
       description,
       articleTitle: c.articleTitle,
       wikipediaUrl: c.wikipediaUrl,

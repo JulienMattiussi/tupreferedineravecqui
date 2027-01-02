@@ -101,7 +101,7 @@ export interface Candidate {
   imageFile: string | null
 }
 
-const entityId = (uri: string) => uri.slice(uri.lastIndexOf('/') + 1)
+export const entityId = (uri: string) => uri.slice(uri.lastIndexOf('/') + 1)
 
 /** "acteur ou actrice" -> "acteur" or "actrice" depending on gender */
 export function genderedLabel(label: string, female: boolean): string {
