@@ -65,19 +65,6 @@
     "female": true
   },
   {
-    "id": "Q272416",
-    "name": "Salomé Zourabichvili",
-    "birthDate": "1952-03-18",
-    "domain": "politique",
-    "role": "femme politique géorgienne et ancienne diplomate française, cinquième présidente de la Géorgie (2018–2024)",
-    "description": "femme politique géorgienne et ancienne diplomate française, cinquième présidente de la Géorgie (2018–2024)",
-    "articleTitle": "Salomé Zourabichvili",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Salom%C3%A9_Zourabichvili",
-    "sitelinks": 90,
-    "imageFile": "President of Georgia Salome Zourabichvili in Brussels, 2019 (cropped).jpg",
-    "female": true
-  },
-  {
     "id": "Q101410",
     "name": "François Fillon",
     "birthDate": "1954-03-04",
@@ -615,8 +602,8 @@
     "name": "Yaël Braun-Pivet",
     "birthDate": "1970-12-07",
     "domain": "politique",
-    "role": "président de l'Assemblée nationale",
-    "description": "femme politique française",
+    "role": "femme politique française, présidente de l'Assemblée nationale",
+    "description": "femme politique française, présidente de l'Assemblée nationale",
     "articleTitle": "Yaël Braun-Pivet",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Ya%C3%ABl_Braun-Pivet",
     "sitelinks": 32,
@@ -1382,8 +1369,8 @@
     "name": "Hervé Morin",
     "birthDate": "1961-08-17",
     "domain": "politique",
-    "role": "President of Normandy",
-    "description": "homme politique français",
+    "role": "homme politique français, président du conseil régional de Normandie",
+    "description": "homme politique français, président du conseil régional de Normandie",
     "articleTitle": "Hervé Morin",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Herv%C3%A9_Morin",
     "sitelinks": 21,
@@ -1850,7 +1837,7 @@
     "name": "Carole Delga",
     "birthDate": "1971-08-19",
     "domain": "politique",
-    "role": "conseiller régional de l'Occitanie",
+    "role": "président du conseil régional d'Occitanie",
     "description": "femme politique française",
     "articleTitle": "Carole Delga",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Carole_Delga",
@@ -2643,7 +2630,7 @@
     "name": "Alain Rousset",
     "birthDate": "1951-02-16",
     "domain": "politique",
-    "role": "conseiller régional de la Nouvelle-Aquitaine",
+    "role": "président du conseil régional de Nouvelle-Aquitaine",
     "description": "politicien français",
     "articleTitle": "Alain Rousset",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Alain_Rousset",
@@ -3208,19 +3195,6 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Marion_Joll%C3%A8s",
     "sitelinks": 8,
     "imageFile": "Marion Jollès in 2021.jpg",
-    "female": true
-  },
-  {
-    "id": "Q3074016",
-    "name": "Florence Noiville",
-    "birthDate": "1961-07-23",
-    "domain": "medias",
-    "role": "journaliste, critique littéraire et écrivaine française",
-    "description": "journaliste, critique littéraire et écrivaine française",
-    "articleTitle": "Florence Noiville",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Florence_Noiville",
-    "sitelinks": 8,
-    "imageFile": "Florence Noiville.png",
     "female": true
   },
   {
@@ -5211,19 +5185,6 @@
     "sitelinks": 3,
     "imageFile": null,
     "female": true
-  },
-  {
-    "id": "Q3340185",
-    "name": "Nicolas Charbonneau",
-    "birthDate": "1969-12-26",
-    "domain": "medias",
-    "role": "journaliste français",
-    "description": "journaliste français",
-    "articleTitle": "Nicolas Charbonneau",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nicolas_Charbonneau",
-    "sitelinks": 3,
-    "imageFile": "Photo Nicolas Charbonneau 3.jpg",
-    "female": false
   },
   {
     "id": "Q3369337",
@@ -7644,19 +7605,6 @@
     "female": false
   },
   {
-    "id": "Q1190688",
-    "name": "Raël",
-    "birthDate": "1946-09-30",
-    "domain": "showbiz",
-    "role": "fondateur, gourou et chef du mouvement raëlien",
-    "description": "fondateur, gourou et chef du mouvement raëlien",
-    "articleTitle": "Raël",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Ra%C3%ABl",
-    "sitelinks": 23,
-    "imageFile": "Claude Vorilhon (Raël) (Santa Maria Times, 1978).jpg",
-    "female": false
-  },
-  {
     "id": "Q1429449",
     "name": "Florent Pagny",
     "birthDate": "1961-11-06",
@@ -7680,6 +7628,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Laurent_Lafitte",
     "sitelinks": 23,
     "imageFile": "Laurent Lafitte César 2018.jpg",
+    "female": false
+  },
+  {
+    "id": "Q1190688",
+    "name": "Raël",
+    "birthDate": "1946-09-30",
+    "domain": "showbiz",
+    "role": "fondateur, gourou et chef du mouvement raëlien",
+    "description": "fondateur, gourou et chef du mouvement raëlien",
+    "articleTitle": "Raël",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Ra%C3%ABl",
+    "sitelinks": 23,
+    "imageFile": "Claude Vorilhon (Raël) (Santa Maria Times, 1978).jpg",
     "female": false
   },
   {
@@ -7826,19 +7787,6 @@
     "female": false
   },
   {
-    "id": "Q3167575",
-    "name": "Jean-Marie Bigard",
-    "birthDate": "1954-05-17",
-    "domain": "showbiz",
-    "role": "humoriste, acteur et réalisateur français",
-    "description": "humoriste, acteur et réalisateur français",
-    "articleTitle": "Jean-Marie Bigard",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jean-Marie_Bigard",
-    "sitelinks": 14,
-    "imageFile": "Jean-Marie Bigard full body (cropped).jpg",
-    "female": false
-  },
-  {
     "id": "Q3270032",
     "name": "Léa Salamé",
     "birthDate": "1979-10-27",
@@ -7852,16 +7800,16 @@
     "female": true
   },
   {
-    "id": "Q1348718",
-    "name": "Jean-Claude Romand",
-    "birthDate": "1954-02-11",
-    "domain": "malgrelui",
-    "role": "criminel français",
-    "description": "criminel français",
-    "articleTitle": "Affaire Romand",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Affaire_Romand",
-    "sitelinks": 13,
-    "imageFile": null,
+    "id": "Q3167575",
+    "name": "Jean-Marie Bigard",
+    "birthDate": "1954-05-17",
+    "domain": "showbiz",
+    "role": "humoriste, acteur et réalisateur français",
+    "description": "humoriste, acteur et réalisateur français",
+    "articleTitle": "Jean-Marie Bigard",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jean-Marie_Bigard",
+    "sitelinks": 14,
+    "imageFile": "Jean-Marie Bigard full body (cropped).jpg",
     "female": false
   },
   {
@@ -7891,6 +7839,19 @@
     "female": false
   },
   {
+    "id": "Q1348718",
+    "name": "Jean-Claude Romand",
+    "birthDate": "1954-02-11",
+    "domain": "malgrelui",
+    "role": "criminel français",
+    "description": "criminel français",
+    "articleTitle": "Affaire Romand",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Affaire_Romand",
+    "sitelinks": 13,
+    "imageFile": null,
+    "female": false
+  },
+  {
     "id": "Q10872855",
     "name": "Nabilla Benattia",
     "birthDate": "1992-02-05",
@@ -7902,6 +7863,19 @@
     "sitelinks": 12,
     "imageFile": "Nabilla Benattia 2023 (cropped).jpg",
     "female": true
+  },
+  {
+    "id": "Q3085763",
+    "name": "François Ruffin",
+    "birthDate": "1975-10-18",
+    "domain": "politique",
+    "role": "député de la Somme",
+    "description": "journaliste, réalisateur et homme politique français",
+    "articleTitle": "François Ruffin",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin",
+    "sitelinks": 12,
+    "imageFile": "François Ruffin (cropped).jpg",
+    "female": false
   },
   {
     "id": "Q767547",
@@ -7934,7 +7908,7 @@
     "name": "Bally Bagayoko",
     "birthDate": "1973-07-31",
     "domain": "politique",
-    "role": "conseiller municipal de Saint-Denis",
+    "role": "maire de Saint-Denis",
     "description": "homme politique français",
     "articleTitle": "Bally Bagayoko",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Bally_Bagayoko",
@@ -7969,19 +7943,6 @@
     "female": false
   },
   {
-    "id": "Q3559703",
-    "name": "Vincent Lagaf'",
-    "birthDate": "1959-10-30",
-    "domain": "medias",
-    "role": "humoriste, chanteur, comédien et animateur de télévision français",
-    "description": "humoriste, chanteur, comédien et animateur de télévision français",
-    "articleTitle": "Vincent Lagaf'",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Vincent_Lagaf%27",
-    "sitelinks": 9,
-    "imageFile": null,
-    "female": false
-  },
-  {
     "id": "Q1415359",
     "name": "Gérard Mulliez",
     "birthDate": "1931-05-13",
@@ -7995,16 +7956,16 @@
     "female": false
   },
   {
-    "id": "Q680669",
-    "name": "Martin Bouygues",
-    "birthDate": "1952-05-03",
-    "domain": "milliardaires",
-    "role": "homme d'affaires français",
-    "description": "homme d'affaires français",
-    "articleTitle": "Martin Bouygues",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Martin_Bouygues",
-    "sitelinks": 8,
-    "imageFile": "Bouygues Martin MG 3350.jpg",
+    "id": "Q3559703",
+    "name": "Vincent Lagaf'",
+    "birthDate": "1959-10-30",
+    "domain": "medias",
+    "role": "humoriste, chanteur, comédien et animateur de télévision français",
+    "description": "humoriste, chanteur, comédien et animateur de télévision français",
+    "articleTitle": "Vincent Lagaf'",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Vincent_Lagaf%27",
+    "sitelinks": 9,
+    "imageFile": null,
     "female": false
   },
   {
@@ -8018,6 +7979,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Christophe_Barbier",
     "sitelinks": 8,
     "imageFile": "Christophe Barbier, 2021 (cropped).jpg",
+    "female": false
+  },
+  {
+    "id": "Q680669",
+    "name": "Martin Bouygues",
+    "birthDate": "1952-05-03",
+    "domain": "milliardaires",
+    "role": "homme d'affaires français",
+    "description": "homme d'affaires français",
+    "articleTitle": "Martin Bouygues",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Martin_Bouygues",
+    "sitelinks": 8,
+    "imageFile": "Bouygues Martin MG 3350.jpg",
     "female": false
   },
   {
@@ -8070,6 +8044,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Michel-%C3%89douard_Leclerc",
     "sitelinks": 6,
     "imageFile": "Michel-Edouard Leclerc - 2015 (cropped).jpg",
+    "female": false
+  },
+  {
+    "id": "Q3219247",
+    "name": "Laurent Gerra",
+    "birthDate": "1967-12-29",
+    "domain": "showbiz",
+    "role": "imitateur, humoriste, acteur, scénariste et chroniqueur radiophonique français",
+    "description": "imitateur, humoriste, acteur, scénariste et chroniqueur radiophonique français",
+    "articleTitle": "Laurent Gerra",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Laurent_Gerra",
+    "sitelinks": 6,
+    "imageFile": "Laurent Gerra Cannes.jpg",
     "female": false
   },
   {
@@ -8138,19 +8125,6 @@
     "female": false
   },
   {
-    "id": "Q3219247",
-    "name": "Laurent Gerra",
-    "birthDate": "1967-12-29",
-    "domain": "showbiz",
-    "role": "imitateur, humoriste, acteur, scénariste et chroniqueur radiophonique français",
-    "description": "imitateur, humoriste, acteur, scénariste et chroniqueur radiophonique français",
-    "articleTitle": "Laurent Gerra",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Laurent_Gerra",
-    "sitelinks": 6,
-    "imageFile": "Laurent Gerra Cannes.jpg",
-    "female": false
-  },
-  {
     "id": "Q3367555",
     "name": "Pascal Payet",
     "birthDate": "1963-07-07",
@@ -8199,7 +8173,7 @@
     "articleTitle": "Pierre-Édouard Stérin",
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Pierre-%C3%89douard_St%C3%A9rin",
     "sitelinks": 5,
-    "imageFile": null,
+    "imageFile": "Pierre-Edouard Stérin.png",
     "female": false
   },
   {
@@ -8216,32 +8190,6 @@
     "female": false
   },
   {
-    "id": "Q3340173",
-    "name": "Nicolas Canteloup",
-    "birthDate": "1963-11-04",
-    "domain": "medias",
-    "role": "humoriste français",
-    "description": "humoriste français",
-    "articleTitle": "Nicolas Canteloup",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nicolas_Canteloup",
-    "sitelinks": 4,
-    "imageFile": "Canteloup stmalo.jpg",
-    "female": false
-  },
-  {
-    "id": "Q21559848",
-    "name": "Jawad Bendaoud",
-    "birthDate": "1986-08-30",
-    "domain": "malgrelui",
-    "role": "criminel français",
-    "description": "criminel français",
-    "articleTitle": "Jawad Bendaoud",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jawad_Bendaoud",
-    "sitelinks": 4,
-    "imageFile": null,
-    "female": false
-  },
-  {
     "id": "Q2087661",
     "name": "Philippe Maurice",
     "birthDate": "1956-06-15",
@@ -8252,6 +8200,19 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Philippe_Maurice",
     "sitelinks": 4,
     "imageFile": null,
+    "female": false
+  },
+  {
+    "id": "Q3340173",
+    "name": "Nicolas Canteloup",
+    "birthDate": "1963-11-04",
+    "domain": "medias",
+    "role": "humoriste français",
+    "description": "humoriste français",
+    "articleTitle": "Nicolas Canteloup",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nicolas_Canteloup",
+    "sitelinks": 4,
+    "imageFile": "Canteloup stmalo.jpg",
     "female": false
   },
   {
@@ -8281,6 +8242,19 @@
     "female": false
   },
   {
+    "id": "Q21559848",
+    "name": "Jawad Bendaoud",
+    "birthDate": "1986-08-30",
+    "domain": "malgrelui",
+    "role": "criminel français",
+    "description": "criminel français",
+    "articleTitle": "Jawad Bendaoud",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Jawad_Bendaoud",
+    "sitelinks": 4,
+    "imageFile": null,
+    "female": false
+  },
+  {
     "id": "Q3310457",
     "name": "Michel Neyret",
     "birthDate": "1956-04-12",
@@ -8291,19 +8265,6 @@
     "wikipediaUrl": "https://fr.wikipedia.org/wiki/Michel_Neyret",
     "sitelinks": 3,
     "imageFile": "MiChel Neyret 29906 LSlaP 2017.jpg",
-    "female": false
-  },
-  {
-    "id": "Q46832086",
-    "name": "Nordahl Lelandais",
-    "birthDate": "1983-09-18",
-    "domain": "malgrelui",
-    "role": "criminel français et tueur en série présumé",
-    "description": "criminel français et tueur en série présumé",
-    "articleTitle": "Nordahl Lelandais",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nordahl_Lelandais",
-    "sitelinks": 3,
-    "imageFile": null,
     "female": false
   },
   {
@@ -8320,6 +8281,19 @@
     "female": false
   },
   {
+    "id": "Q46832086",
+    "name": "Nordahl Lelandais",
+    "birthDate": "1983-09-18",
+    "domain": "malgrelui",
+    "role": "criminel français et tueur en série présumé",
+    "description": "criminel français et tueur en série présumé",
+    "articleTitle": "Nordahl Lelandais",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Nordahl_Lelandais",
+    "sitelinks": 3,
+    "imageFile": null,
+    "female": false
+  },
+  {
     "id": "Q3310156",
     "name": "Michel Leeb",
     "birthDate": "1947-04-23",
@@ -8331,6 +8305,19 @@
     "sitelinks": 2,
     "imageFile": "Michel Leeb 2013.jpg",
     "female": false
+  },
+  {
+    "id": "Q3154865",
+    "name": "Isabelle Balkany",
+    "birthDate": "1947-09-20",
+    "domain": "politique",
+    "role": "personnalité politique française",
+    "description": "personnalité politique française",
+    "articleTitle": "Isabelle Balkany",
+    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Isabelle_Balkany",
+    "sitelinks": 2,
+    "imageFile": null,
+    "female": true
   },
   {
     "id": "Q23034454",
@@ -8357,19 +8344,6 @@
     "sitelinks": 2,
     "imageFile": null,
     "female": false
-  },
-  {
-    "id": "Q3154865",
-    "name": "Isabelle Balkany",
-    "birthDate": "1947-09-20",
-    "domain": "politique",
-    "role": "personnalité politique française",
-    "description": "personnalité politique française",
-    "articleTitle": "Isabelle Balkany",
-    "wikipediaUrl": "https://fr.wikipedia.org/wiki/Isabelle_Balkany",
-    "sitelinks": 2,
-    "imageFile": null,
-    "female": true
   },
   {
     "id": "Q125143199",

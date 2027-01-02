@@ -88,7 +88,7 @@ function manualQuery(ids: string[]) {
 
 function positionsQuery(politicians: Candidate[]) {
   return `
-    SELECT ?p ?posLabel ?posLinks WHERE {
+    SELECT ?p ?posLabel ?posLinks ?start WHERE {
       VALUES ?p { ${politicians.map((c) => `wd:${c.id}`).join(' ')} }
       ?p p:P39 ?st.
       ?st ps:P39 ?pos;
@@ -109,7 +109,9 @@ async function main() {
     const candidates = await fetchCandidates(domain)
     candidatesByDomain[domain] = candidates.filter(
       (c) =>
-        !(c.id in MANUAL_ADDITIONS) && !MANUAL_EXCLUSIONS.has(c.id) && isViewedEnough(c.id, views),
+        !(c.id in MANUAL_ADDITIONS) &&
+        !MANUAL_EXCLUSIONS.has(c.id) &&
+        isViewedEnough(c.id, domain, views),
     )
   }
   const manual = toManualCandidates(await query(manualQuery(Object.keys(MANUAL_ADDITIONS))))

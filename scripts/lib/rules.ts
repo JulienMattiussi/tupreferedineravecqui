@@ -55,12 +55,20 @@ export const MIN_SITELINKS: Record<QueriedDomain, number> = {
  * Sitelinks overrate people known abroad (Nathalie Licard, famous on German TV):
  * a yearly floor of fr.wikipedia views catches them. Manual additions are exempt.
  */
-const MIN_FRWIKI_VIEWS = 3000
+const MIN_FRWIKI_VIEWS: Record<QueriedDomain, number> = {
+  politique: 3000,
+  medias: 5000,
+  showbiz: 3000,
+}
 
 /** People missing from the views file are kept: the file is refreshed by hand, not by `make pool`. */
-export function isViewedEnough(id: string, views: Record<string, number>): boolean {
+export function isViewedEnough(
+  id: string,
+  domain: QueriedDomain,
+  views: Record<string, number>,
+): boolean {
   const count = views[id]
-  return count === undefined || count >= MIN_FRWIKI_VIEWS
+  return count === undefined || count >= MIN_FRWIKI_VIEWS[domain]
 }
 
 /** Domains where a person without a photo still gets in (the card shows a silhouette): many TV faces have none on Wikidata */
@@ -231,6 +239,7 @@ export const MANUAL_ADDITIONS: Record<string, Domain> = {
   Q2617157: 'politique', // Alain Soral, 15 wikis, "franco-suisse": fails the nationality check
   Q29574353: 'politique', // Jean Messiha, "né égyptien": fails the nationality check
   Q112654108: 'politique', // Louis Boyard, below the politique threshold
+  Q3085763: 'politique', // François Ruffin, 12 wikis, below the politique threshold
   Q642477: 'showbiz', // Booba, 28 wikis: below the showbiz cap
   Q51552: 'showbiz', // Roman Polanski, "franco-polonais": fails the nationality check
   Q380443: 'showbiz', // Alain Finkielkraut, essayist: no occupation the queries look for
@@ -284,6 +293,9 @@ export const DESCRIPTION_OVERRIDES: Record<string, string> = {
   Q1614833: "lanceur d'alerte franco-italien", // Hervé Falciani: "Italo-French whistleblower"
   Q3310156: 'humoriste, imitateur et acteur français', // Michel Leeb: only "acteur français"
   Q27182: 'femme politique française, maire du 7e arrondissement de Paris', // Rachida Dati: left the ministry of Culture in February 2026, Wikidata still has it open
+  Q30339422: "femme politique française, présidente de l'Assemblée nationale", // Yaël Braun-Pivet: her mandates tie on sitelinks, the latest is deputy
+  Q521021: 'homme politique français, président du conseil régional de Normandie', // Hervé Morin: his mandates tie on sitelinks, the latest is an intercommunal council
+  Q1348718: 'criminel français', // Jean-Claude Romand: the item now describes the case, "affaire criminelle française"
 }
 
 /** People the rules let in but who do not belong in the game (little known in France, or by choice) */
@@ -331,6 +343,7 @@ export const MANUAL_EXCLUSIONS = new Set([
   'Q139052', // Zabou Breitman, little known (showbiz)
   'Q1150409', // Céline Sallette, little known (showbiz)
   'Q272804', // Emmanuelle Bercot, little known (showbiz)
+  'Q272416', // Salomé Zourabichvili, president of Georgia, a career mostly abroad
 ])
 
 /** SPARQL rows for the manual additions -> candidates, whatever their occupation */
@@ -350,14 +363,20 @@ export function toManualCandidates(rows: Bindings): (Candidate & { domain: Domai
  * Labels without a French translation or too vague ("président") are skipped.
  */
 export function bestPositions(rows: Bindings, femaleById: Map<string, boolean>) {
-  const best = new Map<string, { label: string; links: number }>()
-  for (const { p, posLabel, posLinks } of rows) {
+  const best = new Map<string, { label: string; links: number; start: string }>()
+  for (const { p, posLabel, posLinks, start } of rows) {
     if (!p || !posLabel || !posLinks) continue
     const id = entityId(p.value)
     const label = genderedLabel(posLabel.value, femaleById.get(id) ?? false)
     if (/^Q\d+$/.test(label) || !label.includes(' ')) continue
-    const links = Number(posLinks.value)
-    if ((best.get(id)?.links ?? -1) < links) best.set(id, { label, links })
+    const candidate = { label, links: Number(posLinks.value), start: start?.value ?? '' }
+    const current = best.get(id)
+    // Most local mandates have no sitelinks: without a tie-break, the role would depend on row order
+    const better =
+      !current ||
+      candidate.links > current.links ||
+      (candidate.links === current.links && candidate.start > current.start)
+    if (better) best.set(id, candidate)
   }
   return new Map([...best].map(([id, { label }]) => [id, label]))
 }

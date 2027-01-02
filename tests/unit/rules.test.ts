@@ -197,6 +197,30 @@ describe('bestPositions', () => {
     expect(bestPositions(rows, new Map([['Q1', true]])).get('Q1')).toBe('députée de la Somme')
   })
 
+  it('keeps the most recent position among equally notable ones', () => {
+    const rows = [
+      {
+        p: wd('Q1'),
+        posLabel: v('conseiller régional'),
+        posLinks: v('0'),
+        start: v('2021-07-02T00:00:00Z'),
+      },
+      {
+        p: wd('Q1'),
+        posLabel: v('maire de Cannes'),
+        posLinks: v('0'),
+        start: v('2026-03-22T00:00:00Z'),
+      },
+      {
+        p: wd('Q1'),
+        posLabel: v('conseiller municipal'),
+        posLinks: v('0'),
+        start: v('2020-05-23T00:00:00Z'),
+      },
+    ]
+    expect(bestPositions(rows, new Map()).get('Q1')).toBe('maire de Cannes')
+  })
+
   it('skips untranslated and vague labels', () => {
     const rows = [
       { p: wd('Q1'), posLabel: v('Q123456'), posLinks: v('50') },
@@ -241,11 +265,16 @@ describe('isViewedEnough', () => {
   const views = { Q1: 2999, Q2: 3000 }
 
   it('rejects people under the yearly floor of fr.wikipedia views', () => {
-    expect(isViewedEnough('Q1', views)).toBe(false)
-    expect(isViewedEnough('Q2', views)).toBe(true)
+    expect(isViewedEnough('Q1', 'politique', views)).toBe(false)
+    expect(isViewedEnough('Q2', 'politique', views)).toBe(true)
+  })
+
+  it('asks more of TV faces', () => {
+    expect(isViewedEnough('Q2', 'medias', { Q2: 4999 })).toBe(false)
+    expect(isViewedEnough('Q2', 'medias', { Q2: 5000 })).toBe(true)
   })
 
   it('keeps people missing from the views file', () => {
-    expect(isViewedEnough('Q3', views)).toBe(true)
+    expect(isViewedEnough('Q3', 'medias', views)).toBe(true)
   })
 })

@@ -121,7 +121,7 @@ Règles (`scripts/lib/rules.ts`) :
 - Médias : seulement ceux dont la description Wikidata mentionne une activité média
   (télévision, radio, animateur, journaliste, chroniqueur, consultant…). Les autres (un
   arbitre, un chef cuisinier) retombent dans leur autre domaine s'ils en ont un.
-- Vues sur fr.wikipedia : au moins 3 000 par an (`MIN_FRWIKI_VIEWS`), lues dans
+- Vues sur fr.wikipedia : au moins 3 000 par an, 5 000 en médias (`MIN_FRWIKI_VIEWS`), lues dans
   `scripts/data/frwiki-views.json`. Le nombre de wikis surestime des gens connus à
   l'étranger (Nathalie Licard, connue à la télé allemande). Ajouts manuels exemptés. Ce
   fichier n'est pas rafraîchi par `make pool` : une personne absente est gardée. Le relevé
@@ -149,7 +149,12 @@ Règles (`scripts/lib/rules.ts`) :
   Wikidata n'a pas encore clos (Rachida Dati, plus ministre depuis février 2026).
 - Fonction affichée : pour les politiques, le mandat en cours le plus notable, seulement
   s'il a commencé en 2015 ou après (Wikidata oublie souvent les dates de fin) et si son
-  libellé n'est pas trop vague (« président »). Sinon, la description Wikidata.
+  libellé n'est pas trop vague (« président »). Sinon, la description Wikidata. Notable =
+  le plus de wikis ; la plupart des mandats locaux n'en ont aucun, et à égalité c'est le plus
+  récent qui l'emporte (sinon le résultat dépendrait de l'ordre des réponses). Un mandat
+  récent mais mineur peut ainsi passer devant (Yaël Braun-Pivet, députée après sa
+  présidence de l'Assemblée) : le corriger par `DESCRIPTION_OVERRIDES`. Ajouter ou retirer
+  un politique relance cette requête : relire les fonctions dans le diff de `people.json`.
 - Libellés « acteur ou actrice » accordés selon le genre (P21).
 
 La génération prend environ 10 minutes : le service SPARQL répond souvent 5xx, ou 200 avec
